@@ -69,7 +69,7 @@ export default function Home(){
    };
    void load();
    return()=>{active=false;subscription.unsubscribe()};
- },[supabase]);
+ },[supabase,user?.id]);
  const filtered=useMemo(()=>repos.filter(r=>(view!=="Saved"||saved.includes(r.id))&&(area==="All areas"||r.area===area)&&(`${r.name} ${r.owner} ${r.description} ${r.area} ${r.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase()))),[repos,view,saved,area,query]);
  const toggleSave=(id:string)=>setSaved(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
  const toggleStar=async(id:string)=>{
