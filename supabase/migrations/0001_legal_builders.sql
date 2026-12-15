@@ -136,3 +136,72 @@ begin
 end; $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
+
+-- Tighten write access: a signed-in user may contribute only to a public
+-- repository or one they own / belong to.
+drop policy if exists "authenticated users open issues" on public.issues;
+create policy "permitted users open issues" on public.issues for insert to authenticated with check (
+ author_id=auth.uid() and exists (
+  select 1 from public.repositories r where r.id=repository_id and (
+   r.visibility='public' or r.owner_id=auth.uid() or exists(
+    select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()
+   )
+  )
+ )
+);
+drop policy if exists "authenticated users submit contributions" on public.contributions;
+create policy "permitted users submit contributions" on public.contributions for insert to authenticated with check (
+ author_id=auth.uid() and exists (
+  select 1 from public.repositories r where r.id=repository_id and (
+   r.visibility='public' or r.owner_id=auth.uid() or exists(
+    select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()
+   )
+  )
+ )
+);
+drop policy if exists "authenticated users create discussions" on public.discussions;
+create policy "permitted users create discussions" on public.discussions for insert to authenticated with check (
+ author_id=auth.uid() and (
+  repository_id is null or exists (
+   select 1 from public.repositories r where r.id=repository_id and (
+    r.visibility='public' or r.owner_id=auth.uid() or exists(
+     select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()
+    )
+   )
+  )
+ )
+);
+-- Comments inherit the visibility of their parent object. Never expose
+-- comments from private/member repositories to unrelated signed-in users.
+drop policy if exists "comments visible to signed in users" on public.comments;
+create policy "comments visible with parent object" on public.comments for select to authenticated using (
+ (issue_id is not null and exists (
+  select 1 from public.issues i join public.repositories r on r.id=i.repository_id
+  where i.id=issue_id and (r.visibility='public' or r.owner_id=auth.uid()
+   or exists(select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()))
+ )) or
+ (contribution_id is not null and exists (
+  select 1 from public.contributions c join public.repositories r on r.id=c.repository_id
+  where c.id=contribution_id and (r.visibility='public' or r.owner_id=auth.uid()
+   or exists(select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()))
+ )) or
+ (discussion_id is not null and exists (
+  select 1 from public.discussions d left join public.repositories r on r.id=d.repository_id
+  where d.id=discussion_id and (d.repository_id is null or r.visibility='public' or r.owner_id=auth.uid()
+   or exists(select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()))
+ ))
+);
+drop policy if exists "users create own comments" on public.comments;
+create policy "users comment on accessible objects" on public.comments for insert to authenticated with check (
+ author_id=auth.uid() and (
+  (issue_id is not null and exists(select 1 from public.issues i join public.repositories r on r.id=i.repository_id
+   where i.id=issue_id and (r.visibility='public' or r.owner_id=auth.uid()
+    or exists(select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid())))) or
+  (contribution_id is not null and exists(select 1 from public.contributions c join public.repositories r on r.id=c.repository_id
+   where c.id=contribution_id and (r.visibility='public' or r.owner_id=auth.uid()
+    or exists(select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid())))) or
+  (discussion_id is not null and exists(select 1 from public.discussions d left join public.repositories r on r.id=d.repository_id
+   where d.id=discussion_id and (d.repository_id is null or r.visibility='public' or r.owner_id=auth.uid()
+    or exists(select 1 from public.repository_members rm where rm.repository_id=r.id and rm.user_id=auth.uid()))))
+ )
+);
