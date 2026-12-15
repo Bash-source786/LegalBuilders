@@ -1,56 +1,64 @@
 # Legal Builders
 
-An independent collaboration platform for legal professionals, students, researchers, legal technologists and people building useful things for the legal sector.
+An open collaboration platform for lawyers, students, researchers, legal technologists and people building practical tools for the legal sector.
 
-## Product principles
-- Repositories can contain research, practical resources, templates, prototypes and collaborative projects — not just code.
-- Public legal information should identify its jurisdiction, sources, author and review status.
-- Legal Builders is a collaboration platform, not a legal advice service.
-- Never upload client-identifying, privileged, confidential or restricted information.
+The product deliberately follows a repository-first interaction model: discover projects, publish useful work, and improve it with the community.
+
+## Flagship project: CaseChronicle
+
+CaseChronicle is a private-by-default matter chronology tool. Users can:
+- Create a private matter workspace.
+- Add dated events with a factual summary.
+- Record a source/document and page or paragraph reference.
+- Mark each entry as unverified, verified or disputed.
+- Export the chronology as CSV for review and further editing.
+
+Matter and event records are stored separately from public repositories and protected by owner-scoped row-level security. This first version is a single-owner workspace; shared matter access and document ingestion are not implemented.
+
+CaseChronicle is an organisational aid, not legal advice or an automated assessment of evidence. Verify every entry. Do not upload privileged, confidential or client-identifying material.
+
+## Community publishing
+
+Anyone can create a free account and publish a public repository. There is no invitation or manual approval gate. Public repositories are visible to everyone. Public publishing requires an account to provide authorship and basic abuse accountability.
 
 ## Current implementation
-- Responsive workspace and repository discovery UI.
-- Supabase email/password sign-up, sign-in and sign-out.
-- Supabase-backed repository creation and listing.
-- Public, members-only and private repository visibility enforced by database row-level security.
-- Persistent repository stars for signed-in users.
-- Local saved-project state (not yet synchronised across devices).
-- Database foundation for profiles, memberships, issues, contributions, discussions and comments.
 
-The issue, review, discussion, member-management and moderation interfaces are not complete yet. The example repository cards shown before the live database finishes loading are illustrative demo content, not real community submissions.
+- GitHub-inspired repository discovery interface.
+- Open email/password registration and sign-in.
+- Public repository publishing for registered members.
+- CaseChronicle private matters, source-linked chronology entries, verification status and CSV export.
+- Supabase row-level security for repositories, matters and chronology entries.
+- Railway production hosting.
 
-## Local setup
+Discussion threads, contribution review, invitations, collaborative matter access, member profiles, moderation tooling and file storage are future work.
+
+## Local development
+
 Requires Node.js 20.9+.
 
 ```bash
 npm install
 cp .env.example .env.local
-```
-
-Set these values in `.env.local`:
-
-- `NEXT_PUBLIC_SUPABASE_URL`: the Legal Builders project URL.
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: the project's publishable key. Never use a service-role or secret key in a browser application.
-
-Then run:
-
-```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Environment variables:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-## Supabase configuration
-The dedicated Supabase project is in the London region. Its schema is managed by the SQL migrations in `supabase/migrations`.
+Never put a Supabase service-role or secret key in a browser application.
+
+## Authentication configuration
 
 In Supabase Authentication → URL Configuration:
-- Set the Site URL to the final Legal Builders website origin.
-- Add the local development origin and the production origin to the allowed Redirect URLs (for example, `http://localhost:3000/**` and `https://your-domain.example/**`).
-
-Email/password authentication is enabled in the application. Hosted Supabase projects normally require email confirmation; configure the confirmation email and sender before inviting real users.
-
-## Deployment
-The app is configured for static output and can be hosted on Cloudflare Pages or another static host. Build command: `npm run build`. Output directory: `out`. Add the two public Supabase environment variables to the hosting project. Do not add service-role keys.
+- Set the Site URL to the production Legal Builders URL.
+- Add the production origin and local development origin to the allowed Redirect URLs.
+- Configure the confirmation email template and sender before inviting users.
 
 ## Safety and governance
-Public repositories are public. Do not treat private visibility as a substitute for legal privilege, data-protection controls or organisational approval. Do not upload client data. Before public launch, complete independent security testing, moderation procedures, content licensing terms, privacy notices, terms of use and legal/compliance review.
+
+Public repositories are public. Never publish confidential client information, privileged material or personal data without a lawful basis and appropriate safeguards. Private matter data is protected by database policies, but this early product has not undergone independent penetration testing or legal/compliance review. Do not treat it as a substitute for a firm's approved case-management system.
+
+## Hosting
+
+Production is deployed from the `main` branch on Railway. Database schema changes are tracked under `supabase/migrations`.
