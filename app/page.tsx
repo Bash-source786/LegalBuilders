@@ -62,7 +62,25 @@ export default function Home(){
      setLoading(true);
      const {data,error}=await supabase.from("repositories").select("id,owner_id,slug,name,description,legal_area,project_type,visibility,created_at,updated_at,profiles!repositories_owner_id_fkey(username,display_name)").order("updated_at",{ascending:false}).limit(100);
      if(active){
-       if(!error&&data){setRepos((data as unknown as DbRepo[]).map(mapRepo));}
+       if(!error&&data){
+         const rows=data as unknown as DbRepo[];
+         const ids=rows.map(row=>row.id);
+         let starRows:{repository_id:string;user_id:string}[]=[];
+         let bookmarkRows:{repository_id:string}[]=[];
+         if(ids.length){
+           const {data:stars}=await supabase.from("repository_stars").select("repository_id,user_id").in("repository_id",ids);
+           starRows=(stars||[]) as {repository_id:string;user_id:string}[];
+         }
+         if(user?.id){
+           const {data:bookmarks}=await supabase.from("repository_bookmarks").select("repository_id").eq("user_id",user.id);
+           bookmarkRows=(bookmarks||[]) as {repository_id:string}[];
+         }
+         const counts=new Map<string,number>();
+         starRows.forEach(row=>counts.set(row.repository_id,(counts.get(row.repository_id)||0)+1));
+         setRepos(rows.map(row=>({...mapRepo(row),stars:counts.get(row.id)||0})));
+         setStarred(user?.id?starRows.filter(row=>row.user_id===user.id).map(row=>row.repository_id):[]);
+         setSaved(bookmarkRows.map(row=>row.repository_id));
+       }
        else notify("Couldn't load live repositories. Refresh to try again.");
        setLoading(false);setDataReady(true);
      }
@@ -71,7 +89,15 @@ export default function Home(){
    return()=>{active=false;subscription.unsubscribe()};
  },[supabase,user?.id]);
  const filtered=useMemo(()=>repos.filter(r=>(view!=="Saved"||saved.includes(r.id))&&(area==="All areas"||r.area===area)&&(`${r.name} ${r.owner} ${r.description} ${r.area} ${r.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase()))),[repos,view,saved,area,query]);
- const toggleSave=(id:string)=>setSaved(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+ const toggleSave=async(id:string)=>{
+   if(!user||!supabase){setAuthOpen(true);notify("Sign in to save repositories");return}
+   const wasSaved=saved.includes(id);
+   setSaved(v=>wasSaved?v.filter(x=>x!==id):[...v,id]);
+   const result=wasSaved
+     ?await supabase.from("repository_bookmarks").delete().eq("repository_id",id).eq("user_id",user.id)
+     :await supabase.from("repository_bookmarks").insert({repository_id:id,user_id:user.id});
+   if(result.error){setSaved(v=>wasSaved?[...v,id]:v.filter(x=>x!==id));notify(result.error.message)}
+ };
  const toggleStar=async(id:string)=>{
    if(!user||!supabase){setAuthOpen(true);notify("Sign in to star repositories");return}
    const wasStarred=starred.includes(id);
