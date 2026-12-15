@@ -37,3 +37,20 @@ html,body{background:var(--canvas);color:var(--text)}.gh,.project-page,.builder-
 .theme-toggle svg{flex-shrink:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:650px){.theme-toggle span{display:none}.theme-toggle{padding:7px}}
+
+.page-header-actions{display:flex;align-items:center;gap:16px}
+.gh-logo{border-radius:2px;font-family:Georgia,serif;font-size:23px;letter-spacing:-2px;display:grid;place-items:center}
+.gh-top>b{letter-spacing:-.7px}
+.gh-heading h1{font-weight:500}
+.gh-repo-info>button{font-weight:500}
+.gh-list article{transition:background .15s ease}
+.gh-list article:hover{background:var(--surface-soft)}
+.gh-btn,.gh-auth-link,.theme-toggle,.gh-sidebar>button{transition:background .15s ease,border-color .15s ease,color .15s ease}
+:root[data-theme="dark"] .gh-repo-info p,:root[data-theme="dark"] .gh-project p,:root[data-theme="dark"] .gh-events article p{color:var(--muted)}
+:root[data-theme="dark"] .gh-repo-info small i{background:var(--accent)}
+:root[data-theme="dark"] .gh-dot{border-color:var(--green)}
+:root[data-theme="dark"] .gh-dot:after{border-color:var(--border)}
+:root[data-theme="dark"] .gh-events article{border-color:var(--border)}
+:root[data-theme="dark"] .gh-open b{color:var(--green)}
+:root[data-theme="dark"] .gh-case>aside .gh-new{color:var(--green)}
+:root[data-theme="dark"] .gh-overlay label{color:var(--text)}
