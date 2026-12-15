@@ -1,4 +1,4 @@
-# Legal Builders
+# Lawcraft
 
 An open collaboration platform for lawyers, students, researchers, legal technologists and people building practical tools for the legal sector.
 
@@ -51,7 +51,7 @@ Never put a Supabase service-role or secret key in a browser application.
 ## Authentication configuration
 
 In Supabase Authentication → URL Configuration:
-- Set the Site URL to the production Legal Builders URL.
+- Set the Site URL to the production Lawcraft URL.
 - Add the production origin and local development origin to the allowed Redirect URLs.
 - Configure the confirmation email template and sender before inviting users.
 
