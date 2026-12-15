@@ -76,8 +76,9 @@ export default function Home(){
    if(!user||!supabase){setAuthOpen(true);notify("Sign in to star repositories");return}
    const wasStarred=starred.includes(id);
    setStarred(v=>wasStarred?v.filter(x=>x!==id):[...v,id]);
-   const action=wasStarred?supabase.from("repository_stars").delete().eq("repository_id",id).eq("user_id",user.id):supabase.from("repository_stars").insert({repository_id:id,user_id:user.id});
-   const {error}=await action;
+   let error: {message:string}|null=null;
+   if(wasStarred){const result=await supabase.from("repository_stars").delete().eq("repository_id",id).eq("user_id",user.id);error=result.error}
+   else{const result=await supabase.from("repository_stars").insert({repository_id:id,user_id:user.id});error=result.error}
    if(error){setStarred(v=>wasStarred?[...v,id]:v.filter(x=>x!==id));notify(error.message)}
  };
  const createRepo=async()=>{
@@ -96,7 +97,7 @@ export default function Home(){
    e.preventDefault();if(!supabase){notify("Add the Supabase environment variables to enable accounts");return}
    setAuthBusy(true);
    const result=authMode==="signup"
-     ?await supabase.auth.signUp({email,password})
+     ?await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}})
      :await supabase.auth.signInWithPassword({email,password});
    setAuthBusy(false);
    if(result.error){notify(result.error.message);return}
