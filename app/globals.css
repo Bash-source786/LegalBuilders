@@ -54,3 +54,5 @@ html,body{background:var(--canvas);color:var(--text)}.gh,.project-page,.builder-
 :root[data-theme="dark"] .gh-open b{color:var(--green)}
 :root[data-theme="dark"] .gh-case>aside .gh-new{color:var(--green)}
 :root[data-theme="dark"] .gh-overlay label{color:var(--text)}
+
+.studio-entry-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--border);background:var(--paper);color:var(--text);text-decoration:none;font-size:12px;border-radius:3px}.studio-entry-link:hover{border-color:var(--green);color:var(--green)}
