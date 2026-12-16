@@ -4,6 +4,7 @@ import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {ArrowDownToLine,ArrowLeft,Code2,Eye,FilePlus2,FolderOpen,Monitor,Play,Plus,Save,ShieldCheck,Sparkles,Trash2,Upload} from "lucide-react";
 import ThemeToggle from "@/components/theme-toggle";
+import "./studio.css";
 
 type ProjectFile={path:string;content:string};
 const starter:ProjectFile[]=[
