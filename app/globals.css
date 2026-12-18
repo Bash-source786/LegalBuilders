@@ -137,6 +137,8 @@ img,svg{max-width:100%}
  .studio-top{gap:7px}.studio-brand,.studio-brand img{width:155px;flex-basis:155px}.studio-brand img{height:48px}
 }
 @media(max-width:760px){
+ .gh-menu{display:block;flex:0 0 28px;padding:4px}
+ .gh-sidebar{display:none}.gh-sidebar.show{display:flex}
  .gh-top{height:64px;padding:0 13px;gap:9px}
  .gh-logo{width:150px;height:54px;flex:0 0 150px}
  .gh-search{height:38px;flex:1;min-width:0;width:auto;margin:0;padding-inline:9px}
