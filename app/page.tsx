@@ -21,6 +21,7 @@ export default function Home(){
  const [toast,setToast]=useState(""),[mobile,setMobile]=useState(false),[repoModal,setRepoModal]=useState(false),[repoName,setRepoName]=useState(""),[repoDesc,setRepoDesc]=useState(""),[repoArea,setRepoArea]=useState("Legal technology");
  const note=(s:string)=>setToast(s);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(""),3000);return()=>clearTimeout(t)},[toast]);
+ useEffect(()=>{if(new URLSearchParams(window.location.search).get("view")==="case")setView("case")},[]);
  useEffect(()=>{if(!db)return;db.auth.getUser().then(({data})=>setUser(data.user));const {data:{subscription}}=db.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>subscription.unsubscribe()},[db]);
  useEffect(()=>{if(!db)return;void(async()=>{const {data,error}=await db.from("repositories").select("id,owner_id,slug,description,legal_area,project_type").eq("visibility","public").order("updated_at",{ascending:false}).range(0,999);if(error){note(error.message);return}setRepos((data||[]).map((r:any)=>({id:r.id,owner:r.owner_id?"community":"lawcraft",name:r.slug,description:r.description,area:r.legal_area,kind:r.project_type,stars:0})))})()},[db]);
  useEffect(()=>{if(!db||!user)return;void(async()=>{const {data}=await db.from("case_matters").select("id,title,reference,jurisdiction").order("created_at",{ascending:false});setMatters((data||[]) as Matter[])})()},[db,user?.id]);
