@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 import ThemeToggle from "@/components/theme-toggle";
+import "./community.css";
 import {ArrowLeft,MessageSquare,GitPullRequest,Users,Plus,Search,Send} from "lucide-react";
 type Tab="discussions"|"contributions"|"members";
 type Discussion={id:string;title:string;body:string;category:string;created_at:string;author_id:string;repository_id:string|null};
