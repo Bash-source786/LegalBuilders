@@ -1,7 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {useSearchParams} from "next/navigation";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 import ThemeToggle from "@/components/theme-toggle";
 import {ArrowLeft,MessageSquare,GitPullRequest,Users,Plus,Search,Send} from "lucide-react";
@@ -11,10 +10,10 @@ type Contribution={id:string;title:string;description:string;status:string;creat
 type Member={id:string;username:string;display_name:string;headline:string|null;bio:string|null;location:string|null;skills:string[]};
 type Repo={id:string;slug:string};
 export default function CommunityPage(){
- const params=useSearchParams();const initial=(["discussions","contributions","members"].includes(params.get("tab")||"")?params.get("tab"):"discussions") as Tab;
  const db=useMemo(()=>createSupabaseBrowserClient(),[]);
- const [tab,setTab]=useState<Tab>(initial),[user,setUser]=useState<any>(null),[discussions,setDiscussions]=useState<Discussion[]>([]),[contributions,setContributions]=useState<Contribution[]>([]),[members,setMembers]=useState<Member[]>([]),[repos,setRepos]=useState<Repo[]>([]),[names,setNames]=useState<Record<string,string>>({}),[query,setQuery]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
+ const [tab,setTab]=useState<Tab>("discussions"),[user,setUser]=useState<any>(null),[discussions,setDiscussions]=useState<Discussion[]>([]),[contributions,setContributions]=useState<Contribution[]>([]),[members,setMembers]=useState<Member[]>([]),[repos,setRepos]=useState<Repo[]>([]),[names,setNames]=useState<Record<string,string>>({}),[query,setQuery]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  const [showForm,setShowForm]=useState(false),[title,setTitle]=useState(""),[body,setBody]=useState(""),[category,setCategory]=useState("General"),[repoId,setRepoId]=useState("");
+ useEffect(()=>{const t=new URLSearchParams(window.location.search).get("tab");if(t==="contributions"||t==="members"||t==="discussions")setTab(t)},[]);
  useEffect(()=>{if(!db)return;void db.auth.getUser().then(({data})=>setUser(data.user));const {data:{subscription}}=db.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>subscription.unsubscribe()},[db]);
  async function load(){if(!db)return;setBusy(true);setNotice("");try{
   const [d,c,m,r]=await Promise.all([
