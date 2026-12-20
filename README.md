@@ -61,4 +61,4 @@ Never expose a Supabase service-role or secret key in browser code.
 
 ## Database changes
 
-Database migrations are tracked in `supabase/migrations`. Historical migration filenames are retained for auditability; they are not current product branding.
+Database migrations are tracked in `supabase/migrations`. A few numbered legacy migration filenames remain as historical schema references. They are not current product branding; the applied production migration history uses timestamped versions.
