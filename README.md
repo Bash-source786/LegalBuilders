@@ -23,7 +23,7 @@ It is designed for legal practitioners, students and researchers, legal technolo
 
 ## Legal-domain scope and safeguards
 
-Precedent is deliberately focused on law and the legal world: legal practice, legal technology, legal research, legal education, legal operations, legal design and access to justice. The AI generation instructions enforce this scope.
+Precedent is deliberately focused on law and the legal world: legal practice, legal technology, legal research, legal education, legal operations, legal design and access to justice. The AI generation instructions are scoped to this area; generated output still requires human review.
 
 Use synthetic data by default. Never submit privileged, confidential, client-identifiable or other sensitive case material to public pages or the AI builder. Generated content and prototypes are educational starting points, not legal advice. Verify every legal authority, calculation, source and output with a qualified human before relying on it.
 
