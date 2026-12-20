@@ -1,10 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" fill="none" role="img" aria-labelledby="title desc">
 <title id="title">Precedent</title>
-<desc id="desc">A distinctive geometric mark and the Precedent wordmark.</desc>
-<g fill="none" stroke="#20231f" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
-<path d="M25 25h56v18H44v42h37v18H25z"/>
-<path d="M44 43h19M44 85h19"/>
-<path d="M63 43v42"/>
-</g>
-<text x="112" y="84" fill="#20231f" font-family="Georgia, 'Times New Roman', serif" font-size="60" letter-spacing="3">PRECEDENT</text>
+<desc id="desc">A classical figure of justice wearing a VR visor, raising a keyboard and holding a wired mouse inside a circle, beside the uppercase Precedent wordmark.</desc>
+<g transform="translate(-1 0) scale(.38)"><g stroke="#202124" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="160" cy="169" r="129"/>
+<path d="M37 75 107 75Q112 75 112 80V111Q112 116 107 116H37Q32 116 32 111V80Q32 75 37 75Z" fill="#f7f6f1"/>
+<path d="M38 84H106M38 94H106M38 104H106M49 84V94M61 84V94M73 84V94M85 84V94M97 84V94M43 94V104M55 94V104M67 94V104M79 94V104M91 94V104M52 104V111M95 104V111"/>
+<path d="M73 77 69 60Q67 53 72 50L77 48 81 38Q84 32 90 35L95 39Q101 34 105 40L107 46Q113 48 111 56L107 73 98 79"/>
+<path d="M72 56 82 67 91 70 102 74"/>
+<path d="M65 116 72 150Q76 169 92 180L111 192"/>
+<path d="M130 86Q123 73 134 62Q137 47 156 45Q177 43 183 61Q194 72 185 88L180 104 130 104Z" fill="#f7f6f1"/>
+<path d="M143 47Q136 31 151 25Q166 19 176 31Q185 43 172 49Q157 55 143 47Z" fill="#f7f6f1"/>
+<path d="M145 35Q157 26 170 35M149 42Q160 34 174 42"/>
+<path d="M133 77Q133 61 158 60Q184 60 184 78L180 111Q176 131 158 135Q139 130 135 111Z" fill="#f7f6f1"/>
+<path d="M126 81Q126 56 158 55Q191 56 190 82L186 101Q158 113 130 101Z" fill="#f7f6f1"/>
+<path d="M130 78Q158 68 186 78L184 97Q158 106 132 97Z" fill="#202124"/>
+<path d="M137 81Q147 76 155 81L154 94Q145 98 136 93ZM162 81Q173 76 181 81L179 93Q171 98 162 94Z" stroke="#f7f6f1" stroke-width="2.5"/>
+<path d="M127 84 120 92 124 105 134 104M189 84 197 92 191 105 183 104"/>
+<path d="M158 104 154 114 160 116M150 123Q159 128 168 122"/>
+<path d="M145 132 143 148 127 158Q113 166 106 187L93 246Q126 265 181 252Q205 244 222 228L195 172Q186 158 174 151L171 132"/>
+<path d="M144 146Q158 161 175 147M126 160Q144 184 174 195Q190 202 201 220"/>
+<path d="M112 181Q137 204 163 213Q184 220 202 216"/>
+<path d="M115 193Q139 220 172 231Q187 236 203 232"/>
+<path d="M104 222Q134 238 169 243Q188 247 209 237"/>
+<path d="M131 177Q126 201 141 221M148 189Q145 211 157 229M174 202Q172 220 180 238M122 231Q145 247 165 250M190 176Q197 190 199 205"/>
+<path d="M194 174Q207 190 218 211L242 253Q247 263 241 274L233 285Q225 288 220 278L212 263 205 245"/>
+<path d="M214 254Q226 259 235 253M225 276 232 288"/>
+<path d="M222 282Q223 269 235 267Q247 268 249 281L248 298Q246 312 236 315Q224 312 222 299Z" fill="#f7f6f1"/>
+<path d="M236 269V286M236 286 233 293"/>
+<path d="M237 315Q240 325 228 329Q219 332 217 339"/>
+<path d="M185 158Q194 151 202 159Q209 168 201 175Q191 180 184 169Q180 163 185 158Z" fill="#f7f6f1"/>
+<path d="M92 182Q81 181 76 170L69 151M106 187Q98 202 100 219"/>
+</g></g>
+<text x="142" y="82" fill="#191b19" font-family="Georgia, 'Times New Roman', serif" font-size="54" letter-spacing="2">PRECEDENT</text>
 </svg>
