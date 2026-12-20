@@ -13,10 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+      - run: npm ci
+      - run: npm audit
       - run: npm run lint
       - run: npm run build
-
-# Re-run checks for the current playbook-alignment branch head.
-
-# Validate the final problem-first submission and project metadata changes.
