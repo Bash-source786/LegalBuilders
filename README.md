@@ -1,64 +1,64 @@
 # Precedent
 
-An open collaboration platform for lawyers, students, researchers, legal technologists and people building practical tools for the legal sector.
+Precedent is an independent legal-building community: a place to find legal problems worth solving, meet collaborators, publish law-related projects and develop practical legal technology.
 
-The product deliberately follows a repository-first interaction model: discover projects, publish useful work, and improve it with the community.
+It is designed for legal practitioners, students and researchers, legal technologists, designers, developers, clinics, charities, firms and people who understand a legal workflow that could work better.
 
-## Flagship project: CaseChronicle
+## Product areas
 
-CaseChronicle is a private-by-default matter chronology tool. Users can:
-- Create a private matter workspace.
-- Add dated events with a factual summary.
-- Record a source/document and page or paragraph reference.
-- Mark each entry as unverified, verified or disputed.
-- Export the chronology as CSV for review and further editing.
+- **Problems:** browse twelve founding legal problem briefs or publish a community problem. Founding briefs are starting points, not commissioned work or evidence of verified demand.
+- **Projects:** browse five worked examples built with synthetic data, discover public member projects and publish a project linked to a legal problem.
+- **Community:** participate in discussions, propose contributions and discover member profiles.
+- **Studio:** create and manage project files, edit code, preview supported static web projects, import/export text files and save projects to an account.
+- **AI builder:** generate a first legal-technology prototype using a supported external AI provider. The user supplies their own provider API key and model ID. Provider charges may apply; Precedent does not supply or pay for model usage.
+- **CaseChronicle:** a private, single-account chronology workspace with source references, verification status and CSV export. It does not ingest documents or support shared matter access.
 
-Matter and event records are stored separately from public repositories and protected by owner-scoped row-level security. This first version is a single-owner workspace; shared matter access and document ingestion are not implemented.
+## Account and access
 
-CaseChronicle is an organisational aid, not legal advice or an automated assessment of evidence. Verify every entry. Do not upload privileged, confidential or client-identifying material.
+- New accounts are restricted to people aged 18 or over.
+- Sign-in uses passwordless email links through Supabase Auth.
+- Browsing public problems and projects does not require an account.
+- An account is required to publish, contribute and save private Studio projects.
+- Public projects and community posts are public. Private CaseChronicle matters and saved Studio projects are protected by owner-scoped database policies.
 
-## Community publishing
+## Legal-domain scope and safeguards
 
-Anyone can create a free account and publish a public repository. There is no invitation or manual approval gate. Public repositories are visible to everyone. Public publishing requires an account to provide authorship and basic abuse accountability.
+Precedent is deliberately focused on law and the legal world: legal practice, legal technology, legal research, legal education, legal operations, legal design and access to justice. The AI generation instructions enforce this scope.
 
-## Current implementation
+Use synthetic data by default. Never submit privileged, confidential, client-identifiable or other sensitive case material to public pages or the AI builder. Generated content and prototypes are educational starting points, not legal advice. Verify every legal authority, calculation, source and output with a qualified human before relying on it.
 
-- GitHub-inspired repository discovery interface.
-- Open email/password registration and sign-in.
-- Public repository publishing for registered members.
-- CaseChronicle private matters, source-linked chronology entries, verification status and CSV export.
-- Supabase row-level security for repositories, matters and chronology entries.
+## Important current limitations
+
+- CaseChronicle is single-owner only. Shared matter access, document ingestion and automated extraction are not implemented.
+- Studio provides a browser editor and supported static preview. It does not run arbitrary Node.js, Python or server-side projects.
+- AI-generated files must be reviewed before use. The AI builder requires a user's own provider key and may incur third-party charges.
+- Founding briefs and worked examples are synthetic and have not been independently validated by clinics, firms or problem owners.
+- The Terms of Use and Privacy Notice remain pre-launch drafts and require completion and qualified review before unrestricted public registration.
+- The service has not undergone independent penetration testing, a formal accessibility audit or a complete real-device/browser certification. Automated CI checks dependency installation, audit, TypeScript and production build.
+
+## Technology
+
+- Next.js, React, TypeScript and Lucide icons.
+- Supabase Auth and Postgres with row-level security.
 - Railway production hosting.
-
-Discussion threads, contribution review, invitations, collaborative matter access, member profiles, moderation tooling and file storage are future work.
+- GitHub Actions CI.
 
 ## Local development
 
-Requires Node.js 20.9+.
+Requires Node.js 20.9 or later.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev
 ```
 
-Environment variables:
+Required environment variables:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-Never put a Supabase service-role or secret key in a browser application.
+Never expose a Supabase service-role or secret key in browser code.
 
-## Authentication configuration
+## Database changes
 
-In Supabase Authentication → URL Configuration:
-- Set the Site URL to the production Precedent URL.
-- Add the production origin and local development origin to the allowed Redirect URLs.
-- Configure the confirmation email template and sender before inviting users.
-
-## Safety and governance
-
-Public repositories are public. Never publish confidential client information, privileged material or personal data without a lawful basis and appropriate safeguards. Private matter data is protected by database policies, but this early product has not undergone independent penetration testing or legal/compliance review. Do not treat it as a substitute for a firm's approved case-management system.
-
-## Hosting
-
-Production is deployed from the `main` branch on Railway. Database schema changes are tracked under `supabase/migrations`.
+Database migrations are tracked in `supabase/migrations`. Historical migration filenames are retained for auditability; they are not current product branding.
