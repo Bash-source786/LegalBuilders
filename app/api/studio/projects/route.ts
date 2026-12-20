@@ -6,7 +6,7 @@ const fail=(message:string,status:number)=>NextResponse.json({error:message},{st
 function validFiles(files:unknown) {
  if(!Array.isArray(files)||files.length>100)return false;
  let bytes=0;
- for(const f of files){if(!f||typeof f.path!=="string"||typeof f.content!=="string"||f.path.length>180||f.content.length>100000||f.path.startsWith("/")||f.path.split(/[\\/]/).some((x:string)=>!x||x==="."||x===".."))return false;bytes+=f.path.length+f.content.length;if(bytes>450000)return false;}
+ for(const f of files){if(!f||typeof f.path!=="string"||typeof f.content!=="string"||f.path.length>180||f.content.length>100000||f.path.startsWith("/")||/^[a-zA-Z]:/.test(f.path)||f.path.includes("\\\\")||f.path.split("/").some((x:string)=>!x||x==="."||x===".."))return false;bytes+=f.path.length+f.content.length;if(bytes>450000)return false;}
  return true;
 }
 export async function GET(){
