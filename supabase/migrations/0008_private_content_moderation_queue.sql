@@ -39,6 +39,11 @@ create table private.precedent_moderators (
   created_at timestamptz not null default now()
 );
 alter table private.precedent_moderators enable row level security;
+create policy "No direct access to moderator registry"
+on private.precedent_moderators
+for all to public
+using (false)
+with check (false);
 
 insert into private.precedent_moderators (user_id)
 values ('f8417f12-db07-4ede-b028-e28c35c0c446');
