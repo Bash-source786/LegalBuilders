@@ -15,3 +15,19 @@
  .studio-filepath{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.studio-shell *{scroll-behavior:auto!important;transition:none!important}}
+
+.studio-login-link{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:11px;text-decoration:none}
+.studio-modal-backdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,24,21,.58)}
+.studio-modal{width:min(460px,100%);padding:22px;background:var(--paper);border:1px solid var(--border);box-shadow:0 24px 80px rgba(0,0,0,.2);color:var(--text)}
+.studio-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.studio-modal h2{margin:0;font:600 24px Georgia,'Times New Roman',serif}
+.studio-modal header button{width:44px;height:44px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:22px}
+.studio-modal p{font-size:12px;line-height:1.6;color:var(--muted)}
+.studio-modal label{display:grid;gap:7px;margin:18px 0;font-size:12px;font-weight:600}
+.studio-modal input,.studio-modal select{width:100%;min-height:46px;padding:10px;border:1px solid var(--border);background:var(--canvas);color:var(--text);font:inherit}
+.studio-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.studio-modal-actions button{min-height:44px;padding:0 14px;border:1px solid var(--border);background:transparent;color:var(--text)}
+.studio-modal-actions .studio-modal-primary{background:var(--green);border-color:var(--green);color:white}
+.studio-modal-actions button:disabled{opacity:.5;cursor:not-allowed}
+.studio-modal-actions button:focus-visible,.studio-modal header button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:520px){.studio-modal{padding:18px}.studio-modal-actions{flex-direction:column-reverse}.studio-modal-actions button{width:100%}}
