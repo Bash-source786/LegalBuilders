@@ -19,3 +19,9 @@
  .site-nav nav.is-open{display:flex;order:6;flex:0 0 100%;width:100%;justify-content:flex-start;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-top:1px solid var(--border)}
  .site-nav nav a{padding:0 10px;border:1px solid var(--border);background:var(--paper);font-size:12px}
 }
+
+@media(max-width:390px){
+ .site-nav>.theme-toggle{min-width:44px;padding-inline:0;justify-content:center}
+ .site-nav>.theme-toggle span{display:none}
+ .site-nav-account{font-size:11px;padding-inline:8px;white-space:nowrap}
+}
