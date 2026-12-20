@@ -18,3 +18,5 @@ jobs:
       - run: npm run build
 
 # Re-run checks for the current playbook-alignment branch head.
+
+# Validate the final problem-first submission and project metadata changes.
