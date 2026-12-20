@@ -412,3 +412,16 @@ html[data-theme="dark"] .hero-art-quote i{color:#a6c1a8}
 }
 @media(max-width:360px){.gh-logo{width:82px!important;flex-basis:82px!important}.gh-top{gap:5px;padding-inline:8px}.gh-auth-link{padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){.gh-btn,.gh-auth-link,.theme-toggle,.gh-sidebar>button,.gh-list article{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Consistent touch targets for phones and tablets. */
+.gh-search{min-height:44px;height:44px}
+.gh-filters>div{min-height:44px;height:44px}
+.gh-filters select,.gh-event-title select{min-height:44px}
+.gh-user{min-width:44px;min-height:44px}
+.gh-btn,.gh-auth-link,.gh-cta-top,.theme-toggle,.site-nav-account,.public-button{min-height:44px}
+.theme-toggle{min-width:44px;justify-content:center}
+.site-nav nav a{min-height:44px}
+.public-page input,.public-page textarea,.public-page select{min-height:44px}
+.gh-overlay input,.gh-overlay select{min-height:44px}
+@media(max-width:850px){.gh-sidebar{overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
