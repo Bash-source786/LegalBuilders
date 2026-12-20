@@ -25,3 +25,8 @@
  .site-nav>.theme-toggle span{display:none}
  .site-nav-account{font-size:11px;padding-inline:8px;white-space:nowrap}
 }
+
+
+/* The illustrated wordmark and emblem follow the active colour scheme. */
+:root[data-theme="dark"] .site-nav-brand img,
+:root[data-theme="dark"] .law-login-card > img{filter:invert(1)}
