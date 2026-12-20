@@ -22,7 +22,7 @@ export default function SiteNav(){
  },[menuOpen]);
  const signedIn=Boolean(userId);
  return <header className="site-nav">
-  <Link className="site-nav-brand" href="/" onClick={()=>setMenuOpen(false)}><img src="/precedent-lockup.webp" alt="Precedent" width="150" height="42"/></Link>
+  <Link className="site-nav-brand" href="/" onClick={()=>setMenuOpen(false)}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
   <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={()=>setMenuOpen(false)}>
    <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/community">Community</Link><Link href="/build">Build</Link><Link href="/sprint">Sprint</Link><Link href="/templates">Templates</Link><Link href="/about">About</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
   </nav>
