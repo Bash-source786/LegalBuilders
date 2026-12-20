@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from "@/lib/supabase-server";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const fail=(message:string,status:number)=>NextResponse.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
-function validFiles(files:unknown){if(!Array.isArray(files)||files.length>100)return false;let bytes=0;for(const f of files){if(!f||typeof f.path!=="string"||typeof f.content!=="string"||f.path.length>180||f.content.length>100000||f.path.startsWith("/")||f.path.split(/[\\/]/).some((x:string)=>!x||x==="."||x===".."))return false;bytes+=f.path.length+f.content.length;if(bytes>450000)return false;}return true;}
+function validFiles(files:unknown){if(!Array.isArray(files)||files.length>100)return false;let bytes=0;for(const f of files){if(!f||typeof f.path!=="string"||typeof f.content!=="string"||f.path.length>180||f.content.length>100000||f.path.startsWith("/")||/^[a-zA-Z]:/.test(f.path)||f.path.includes("\\")||f.path.split("/").some((x:string)=>!x||x==="."||x===".."))return false;bytes+=f.path.length+f.content.length;if(bytes>450000)return false;}return true;}
 export async function GET(_req:NextRequest,{params}:{params:Promise<{id:string}>}){
  try{const {id}=await params;const s=await createSupabaseServerClient();const {data:{user}}=await s.auth.getUser();if(!user)return fail("Sign in to access saved projects.",401);
  const {data,error}=await s.from("studio_projects").select("id,name,description,files,created_at,updated_at").eq("id",id).single();if(error||!data)return fail("Project not found.",404);return NextResponse.json({project:data},{headers:{"Cache-Control":"private, no-store"}});

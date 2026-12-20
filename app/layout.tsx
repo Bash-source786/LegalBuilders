@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description:
     "An independent collaboration platform for legal projects, practical resources and people building the future of law.",
   icons: { icon: "/precedent-mark.svg" },
-  openGraph: { type: "website", siteName: "Precedent", title: "Precedent — Law has enough opinions. It needs builders.", description: "A problem-first community for law students, trainees and early-career lawyers who build.", images: [{ url: "/precedent-lockup.webp" }] },
-  twitter: { card: "summary_large_image", title: "Precedent — Law has enough opinions. It needs builders.", description: "A problem-first community for law students, trainees and early-career lawyers who build.", images: ["/precedent-lockup.webp"] },
+  openGraph: { type: "website", siteName: "Precedent", title: "Precedent — Law has enough opinions. It needs builders.", description: "A problem-first community for law students, trainees and early-career lawyers who build.", images: [{ url: "/precedent-logo.svg" }] },
+  twitter: { card: "summary_large_image", title: "Precedent — Law has enough opinions. It needs builders.", description: "A problem-first community for law students, trainees and early-career lawyers who build.", images: ["/precedent-logo.svg"] },
 };
 
 const themeScript = `(function(){try{var saved=localStorage.getItem("precedent-theme");var prefers=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=saved==="light"||saved==="dark"?saved:(prefers?"dark":"light")}catch(_){document.documentElement.dataset.theme="light"}})();`;

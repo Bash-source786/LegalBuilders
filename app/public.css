@@ -4,3 +4,24 @@
 .site-nav{display:flex;align-items:center;gap:18px;max-width:1092px;margin:0 auto 22px;padding:0 0 14px;border-bottom:1px solid var(--border)}.site-nav-brand{display:flex;align-items:center;flex:none}.site-nav-brand img{display:block;object-fit:contain;object-position:left center}.site-nav nav{display:flex;align-items:center;gap:18px;flex:1;justify-content:center;flex-wrap:wrap}.site-nav nav a,.site-nav-account{color:var(--muted);font-size:12px;text-decoration:none}.site-nav nav a:hover,.site-nav-account:hover{color:var(--text)}.site-nav-account{border:1px solid var(--border);padding:8px 12px;background:var(--paper);color:var(--text)}@media(max-width:700px){.site-nav{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:12px}.site-nav-brand img{width:118px;height:34px}.site-nav nav{order:3;flex-basis:100%;justify-content:flex-start;gap:14px}.site-nav nav a{font-size:11px}.site-nav-account{margin-left:auto}}
 
 .public-page a:focus-visible,.site-nav a:focus-visible,.public-page button:focus-visible{outline:3px solid var(--green)!important;outline-offset:3px!important}.site-nav nav a,.site-nav-account{min-height:40px;display:inline-flex;align-items:center}.public-page input,.public-page textarea,.public-page select{min-height:42px}
+
+/* Consistent, touch-friendly navigation on phones and tablets. */
+.site-nav nav a,.site-nav-account,.site-nav-menu,.theme-toggle{min-height:44px}
+.site-nav-menu{display:none;align-items:center;justify-content:center;min-width:44px;border:1px solid var(--border);background:var(--paper);color:var(--text);cursor:pointer}
+.site-nav-menu:focus-visible,.site-nav button:focus-visible{outline:3px solid var(--green)!important;outline-offset:3px!important}
+@media(max-width:760px){
+ .site-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 12px}
+ .site-nav-brand img{width:118px;height:34px}
+ .site-nav-menu{display:inline-flex;order:4}
+ .site-nav-account{margin-left:auto;order:5;padding:0 10px}
+ .site-nav>.theme-toggle{margin-left:auto}
+ .site-nav nav:not(.is-open){display:none}
+ .site-nav nav.is-open{display:flex;order:6;flex:0 0 100%;width:100%;justify-content:flex-start;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-top:1px solid var(--border)}
+ .site-nav nav a{padding:0 10px;border:1px solid var(--border);background:var(--paper);font-size:12px}
+}
+
+@media(max-width:390px){
+ .site-nav>.theme-toggle{min-width:44px;padding-inline:0;justify-content:center}
+ .site-nav>.theme-toggle span{display:none}
+ .site-nav-account{font-size:11px;padding-inline:8px;white-space:nowrap}
+}

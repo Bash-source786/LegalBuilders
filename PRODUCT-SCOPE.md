@@ -1,23 +1,53 @@
-# Product scope
+# Precedent — product scope
 
-Legal Builders is an independent, mixed-audience platform inspired by GitHub. It treats legal work as collaborative projects rather than code-only repositories.
+Precedent is an independent, law-only building community. It helps people across the legal world move from a real problem to a documented project, prototype and human-reviewed outcome.
 
-## Core objects
-- Member profiles with skills, interests and contribution history.
-- Repositories for research, templates, public legal education, prototypes and toolkits.
-- Issues for questions, problems and work to be done.
-- Proposed contributions with review and approval workflows.
-- Discussions and transparent activity history.
+## Who it serves
 
-## Legal-specific metadata
-Jurisdiction, legal area, content type, intended audience, sources, last-reviewed date, reviewer status, licence and confidentiality classification.
+Lawyers, trainees, paralegals, law students, researchers, legal technologists, developers, designers, clinics, charities, firms and people responsible for legal processes.
 
-## Safeguards
-- No client-identifying, privileged or confidential information in public repositories.
-- Clear distinction between legal information and legal advice.
-- No implied endorsement by a regulator, court, law firm or professional body.
-- Private repository access must be enforced by the database, not only the interface.
-- Contributors must understand ownership and licensing before contributing.
+## Core workflows
 
-## Current stage
-The current website is a frontend prototype with illustrative data and in-memory interactions. Authentication, persistent database CRUD, review workflows, notifications, moderation, file scanning and production compliance work remain before launch.
+1. **Discover:** browse legal problem briefs, worked examples and public projects.
+2. **Describe:** publish a problem in plain English, with its users, frequency, current workaround, synthetic sample, definition of done and non-negotiable safeguards.
+3. **Collaborate:** discuss problems, discover members and propose contributions to public projects.
+4. **Build:** create a legal technology prototype with the AI builder or work directly in Studio.
+5. **Document:** publish the data used, known failure modes, evaluation, human checks and reuse licence.
+6. **Learn:** use templates, worked examples and the proposed Precedent Sprint format.
+
+## Legal scope
+
+Every project must directly serve at least one of:
+- Legal technology and legal practice.
+- Legal research and legal education.
+- Legal operations and legal design.
+- Access to justice.
+
+The platform is not a generic startup incubator, social network, jobs board, recruitment service, vendor marketplace or source of legal advice.
+
+## Current implementation
+
+- Public problem directory with twelve clearly labelled founding seed briefs.
+- Public project directory with five worked examples using synthetic data.
+- Member project publishing, project pages and public search.
+- Community discussions, contributions and member discovery.
+- Member profiles and founder moderation tools.
+- Passwordless Supabase authentication; new accounts are 18+ only.
+- Private Studio project storage, file editing, static preview, import and export.
+- AI-assisted legal project generation through user-supplied provider credentials.
+- CaseChronicle private chronology workspace with CSV export.
+- Responsible Building, Code of Conduct, About, Contact, Terms and Privacy pages.
+- Railway deployment and GitHub Actions checks.
+
+## Explicit limitations
+
+- CaseChronicle is single-owner; no shared matters or document ingestion.
+- Studio previews supported static web files; it does not execute arbitrary backend projects.
+- AI output is a draft and must be reviewed; the user pays any external provider charges.
+- Seed briefs and worked examples are synthetic and not proof of commissioned demand.
+- Terms and Privacy remain pre-launch drafts pending operator details and qualified review.
+- No independent penetration test, formal accessibility audit or full real-device certification has been completed.
+
+## Safety and governance
+
+Never publish client-identifiable, privileged, confidential or sensitive material. Use synthetic data by default. Private records must remain protected by database row-level security, not just interface controls. Legal outputs must be labelled educational and not legal advice, with human verification required.
