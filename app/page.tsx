@@ -2,7 +2,7 @@
 import {FormEvent,useEffect,useMemo,useState} from "react";
 import type {User} from "@supabase/supabase-js";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
-import {Activity,ArrowDownToLine,BookOpen,Clock3,FileText,GitPullRequest,Menu,MessageSquare,Plus,Search,ShieldCheck,Star,Sparkles,X} from "lucide-react";
+import {Activity,ArrowDownToLine,BookOpen,Clock3,FileText,GitPullRequest,Menu,MessageSquare,Plus,Search,ShieldCheck,Sparkles,X} from "lucide-react";
 import "./workspace.css";
 import ThemeToggle from "@/components/theme-toggle";
 import {seedProblems,workedExamples} from "@/lib/seed-content";
@@ -24,7 +24,7 @@ export default function Home(){
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(""),3000);return()=>clearTimeout(t)},[toast]);
  useEffect(()=>{if(new URLSearchParams(window.location.search).get("view")==="case")setView("case")},[]);
  useEffect(()=>{if(!db)return;db.auth.getUser().then(({data})=>setUser(data.user));const {data:{subscription}}=db.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>subscription.unsubscribe()},[db]);
- useEffect(()=>{if(!db)return;void(async()=>{const {data,error}=await db.from("repositories").select("id,owner_id,slug,description,legal_area,project_type").eq("visibility","public").order("updated_at",{ascending:false}).range(0,999);if(error){console.error("Precedent request failed",error.code);note("Something went wrong. Please try again.");return}setRepos((data||[]).map((r:any)=>({id:r.id,owner:r.owner_id?"community":"precedent",name:r.slug,description:r.description,area:r.legal_area,kind:r.project_type,stars:0})))})()},[db]);
+ useEffect(()=>{if(!db)return;void(async()=>{const {data,error}=await db.from("repositories").select("id,owner_id,slug,description,legal_area,project_type").eq("visibility","public").order("updated_at",{ascending:false}).range(0,999);if(error){console.error("Precedent request failed",error.code);note("Something went wrong. Please try again.");return}setRepos((data||[]).map((r:any)=>({id:r.id,owner:r.owner_id?"community":"precedent",name:r.slug,description:r.description,area:r.legal_area,kind:r.project_type})))})()},[db]);
  useEffect(()=>{if(!db||!user)return;void(async()=>{const {data}=await db.from("case_matters").select("id,title,reference,jurisdiction").order("created_at",{ascending:false});setMatters((data||[]) as Matter[])})()},[db,user?.id]);
  useEffect(()=>{if(!db||!matter)return;void(async()=>{const {data,error}=await db.from("case_events").select("id,matter_id,event_date,title,detail,source_reference,page_reference,status").eq("matter_id",matter.id).order("event_date");if(error){console.error("Case event load failed",error.code);note("The chronology could not be loaded. Please refresh and try again.")}else setEvents((data||[]) as Ev[])})()},[db,matter?.id]);
  const results=useMemo(()=>repos.filter(r=>(area==="All"||r.area===area)&&[r.name,r.description,r.area].join(" ").toLowerCase().includes(query.toLowerCase())),[repos,area,query]);
