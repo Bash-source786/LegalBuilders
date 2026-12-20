@@ -34,6 +34,8 @@ jobs:
           git add package-lock.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Add deterministic lockfile with patched dependencies"
+          git fetch origin ${{ github.head_ref }}
+          git rebase FETCH_HEAD
           git push origin HEAD:${{ github.head_ref }}
 
 # Re-run checks for the current playbook-alignment branch head.
