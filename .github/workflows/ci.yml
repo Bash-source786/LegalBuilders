@@ -16,3 +16,5 @@ jobs:
       - run: npm install
       - run: npm run lint
       - run: npm run build
+
+# Re-run checks for the current playbook-alignment branch head.
