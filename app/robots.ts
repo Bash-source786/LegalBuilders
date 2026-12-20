@@ -1,3 +1,3 @@
 import type {MetadataRoute} from "next";
 const base=process.env.NEXT_PUBLIC_SITE_URL||"https://precedent.up.railway.app";
-export default function robots():MetadataRoute.Robots{return {rules:[{userAgent:"*",allow:["/","/about","/problems","/projects","/sprint","/templates","/responsible-building","/code-of-conduct","/contact","/terms","/privacy","/casechronicle"],disallow:["/login","/studio","/build","/account","/api","/?view=case"]}],sitemap:base+"/sitemap.xml"}}
+export default function robots():MetadataRoute.Robots{return {rules:[{userAgent:"*",allow:["/","/about","/problems","/projects","/sprint","/templates","/responsible-building","/code-of-conduct","/contact","/terms","/privacy","/casechronicle"],disallow:["/login","/search","/studio","/build","/account","/api","/?view=case"]}],sitemap:base+"/sitemap.xml"}}
