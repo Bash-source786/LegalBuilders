@@ -1,0 +1,3 @@
+"use client";
+import {useState} from "react";
+export default function ShareActions(){const [copied,setCopied]=useState(false);async function copy(){try{await navigator.clipboard.writeText(window.location.href);setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{setCopied(false)}}function linkedin(){const url="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(window.location.href);window.open(url,"_blank","noopener,noreferrer")}return <div className="public-actions"><button type="button" className="public-button secondary" onClick={copy}>{copied?"Link copied":"Copy link"}</button><button type="button" className="public-button secondary" onClick={linkedin}>Share on LinkedIn ↗</button></div>}
