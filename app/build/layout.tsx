@@ -1,0 +1,3 @@
+import type {Metadata} from "next";
+export const metadata:Metadata={title:"Build a first version | Precedent",description:"A supporting AI builder for turning a problem brief into a first prototype.",openGraph:{title:"Build a first version | Precedent",description:"A supporting AI builder for turning a problem brief into a first prototype.",images:[{url:"/precedent-logo.svg"}]},twitter:{card:"summary_large_image",title:"Build a first version | Precedent",description:"A supporting AI builder for turning a problem brief into a first prototype.",images:["/precedent-logo.svg"]}};
+export default function Layout({children}:{children:React.ReactNode}){return children}
