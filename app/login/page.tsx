@@ -2,12 +2,11 @@
 import {useState} from "react";
 import Link from "next/link";
 import {ArrowLeft,Mail,ShieldCheck} from "lucide-react";
-import {useSearchParams} from "next/navigation";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 export default function LoginPage(){
- const params=useSearchParams();const [email,setEmail]=useState("");const [sent,setSent]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [adult,setAdult]=useState(false);
+const [email,setEmail]=useState("");const [sent,setSent]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [adult,setAdult]=useState(false);
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");const supabase=createSupabaseBrowserClient();if(!supabase){setError("Sign-in is temporarily unavailable. Please try again later.");setBusy(false);return}
- const next=params.get("next")||"/";const safeNext=next.startsWith("/")&&!next.startsWith("//")?next:"/";
+ const params=new URLSearchParams(window.location.search);const next=params.get("next")||"/";const safeNext=next.startsWith("/")&&!next.startsWith("//")?next:"/";
  const {error}=await supabase.auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:window.location.origin+"/auth/callback?next="+encodeURIComponent(safeNext)}});
  if(error){console.error("Magic-link request failed",error.code);setError("We could not send a sign-in link. Check the email address and try again.");}else setSent(true);setBusy(false);
  }
