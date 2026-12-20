@@ -25,6 +25,7 @@ create unique index moderation_reports_one_per_reporter_content_idx
   on public.moderation_reports (reporter_id, content_type, content_path);
 
 alter table public.moderation_reports enable row level security;
+revoke all on table public.moderation_reports from public, anon;
 grant select, insert, update on public.moderation_reports to authenticated;
 
 create policy "Authenticated users can submit moderation reports"
