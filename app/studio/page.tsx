@@ -13,7 +13,7 @@ const starter:ProjectFile[]=[
  {path:"app.js",content:"document.querySelector('#start')?.addEventListener('click',()=>{document.querySelector('p:not(.eyebrow)').textContent='Your prototype is working. Keep building.';});"},
  {path:"README.md",content:"# New Precedent project\n\nA small prototype built in Precedent Studio.\n"}
 ];
-const safePath=(p:string)=>p.replaceAll("\\","/").replace(/^\/+/, "").split("/").every(x=>x&&x!=="."&&x!=="..")&&p.length<180;
+const safePath=(p:string)=>!!p&&p.length<180&&!p.startsWith("/")&&!/^[a-zA-Z]:/.test(p)&&!p.includes("\\")&&p.split("/").every(x=>x&&x!=="."&&x!=="..");
 export default function StudioPage(){
  const [files,setFiles]=useState<ProjectFile[]>(starter),[active,setActive]=useState("index.html"),[tab,setTab]=useState<"code"|"preview">("code"),[prompt,setPrompt]=useState(""),[provider,setProvider]=useState("openai"),[model,setModel]=useState("gpt-6.2-sol"),[apiKey,setApiKey]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState(""),[projectName,setProjectName]=useState("Untitled project"),[projectId,setProjectId]=useState<string|null>(null),[projectOptions,setProjectOptions]=useState<any[]>([]),[history,setHistory]=useState<any[]>([]),[newProjectOpen,setNewProjectOpen]=useState(false),[newProjectName,setNewProjectName]=useState("Untitled project"),[newFileOpen,setNewFileOpen]=useState(false),[newFilePath,setNewFilePath]=useState(""),[historyOpen,setHistoryOpen]=useState(false),[selectedVersion,setSelectedVersion]=useState("");
  const current=files.find(f=>f.path===active)||files[0];
