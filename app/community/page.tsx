@@ -21,7 +21,7 @@ export default function CommunityPage(){
   const [d,c,m,r]=await Promise.all([
    db.from("discussions").select("id,title,body,category,created_at,author_id,repository_id").order("created_at",{ascending:false}).limit(100),
    db.from("contributions").select("id,title,description,status,created_at,repository_id,author_id").order("created_at",{ascending:false}).limit(100),
-   db.from("profiles").select("id,username,display_name,headline,bio,location,skills").order("display_name").limit(100),
+   db.from("profiles").select("id,username,display_name,headline,bio,skills").order("display_name").limit(100),
    db.from("repositories").select("id,slug").eq("visibility","public").order("slug").limit(100)
   ]);
   if(d.error)throw d.error;if(c.error)throw c.error;if(m.error)throw m.error;if(r.error)throw r.error;
