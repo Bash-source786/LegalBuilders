@@ -28,6 +28,7 @@ export default function SiteNav(){
   </nav>
   <Link className="site-nav-search" href="/search">Search</Link>
   <ThemeToggle/>
+  {signedIn&&<Link className="site-nav-profile" href="/profile">Profile</Link>}
   <Link className="site-nav-cta" href="/problems/new">Post a problem</Link>
   <button type="button" className="site-nav-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Close navigation":"Open navigation"} aria-expanded={menuOpen} aria-controls="precedent-site-nav-links">{menuOpen?<X size={18}/>:<Menu size={18}/>}</button>
   <Link className="site-nav-account" href={signedIn?"/studio":"/login"}>{signedIn?"Your workspace":"Sign in"}</Link>
