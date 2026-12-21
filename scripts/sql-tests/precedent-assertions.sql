@@ -29,7 +29,7 @@ end $$;
 do $$
 declare
   i integer;
-  project_id uuid;
+  v_project_id uuid;
   actual_count integer;
 begin
   for i in 1..20 loop
@@ -47,18 +47,18 @@ begin
     end if;
   end;
 
-  select id into project_id
+  select id into v_project_id
   from public.studio_projects
   order by created_at
   limit 1;
 
   insert into public.studio_project_versions(project_id, name, files, created_at)
-  select project_id, 'Version ' || n, '{}'::jsonb, now() + (n || ' seconds')::interval
-  from generate_series(1, 21) as n;
+  select v_project_id, 'Version ' || n, '{}'::jsonb, now() + (n || ' seconds')::interval
+  from generate_series(1, 21) as gs(n);
 
   select count(*) into actual_count
   from public.studio_project_versions
-  where project_id = project_id;
+  where project_id = v_project_id;
 
   if actual_count <> 20 then
     raise exception 'Studio version retention expected 20 rows, received %', actual_count;
