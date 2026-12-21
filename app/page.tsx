@@ -2,7 +2,7 @@
 import {FormEvent,useEffect,useMemo,useState} from "react";
 import type {User} from "@supabase/supabase-js";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
-import {Activity,ArrowDownToLine,BookOpen,Clock3,FileText,GitPullRequest,Menu,MessageSquare,Plus,Search,ShieldCheck,Sparkles,X} from "lucide-react";
+import {Activity,ArrowDownToLine,BookOpen,Clock3,FileText,GitPullRequest,Menu,MessageSquare,Plus,Search,ShieldCheck,Sparkles,Users,X} from "lucide-react";
 import "./workspace.css";
 import ThemeToggle from "@/components/theme-toggle";
 import {seedProblems,workedExamples} from "@/lib/seed-content";
