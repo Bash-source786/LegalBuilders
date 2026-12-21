@@ -38,6 +38,10 @@ jobs:
           const problemForm = read("app/problems/new/page.tsx");
           const problemDetail = read("app/problems/[id]/page.tsx");
           const caseDemo = read("app/casechronicle/page.tsx");
+          const socialImage = read("app/opengraph-image.tsx");
+          const rootLayout = read("app/layout.tsx");
+          assert(socialImage.includes("ImageResponse") && rootLayout.includes("/opengraph-image"), "Generated social preview image must exist and be used by root metadata.");
+          assert(problemDetail.includes("/opengraph-image") && read("app/projects/[slug]/page.tsx").includes("/opengraph-image"), "Problem and project metadata must not reference missing social image assets.");
           assert(home.includes("Post a problem") && home.includes("Browse problems") && home.includes("Builder (optional)"), "Homepage problem-first actions are missing.");
           assert(community.includes("SprintInterestForm") && community.includes("Founding cohort"), "Community founding-cohort interest route is missing.");
           assert(community.includes('returnTo="/community"') && read("components/sprint-interest-form.tsx").includes('returnTo+"?waitlist=1"'), "Community interest sign-in must return to its originating page.");
