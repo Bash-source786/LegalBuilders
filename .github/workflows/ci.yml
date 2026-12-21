@@ -49,6 +49,12 @@ jobs:
           assert(problemDetail.includes("/opengraph-image") && read("app/projects/[slug]/page.tsx").includes("/opengraph-image"), "Problem and project metadata must not reference missing social image assets.");
           assert(home.includes("Post a problem") && home.includes("Browse problems") && home.includes("Builder (optional)"), "Homepage problem-first actions are missing.");
           assert(community.includes("SprintInterestForm") && community.includes("Founding cohort"), "Community founding-cohort interest route is missing.");
+          const sprintForm = read("components/sprint-interest-form.tsx");
+          const dataMap = read("PRECEDENT-DATA-MAP.md");
+          const readme = read("README.md");
+          assert(sprintForm.includes("consent_to_contact:true") && sprintForm.includes("This does not subscribe me to a newsletter.") && sprintForm.includes("Withdraw interest"), "Sprint interest must require separate contact consent and allow withdrawal.");
+          assert(readme.includes("shares the consent-based Sprint interest form") && !readme.includes("does not collect waitlist entries yet"), "README must accurately describe the Community interest form.");
+          assert(dataMap.includes("No newsletter provider or marketing email service is configured") && dataMap.includes("Automatic email notifications to the founder are **not configured**"), "Data map must not imply newsletter or founder email automation is live.");
           assert(community.includes('returnTo="/community"') && read("components/sprint-interest-form.tsx").includes('returnTo+"?waitlist=1"'), "Community interest sign-in must return to its originating page.");
           assert(sprint.includes("No dates are confirmed") && sprint.includes("SprintInterestForm") && sprint.includes("40–60 participants") && community.includes("40–60 participants"), "Sprint must show the proposed cohort range, remain honest about unconfirmed dates and expose interest registration.");
           assert(problemForm.includes("PROBLEM OWNER / REVIEWER") && problemForm.includes("ACCEPTANCE TESTS") && problemForm.includes("SYNTHETIC EXAMPLE INPUT") && problemForm.includes("EXPECTED EXAMPLE OUTPUT"), "Problem brief template is missing review and test fields.");
