@@ -28,7 +28,7 @@ export default function CommunityPage(){
   <div className="public-grid">{workedExamples.map(p=><article className="public-card" key={p.slug}><span className="public-meta">WORKED EXAMPLE · SYNTHETIC DATA</span><h2>{p.title}</h2><p>{p.what}</p><Link href={"/projects/"+p.slug}>Open example →</Link></article>)}</div>
   <h2>Practical guides</h2><p>Start with <Link className="public-link" href="/guides">the Precedent field guides</Link> on responsible building, writing testable briefs and checking AI-generated legal claims.</p><h2>Interested in taking part?</h2>
   <p>Register your interest in the founding cohort below. The same form is available on the <Link className="public-link" href="/sprint">Sprint page</Link>. This is an expression of interest only, not an application or confirmed place; dates and places are not confirmed. Do not include confidential, privileged or client-identifiable information.</p>
-  <SprintInterestForm/>
+  <SprintInterestForm returnTo="/community"/>
   <div className="public-actions"><Link className="public-button" href="/contact">Contact the founder</Link><Link className="public-button secondary" href="/problems/new">Post a problem</Link><Link className="public-button secondary" href="/sprint">Read the Sprint plan</Link></div>
  </main>;
 }
