@@ -8,7 +8,7 @@
 - Double opt-in is enabled by default on new forms and can be verified in each form's settings.
 - MailerLite's campaign emails include a one-click List-Unsubscribe header by default, alongside the visible unsubscribe link in the email.
 - Subscriber lists can be exported as CSV.
-- MailerLite states that new accounts use EU data storage in the Netherlands. Its legal documentation says UK/EU customers served by MailerLite Limited keep subscriber data in the EU and its DPA addresses UK GDPR and transfer safeguards. The contracting entity depends on the customer's account location and must be confirmed in the account.
+- MailerLite states that new accounts use EU data storage in the Netherlands. If the customer is located in the EEA, UK or Switzerland, services are provided by MailerLite Limited (Ireland) and subscriber data does not leave the EU. Customers outside those regions are served by MailerLite, Inc. in the US, and subscriber data is transferred to the US under the safeguards described in its legal documents. Confirm the contracting entity and transfer position for the actual account before choosing it.
 
 Official references:
 - Pricing and free limits: https://www.mailerlite.com/pricing
@@ -22,8 +22,8 @@ Official references:
 ## Important caveats
 
 1. The free plan stops sending when the active-subscriber or monthly-send limit is exceeded. It is suitable for an initial cohort, not an unlimited free promise.
-2. MailerLite requires a physical postal address in campaign footers. Precedent's legal operator/address is not confirmed. Do not use a fabricated address; resolve a lawful business address or PO box first.
-3. Authenticate a sending domain (SPF/DKIM/DMARC as instructed by MailerLite) before sending campaigns. A custom Precedent domain has not yet been supplied.
+2. MailerLite requires a physical postal address in campaign footers. Its help centre says a nearby post-office address or private mailbox can be used instead of a home address. Precedent's legal operator/address is not confirmed. Do not use a fabricated address; resolve a lawful business address or mailbox first.
+3. The Free plan retains MailerLite branding in the email footer. Authenticate a sending domain (SPF/DKIM/DMARC as instructed by MailerLite) before sending campaigns. A custom Precedent domain has not yet been supplied.
 4. Confirm which MailerLite legal entity contracts with the operator, the data location, subprocessors and DPA before adding subscribers.
 5. Keep the Sprint interest list separate from the newsletter. A person asking about the Sprint has not automatically consented to marketing emails.
 
