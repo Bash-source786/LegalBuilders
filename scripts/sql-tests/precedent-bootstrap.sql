@@ -138,7 +138,7 @@ create table public.sprint_waitlist (
   created_at timestamptz default now()
 );
 create or replace function private.refresh_problem_interest_counts()
-returns trigger language plpgsql as $ begin return null; end $;
+returns trigger language plpgsql as $fn$ begin return null; end $fn$;
 create or replace function private.is_precedent_moderator()
 returns boolean language sql stable as $$ select false $$;
 grant execute on function private.is_precedent_moderator() to authenticated;
