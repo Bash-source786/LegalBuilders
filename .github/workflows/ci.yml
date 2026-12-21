@@ -49,6 +49,7 @@ jobs:
           assert(sprint.includes("No dates are confirmed") && sprint.includes("SprintInterestForm"), "Sprint must remain honest about unconfirmed dates and expose interest registration.");
           assert(problemForm.includes("PROBLEM OWNER / REVIEWER") && problemForm.includes("ACCEPTANCE TESTS") && problemForm.includes("SYNTHETIC EXAMPLE INPUT") && problemForm.includes("EXPECTED EXAMPLE OUTPUT"), "Problem brief template is missing review and test fields.");
           assert(problemDetail.includes("Download the synthetic dataset") && problemDetail.includes("ProblemInterest"), "Problem detail pages must expose the dataset and interest flow.");
+          assert(problemDetail.includes('href={"/members/"+authorProfile.username}') && read("app/project/[id]/page.tsx").includes('href={"/members/"+ownerProfile.username}'), "Public problem and project authors must link to public profiles.");
           assert(caseDemo.includes("SYNTHETIC DEMO DATA") && caseDemo.includes("Back to the problem"), "CaseChronicle demo must remain labelled and linked to its originating problem.");
 
           console.log("Brand consistency, mobile navigation, preview isolation and environment examples passed.");
