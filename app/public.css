@@ -30,3 +30,5 @@
 /* The illustrated wordmark and emblem follow the active colour scheme. */
 :root[data-theme="dark"] .site-nav-brand img,
 :root[data-theme="dark"] .law-login-card > img{filter:invert(1)}
+
+.site-nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;background:var(--green);color:#fff!important;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}.site-nav-cta:hover{filter:brightness(1.08)}@media(max-width:700px){.site-nav-cta{order:2;margin-left:auto}.site-nav nav{order:4}}
