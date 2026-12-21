@@ -19,7 +19,7 @@ export default function OpenGraphImage(){
    </div>
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderTop:"1px solid #c9cdc5",paddingTop:24,fontSize:19,color:"#58625d"}}>
     <span>Start with a real problem. Build with care.</span>
-    <span style={{color:"#183b31",fontWeight:700}}>precedent.up.railway.app</span>
+    <span style={{color:"#183b31",fontWeight:700}}>PRECEDENT / PROBLEM → PEOPLE → PROGRESS</span>
    </div>
   </div>,
   {...size}
