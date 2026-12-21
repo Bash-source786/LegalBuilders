@@ -1,4 +1,4 @@
-import { isSafeGeneratedStudioPath, parseGeneratedStudioFiles } from "@/lib/studio-files";
+import { containsLikelySecret, isSafeGeneratedStudioPath, parseGeneratedStudioFiles } from "@/lib/studio-files";
 
 export const runtime = "nodejs";
 
@@ -119,6 +119,9 @@ export async function POST(request: Request) {
     for (const file of inputFiles) {
       if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string") {
         return json("One of the project files has an invalid path or content.", 400);
+      }
+      if (containsLikelySecret(file.content)) {
+        return json("Remove API keys, passwords, private keys and other credentials before sending project files to an AI provider.", 400);
       }
       const canonicalPath = file.path.toLowerCase();
       if (seenPaths.has(canonicalPath)) return json("Project files must have unique paths.", 400);
