@@ -51,6 +51,12 @@ jobs:
           assert(problemDetail.includes("Download the synthetic dataset") && problemDetail.includes("ProblemInterest"), "Problem detail pages must expose the dataset and interest flow.");
           assert(problemDetail.includes('href={"/members/"+authorProfile.username}') && read("app/project/[id]/page.tsx").includes('href={"/members/"+ownerProfile.username}'), "Public problem and project authors must link to public profiles.");
           assert(caseDemo.includes("SYNTHETIC DEMO DATA") && caseDemo.includes("Back to the problem"), "CaseChronicle demo must remain labelled and linked to its originating problem.");
+          const demoArchive = read("app/demos/page.tsx");
+          const guideOne = read("app/guides/responsible-vibecoding/page.tsx");
+          const guideThree = read("app/guides/spot-the-hallucination/page.tsx");
+          assert(demoArchive.includes("workedExamples.map") && demoArchive.includes("No Demo Friday sessions have been published yet"), "Demo archive must distinguish worked examples from actual sessions.");
+          assert(guideOne.includes('href="/problems/new"') && guideOne.includes('href="/problems"') && guideThree.includes('href="/problems/new"') && guideThree.includes('href="/problems"'), "All starter guides must end with problem-first calls to action.");
+          assert(read("docs/launch-assets/society-build-night-one-pager.md").includes("This is a proposal") && read("docs/launch-assets/four-week-linkedin-content-draft.md").includes("Status: drafts only"), "Launch outreach and content assets must remain honest drafts.");
 
           console.log("Brand consistency, mobile navigation, preview isolation and environment examples passed.");
           NODE
