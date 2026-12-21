@@ -9,8 +9,9 @@ const sprintForm = readFileSync("components/sprint-interest-form.tsx", "utf8");
 
 assert.match(migration, /revoke truncate, references, trigger on all tables in schema public from public, anon, authenticated/);
 assert.match(migration, /revoke all on table public\.profiles from public, anon, authenticated/);
-assert.match(migration, /grant select \([\s\S]*?is_public\) on table public\.profiles to anon, authenticated/);
-assert.ok(!/grant select \([\s\S]*?location/.test(migration), "Profile location must not be granted to browser roles.");
+const profileSelectGrant = migration.match(/grant select \(([\s\S]*?)\) on table public\.profiles to anon, authenticated/);
+assert.ok(profileSelectGrant && profileSelectGrant[1].includes("is_public"), "Public profile fields must remain readable.");
+assert.ok(!profileSelectGrant[1].includes("location"), "Profile location must not be granted to browser roles.");
 assert.match(migration, /grant update \(display_name, is_public\) on table public\.profiles to authenticated/);
 assert.match(migration, /revoke all on table public\.case_matters, public\.case_events[\s\S]*?from public, anon, authenticated/);
 assert.match(migration, /grant select on table public\.problem_interest_counts to anon, authenticated/);
