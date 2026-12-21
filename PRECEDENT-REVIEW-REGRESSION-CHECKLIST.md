@@ -5,6 +5,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 ## Automated checks
 
 - [ ] GitHub Actions CI passes: dependency install, audit, TypeScript check and production build.
+- [ ] CI also verifies the generated social-preview image route, profile-aware authorship links and Guides navigation.
 - [ ] Supabase migration history matches the migrations in the release branch.
 - [ ] Supabase Security Advisor reviewed; every warning has an owner and disposition.
 - [ ] No service-role key, AI provider key or other secret is committed to the repository or exposed in client bundles.
