@@ -60,7 +60,10 @@ export default function SprintInterestForm({returnTo="/sprint"}:{returnTo?:strin
    if(profileError||!updatedProfile)throw profileError||new Error("Profile not found");
    const {error}=await db.from("sprint_waitlist").upsert({user_id:userId,role,problem_interest:problem,consent_to_contact:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(error)throw error;
-   setExisting(true);setNotice("Your Sprint interest has been saved. This is not an application or a confirmed place; dates are not yet confirmed.");
+   setExisting(true);
+   let notificationSent=true;
+   if(!existing){const notification=await fetch("/api/notifications/sprint-interest",{method:"POST"});notificationSent=notification.ok}
+   setNotice(notificationSent?"Your Sprint interest has been saved. This is not an application or a confirmed place; dates are not yet confirmed.":"Your Sprint interest has been saved, but the founder email alert is not configured yet.");
   }catch{setNotice("We could not save your interest. Please try again.")}finally{setBusy(false)}
  }
 
