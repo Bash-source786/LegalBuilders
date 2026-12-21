@@ -16,7 +16,12 @@ export async function POST(req:Request){
   else if(p==="anthropic"){url="https://api.anthropic.com/v1/messages";headers={"x-api-key":k,"anthropic-version":"2023-06-01","content-type":"application/json"};body={model:m,max_tokens:9000,system,messages:[{role:"user",content:userPrompt}]};}
   else{url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent";headers={"x-goog-api-key":k,"Content-Type":"application/json"};body={systemInstruction:{parts:[{text:system}]},contents:[{role:"user",parts:[{text:userPrompt}]}],generationConfig:{maxOutputTokens:9000}};}
   const r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body),signal:AbortSignal.timeout(90000),cache:"no-store"}),d=await r.json().catch(()=>({}));
-  if(!r.ok){const msg=typeof d.error?.message==="string"?d.error.message:typeof d.message==="string"?d.message:"Provider request failed ("+r.status+"). Check your key, model and billing.";return json(msg.slice(0,350),502);}
+  if(!r.ok){
+   const code=typeof d.error?.code==="string"?d.error.code:typeof d.error?.type==="string"?d.error.type:"provider_error";
+   console.error("AI provider request failed",{provider:p,status:r.status,code});
+   const message=r.status===401||r.status===403?"The provider rejected this API key. Check the key and account permissions.":r.status===429?"The provider rate or usage limit was reached. Check your plan and try again later.":r.status>=500?"The AI provider is temporarily unavailable. Try again later.":"The provider could not complete the request. Check the model ID and request settings.";
+   return json(message,502);
+  }
   const output=p==="openai"?(d.output||[]).flatMap((x:any)=>x.content||[]).filter((x:any)=>x.type==="output_text").map((x:any)=>x.text).join("\n"):p==="anthropic"?(d.content||[]).filter((x:any)=>x.type==="text").map((x:any)=>x.text).join("\n"):p==="gemini"?(d.candidates?.[0]?.content?.parts||[]).map((x:any)=>x.text||"").join("\n"):d.choices?.[0]?.message?.content||"";
   if(!output)return json("The provider returned an empty response.",502);
   if(output.length>50000)return json("The generated project is too large. Ask for a smaller change.",502);
