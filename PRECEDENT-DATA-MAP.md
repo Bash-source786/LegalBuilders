@@ -23,7 +23,7 @@ This map describes the repository and connected Supabase project as inspected fo
 | User-selected AI provider | Receives the user's prompt and project-file context when they choose to use the optional AI builder or Studio AI feature. | Supported providers include OpenAI, Anthropic, Google Gemini and OpenRouter. The user supplies their own API key. Provider-side retention, training, region and contractual role depend on the selected provider and account settings; **verify**. |
 | Analytics | No analytics SDK or analytics provider was identified in the application package/source inspected. | Railway/Supabase operational telemetry and provider-side analytics/logging still need checking. |
 
-No newsletter provider or marketing email service is configured in the repository. No waitlist or Sprint application form is currently implemented.
+No newsletter provider or marketing email service is configured in the repository. An authenticated, consent-based Sprint interest list is now implemented; a formal Sprint application form is not.
 
 ## 3. Data collected by feature
 
@@ -54,6 +54,12 @@ No newsletter provider or marketing email service is configured in the repositor
 - The project form collects project name, description, legal area, project type, selected originating brief, demo description, data description, failure modes, evaluation, human-check description and licence.
 - The project is stored in the public repositories table with public visibility and is publicly readable.
 - Synthetic-data and legal-safety confirmations are included in the publishing flow.
+
+### Sprint interest list
+- Signed-in users aged 18+ can register an interest in the proposed Sprint. The form shows the account name and confirmed Supabase Auth email, asks for role and a problem of interest, and requires explicit consent to be contacted about the Sprint.
+- The table stores user ID, role, selected problem and consent timestamp metadata; it does not duplicate the name or email. The founder can export the list by joining the table to profiles and auth.users in Supabase.
+- Users can update or withdraw their own entry. RLS prevents one user from reading another user's entry.
+- No automated founder notification or marketing email is configured. The interest list is not a newsletter subscription and is not an application or confirmed place.
 
 ### Community discussions and contributions
 - The database contains discussions and contributions tables. Authenticated users can create their own discussions and contributions subject to row-level policies.
@@ -123,7 +129,7 @@ The following are not established by the code and must not be guessed in the fin
 
 - Terms of Use and Privacy Notice remain marked as drafts and have not been legally reviewed.
 - The legal operator and formal contact details are incomplete.
-- No functioning newsletter subscription or Sprint application is present. Per-problem interest registration is implemented; automatic founder email alerts are not configured.
+- No functioning newsletter subscription or formal Sprint application is present. Per-problem interest registration and the consent-based Sprint interest list are implemented; automatic founder email alerts are not configured.
 - No Sprint dates, venue, cohort size or application window have been confirmed.
 - No custom domain or old-domain redirect has been supplied/configured in this code change.
 - Profile visibility control is implemented with an additive migration and owner-aware RLS policy; confirm the public/private toggle in a signed-in browser test.
