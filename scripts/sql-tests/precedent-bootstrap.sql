@@ -126,6 +126,7 @@ create table public.studio_projects (
 create table public.studio_project_versions (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  owner_id uuid not null,
   name text not null,
   files jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
@@ -171,8 +172,8 @@ create policy profile_owner_update on public.profiles for update to authenticate
 create policy issue_owner_all on public.issues for all to authenticated using (author_id=(select auth.uid())) with check (author_id=(select auth.uid()));
 create policy contribution_owner_all on public.contributions for all to authenticated using (author_id=(select auth.uid())) with check (author_id=(select auth.uid()));
 create policy studio_project_owner_all on public.studio_projects for all to authenticated using (owner_id=(select auth.uid())) with check (owner_id=(select auth.uid()));
-create policy studio_version_owner_read on public.studio_project_versions for select to authenticated using (exists(select 1 from public.studio_projects p where p.id=project_id and p.owner_id=(select auth.uid())));
-create policy studio_version_owner_insert on public.studio_project_versions for insert to authenticated with check (exists(select 1 from public.studio_projects p where p.id=project_id and p.owner_id=(select auth.uid())));
+create policy studio_version_owner_read on public.studio_project_versions for select to authenticated using (owner_id=(select auth.uid()) and exists(select 1 from public.studio_projects p where p.id=project_id and p.owner_id=(select auth.uid())));
+create policy studio_version_owner_insert on public.studio_project_versions for insert to authenticated with check (owner_id=(select auth.uid()) and exists(select 1 from public.studio_projects p where p.id=project_id and p.owner_id=(select auth.uid())));
 create policy sprint_waitlist_owner_all on public.sprint_waitlist for all to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()));
 
 create trigger touch_studio_project_updated_at
