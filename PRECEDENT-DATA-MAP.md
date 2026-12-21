@@ -1,0 +1,128 @@
+# Precedent — factual data and processor map
+
+**Prepared:** 21 December 2026  
+**Purpose:** factual handover for a qualified solicitor and the operator. This is not legal advice, a privacy notice, a DPIA or a substitute for checking live provider dashboards.
+
+This map describes the repository and connected Supabase project as inspected for the December 2026 review. Items marked **verify** require confirmation in the relevant provider dashboard or by the operator before the Privacy Notice is finalised.
+
+## 1. Operator and contact
+
+- Public founder attribution: Bashir Bajwa.
+- Public contact route: LinkedIn profile linked from the Contact page.
+- Legal operator entity, registered/service address, formal privacy contact and complaints contact: **not confirmed**.
+- Minimum account age: 18+. Account creation requires an age attestation and the current terms version in Supabase Auth user metadata. The database trigger rejects new accounts without those values.
+- The age attestation is an account-creation gate, not an independent identity or age-verification process.
+
+## 2. Services and processors
+
+| Service | Observed purpose | Status / questions |
+|---|---|---|
+| Railway | Hosts the Next.js application. | Current deployment region is described in the existing Privacy draft as Amsterdam (AMS). **Verify** live service, region, logs, backups, retention and subprocessors in Railway. |
+| Supabase | Authentication, Postgres database, row-level security and saved Studio project storage. | Connected project: Legal Builders; region observed as eu-west-2 (London). **Verify** backups, log retention, support access, subprocessors and contractual terms. |
+| Supabase Auth email delivery | Sends passwordless sign-in links. | The application calls Supabase Auth OTP. The configured SMTP/email sender and delivery provider are **unknown — verify in Auth settings**. |
+| User-selected AI provider | Receives the user's prompt and project-file context when they choose to use the optional AI builder or Studio AI feature. | Supported providers include OpenAI, Anthropic, Google Gemini and OpenRouter. The user supplies their own API key. Provider-side retention, training, region and contractual role depend on the selected provider and account settings; **verify**. |
+| Analytics | No analytics SDK or analytics provider was identified in the application package/source inspected. | Railway/Supabase operational telemetry and provider-side analytics/logging still need checking. |
+
+No newsletter provider or marketing email service is configured in the repository. No waitlist or Sprint application form is currently implemented.
+
+## 3. Data collected by feature
+
+### Account creation and sign-in
+- Email address supplied to Supabase Auth for passwordless sign-in.
+- New-account metadata includes the 18+ confirmation, confirmation timestamp and terms version.
+- Supabase maintains the authentication user, session and associated cookies.
+- The current app does not expose a self-service account deletion flow in the inspected pages. **Retention and deletion process: unknown — decide and implement.**
+
+### Profile records
+- Database profile fields include username, display name, headline, biography, location, skills and interests.
+- The current profile row-level policy permits public reads. The public profile page currently selects display name, username, headline, biography, skills and interests; the database also contains a location field.
+- A member-controlled public/private visibility setting is **not implemented**. Decide whether to retain public-by-default profiles and add a clear opt-out, or restrict visibility until that control exists.
+
+### Public problem submissions
+- The form collects title, who has the problem, frequency, current workaround, synthetic example, desired outcome, definition of done and prohibited outcomes.
+- The safety confirmation is appended to the published discussion body.
+- Publishing requires an authenticated account. The resulting problem brief is stored in the public discussions table and is publicly readable.
+- The form warns that posts publish immediately and must not contain client-identifiable, confidential or privileged information.
+- First-post human approval is **not implemented**; the current model is immediate publication plus a separate report/takedown process. Decide whether to introduce first-post review before public launch.
+
+### Public project publishing
+- The project form collects project name, description, legal area, project type, selected originating brief, demo description, data description, failure modes, evaluation, human-check description and licence.
+- The project is stored in the public repositories table with public visibility and is publicly readable.
+- Synthetic-data and legal-safety confirmations are included in the publishing flow.
+
+### Community discussions and contributions
+- The database contains discussions and contributions tables. Authenticated users can create their own discussions and contributions subject to row-level policies.
+- The Community page has been changed to a founding-cohort information page and no longer queries or displays empty discussions, contributions or member lists.
+- Historical/community records, if any, remain in the database and their access policies remain active.
+
+### CaseChronicle
+- Private matter records include title, reference, jurisdiction, matter type and notes.
+- Chronology events include event date, title, detail, source reference, page reference and verification status.
+- Case matter and event tables have row-level security policies that restrict reads and writes to the authenticated matter owner.
+- The public CaseChronicle demo is static synthetic data and does not read private matter records.
+- The current public demo has filtering and CSV export. It is not an ingestion or automated evidence-extraction service.
+
+### Studio
+- Saved Studio projects include project name, description and JSON file contents; version history stores snapshots of project files.
+- Server routes require an authenticated user and rely on owner-scoped database policies.
+- Unsaved Studio work is also stored in browser local storage under precedent-studio-v1; the selected theme is stored under precedent-theme.
+- The Studio preview is sandboxed. It supports static previews and does not run arbitrary server-side projects.
+
+### Moderation reports
+- Reports collect reporter account ID, content type, content ID/path, reason and optional description.
+- Reports are private to designated moderators under row-level security; authenticated users may submit reports for themselves.
+- Moderators can review, update and hide/restore reported content.
+
+### Optional AI builder / Studio AI
+- The user enters their own provider API key and model ID.
+- The browser sends the key, prompt and selected project-file context to the Precedent Next.js API route. The route forwards the key in the provider-specific authentication header and sends the prompt/files to the chosen provider.
+- The inspected route does not write the key to the Precedent database or local storage. The key is held in the request flow and is not deliberately persisted by the application.
+- Hosting/provider infrastructure logs, request tracing and third-party provider retention are **not verified**. Do not promise that no infrastructure or provider logs exist.
+- Users are warned not to submit confidential, privileged or client-identifiable material.
+
+## 4. Database access controls observed
+
+- Row-level security is enabled on the inspected public application tables.
+- Private CaseChronicle matter and event rows are owner-scoped.
+- Studio projects and version history are owner-scoped.
+- Moderation reports are readable/updatable only by the designated moderator function; users can submit reports for themselves.
+- Public problems and public repositories are intentionally readable without an account.
+- Profile rows currently have a public-read policy. There is no profile visibility column or member-facing visibility switch in the current schema.
+- Discussion rows without a repository are publicly readable; authenticated users can create their own posts.
+- These observations are a point-in-time schema/policy inspection, not an independent penetration test.
+
+## 5. Cookies, browser storage and telemetry
+
+- Supabase Auth maintains browser session state through the Supabase client/SSR cookie integration.
+- The colour theme is stored in local storage as precedent-theme.
+- Unsaved Studio project name/files are stored in local storage as precedent-studio-v1.
+- No analytics SDK was found in the inspected package manifest or source. **Verify** hosting logs, database logs, error monitoring, email provider telemetry and third-party AI provider telemetry.
+- No cookie banner or consent-management platform was identified in the inspected application.
+
+## 6. Retention, deletion and unresolved decisions
+
+The following are not established by the code and must not be guessed in the final Privacy Notice:
+
+1. Legal operator entity, service address and monitored privacy/complaints contact.
+2. Retention periods for accounts, profiles, public posts, projects, private matter records, moderation reports, logs, backups and email delivery records.
+3. Account deletion and content deletion process, including backups and any retained moderation records.
+4. Hosting/database/email/AI provider contractual roles, subprocessors, data locations and transfer safeguards.
+5. Provider-side API key/prompt logging, retention and training settings for each supported AI provider.
+6. Profile visibility choice and how a member changes it.
+7. Moderation model: immediate publication versus first-post approval, reporting and takedown handling.
+8. IP/licensing defaults for user-posted problems and projects.
+9. Whether the planned waitlist, Sprint application and newsletter will be implemented; if so, the provider, data collected, lawful basis, double opt-in, unsubscribe, export and retention.
+10. Whether any analytics or tracking will be introduced.
+
+## 7. Current launch blockers
+
+- Terms of Use and Privacy Notice remain marked as drafts and have not been legally reviewed.
+- The legal operator and formal contact details are incomplete.
+- No functioning waitlist, newsletter subscription or Sprint application is present.
+- No Sprint dates, venue, cohort size or application window have been confirmed.
+- No custom domain or old-domain redirect has been supplied/configured in this code change.
+- Profile visibility control is missing while profile rows are publicly readable.
+- Supabase's current security advisor reports that leaked-password protection is disabled. Passwordless email-link sign-in is the current account flow, but the setting should still be reviewed and enabled in the Supabase Auth dashboard.
+- Independent penetration testing, accessibility certification and a complete real-device/mobile-data test have not been completed.
+
+**Do not remove the draft banners or claim these items are complete until the operator has made the decisions, the relevant provider settings have been checked and a qualified solicitor has reviewed the final documents.**
