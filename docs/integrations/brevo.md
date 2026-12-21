@@ -24,7 +24,7 @@ Add these in Railway → Precedent service → Variables. Never commit their val
 - `PRECEDENT_NOTIFICATION_EMAIL`: inbox that should receive Sprint-interest alerts.
 - `PRECEDENT_SITE_URL`: `https://precedent.up.railway.app` until a custom domain is configured.
 
-After saving the variables, redeploy the service.
+Set `NEXT_PUBLIC_NEWSLETTER_ENABLED=true` only after the Brevo account, list, DOI template, verified sender and API key are ready. Until then, the site shows an honest 'subscriptions will open' message instead of a broken form. After saving all variables, redeploy the service.
 
 ## What the integration does
 
