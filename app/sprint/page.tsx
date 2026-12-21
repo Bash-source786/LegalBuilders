@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import SprintInterestForm from "@/components/sprint-interest-form";
+import NewsletterSignup from "@/components/newsletter-signup";
 import "../public.css";
 
 export const metadata={title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed."};
@@ -11,7 +12,8 @@ export default function Sprint(){
   <p className="public-kicker">A COHORT, NOT A FORUM</p>
   <h1>The Precedent Sprint.</h1>
   <p className="public-lede">A proposed four-week, problem-first build programme. Small teams choose a seed brief, make a prototype with synthetic data, test it honestly and show what they learned.</p>
-  <SprintInterestForm/><section className="public-warning"><b>Applications are not open. No dates are confirmed.</b> The schedule below is the proposed format, not an announced event. A kickoff date, Demo Friday dates, time zone, session length, venue, cohort size and application window will be published only when they are confirmed.</section>
+  <SprintInterestForm/>
+  <NewsletterSignup/><section className="public-warning"><b>Applications are not open. No dates are confirmed.</b> The schedule below is the proposed format, not an announced event. A kickoff date, Demo Friday dates, time zone, session length, venue, cohort size and application window will be published only when they are confirmed.</section>
   <div className="public-detail"><b>Proposed cohort size</b><span>Proposed cap: 40 participants. This is a planning limit, not an open application or a confirmed place.</span></div>
   <div className="public-detail"><b>Week 0 · Recruit</b><span>Invite people through societies and clinics, match problem-owners with builders and choose briefs.</span></div>
   <div className="public-detail"><b>Week 1 · Kickoff</b><span>Proposed 45-minute session on standards, synthetic data, templates and team plans. The session time is not yet scheduled.</span></div>
