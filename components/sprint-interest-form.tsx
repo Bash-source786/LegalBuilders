@@ -61,9 +61,17 @@ export default function SprintInterestForm({returnTo="/sprint"}:{returnTo?:strin
    const {error}=await db.from("sprint_waitlist").upsert({user_id:userId,role,problem_interest:problem,consent_to_contact:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(error)throw error;
    setExisting(true);
-   let notificationSent=true;
-   if(!existing){const notification=await fetch("/api/notifications/sprint-interest",{method:"POST"});notificationSent=notification.ok}
-   setNotice(notificationSent?"Your Sprint interest has been saved. This is not an application or a confirmed place; dates are not yet confirmed.":"Your Sprint interest has been saved, but the founder email alert is not configured yet.");
+   const notification=await fetch("/api/notifications/sprint-interest",{method:"POST"});
+   const notificationBody=await notification.json().catch(()=>({}));
+   if(notification.ok){
+    setNotice("Your Sprint interest has been saved. This is not an application or a confirmed place; dates are not yet confirmed.");
+   }else if(notificationBody.configured===false){
+    setNotice("Your Sprint interest has been saved, but the founder email alert is not configured yet.");
+   }else if(notification.status===409){
+    setNotice("Your Sprint interest has been saved. The founder alert has already been sent or is currently being processed.");
+   }else{
+    setNotice("Your Sprint interest has been saved, but the founder alert could not be sent. Save your interest again later to retry.");
+   }
   }catch{setNotice("We could not save your interest. Please try again.")}finally{setBusy(false)}
  }
 
