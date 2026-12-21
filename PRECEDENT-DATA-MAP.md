@@ -44,7 +44,7 @@ No newsletter provider or marketing email service is configured in the repositor
 - Row-level security allows a user to read/delete only their own registrations. A separate public table exposes aggregate counts only; it contains no user IDs or email addresses. A private-schema trigger maintains those counts.
 - The founder can export registrations from Supabase with an appropriately privileged account using: SELECT u.email, i.problem_key, i.interest_type, i.created_at FROM public.problem_interests i JOIN auth.users u ON u.id = i.user_id ORDER BY i.created_at DESC.
 - Automatic email notifications to the founder are **not configured**; a mail provider and alert workflow still need to be selected.
-- The form collects title, who has the problem, frequency, current workaround, synthetic example, desired outcome, definition of done and prohibited outcomes.
+- The form collects title, who has the problem, an optional problem-owner/practitioner reviewer description, frequency (which may be marked unverified), current workaround, synthetic example input, expected example output, optional sample notes, desired outcome, acceptance tests, definition of done and prohibited outcomes.
 - The safety confirmation is appended to the published discussion body.
 - Publishing requires an authenticated account. The resulting problem brief is stored in the public discussions table and is publicly readable.
 - The form warns that posts publish immediately and must not contain client-identifiable, confidential or privileged information.
