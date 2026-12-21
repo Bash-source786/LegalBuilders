@@ -49,7 +49,7 @@ export default function ProfileSettings(){
    <div className="public-detail"><b>Visibility</b><span>{profile.is_public?"Public":"Private"}</span></div>
    <p>{profile.is_public?"Anyone can view your public profile and the public work attached to it.":"Your profile is hidden from public profile pages. Your account and private work remain available to you."}</p>
    <button className="public-button" type="button" onClick={toggle} disabled={busy}>{busy?"Saving…":profile.is_public?"Make profile private":"Make profile public"}</button>
-   {profile.is_public&&<p><Link className="public-link" href={"/members/"+profile.username}>View your public profile →</Link></p>}
+   {profile.is_public&&<p><Link className="public-link" href={"/people/"+profile.username}>View your public profile →</Link></p>}
   </section>:<section className="public-warning">{notice}{notice.startsWith("Sign in")&&<p><Link className="public-link" href="/login?next=/profile">Sign in →</Link></p>}</section>}
   {notice&&profile&&<p className="public-status" role="status">{notice}</p>}
   <p className="public-meta">New profiles are public by default. You can change this setting at any time. Hiding your profile does not delete public problems or projects you have already published.</p>
