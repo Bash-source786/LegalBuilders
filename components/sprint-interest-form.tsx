@@ -61,7 +61,13 @@ export default function SprintInterestForm({returnTo="/sprint"}:{returnTo?:strin
    const {error}=await db.from("sprint_waitlist").upsert({user_id:userId,role,problem_interest:problem,consent_to_contact:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(error)throw error;
    setExisting(true);
-   const notification=await fetch("/api/notifications/sprint-interest",{method:"POST"});
+   let notification:Response;
+   try{
+    notification=await fetch("/api/notifications/sprint-interest",{method:"POST"});
+   }catch{
+    setNotice("Your Sprint interest has been saved, but the founder alert could not be reached. Save again later to retry.");
+    return;
+   }
    const notificationBody=await notification.json().catch(()=>({}));
    if(notification.ok){
     setNotice("Your Sprint interest has been saved. This is not an application or a confirmed place; dates are not yet confirmed.");
