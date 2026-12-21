@@ -55,6 +55,7 @@ jobs:
           assert(sprintForm.includes("consent_to_contact:true") && sprintForm.includes("This does not subscribe me to a newsletter.") && sprintForm.includes("Withdraw interest"), "Sprint interest must require separate contact consent and allow withdrawal.");
           const login = read("app/login/page.tsx");
           assert(login.includes("signInWithOtp") && !login.includes("signInWithPassword") && login.includes("18 or older"), "Account access must remain passwordless and retain the 18+ signup attestation.");
+          assert(login.includes("Your profile starts public") && login.includes("Problems and projects you have already published remain public"), "Signup must explain public-by-default profile visibility and the limits of hiding a profile.");
           assert(readme.includes("shares the consent-based Sprint interest form") && !readme.includes("does not collect waitlist entries yet"), "README must accurately describe the Community interest form.");
           assert(dataMap.includes("No newsletter provider or marketing email service is configured") && dataMap.includes("Automatic email notifications to the founder are **not configured**"), "Data map must not imply newsletter or founder email automation is live.");
           assert(community.includes('returnTo="/community"') && read("components/sprint-interest-form.tsx").includes('returnTo+"?waitlist=1"'), "Community interest sign-in must return to its originating page.");
