@@ -100,7 +100,7 @@ No newsletter provider or marketing email service is configured in the repositor
 - Public problems and public repositories are intentionally readable without an account.
 - Profile rows have an is_public flag, defaulting to true. The select policy allows public reads only while is_public is true, and always permits the owner to read their own row. Members can change the setting at /profile.
 - Discussion rows without a repository are publicly readable; authenticated users can create their own posts.
-- These observations are a point-in-time schema/policy inspection, not an independent penetration test.
+- These observations are a point-in-time schema/policy inspection, not an independent penetration test. A further live SQL review confirmed RLS is enabled on the inspected public application tables; owner-scoped policies were observed for private CaseChronicle and Studio records, Sprint-interest rows, problem-interest rows and profile visibility. Security-definer helper functions in the private schema use an empty search_path and are not executable by anon; the public trigger functions inspected are not executable by anon or authenticated roles. This does not establish that every application route is free of authorization defects.
 
 ## 5. Cookies, browser storage and telemetry
 
@@ -133,7 +133,7 @@ The following are not established by the code and must not be guessed in the fin
 - No Sprint dates, venue, cohort size or application window have been confirmed.
 - No custom domain or old-domain redirect has been supplied/configured in this code change.
 - Profile visibility control is implemented with an additive migration and owner-aware RLS policy; confirm the public/private toggle in a signed-in browser test.
-- Supabase's current security advisor reports that leaked-password protection is disabled. Passwordless email-link sign-in is the current account flow, but the setting should still be reviewed and enabled in the Supabase Auth dashboard.
+- Supabase's current Security Advisor reports `auth_leaked_password_protection` as disabled. The current application uses passwordless email magic links only; it does not offer password creation or password sign-in. Supabase documents leaked-password protection as a Pro-plan-and-above Auth feature. The warning remains visible in the project advisor, but it does not describe an active password-based login path in this application. Reassess before introducing password authentication or changing plans. Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection.
 - Independent penetration testing, accessibility certification and a complete real-device/mobile-data test have not been completed.
 
 **Do not remove the draft banners or claim these items are complete until the operator has made the decisions, the relevant provider settings have been checked and a qualified solicitor has reviewed the final documents.**
