@@ -66,3 +66,10 @@ Never expose a Supabase service-role or secret key in browser code.
 ## Database changes
 
 Database migrations are tracked in `supabase/migrations`. A few numbered legacy migration filenames remain as historical schema references. They are not current product branding; the applied production migration history uses timestamped versions.
+
+## Review and release documents
+
+- `PRECEDENT-DATA-MAP.md` — factual data and processor map for solicitor review.
+- `NEWSLETTER-SETUP.md` — free newsletter provider recommendation and acceptance tests.
+- `PRECEDENT-REVIEW-REGRESSION-CHECKLIST.md` — logged-out, signed-in, phone, accessibility and launch-gate regression checks.
+- `SOCIETY-BUILD-NIGHT-ONE-PAGER.md` and `FOUR-WEEK-CONTENT-PLAN.md` — founding-phase outreach and content planning.
