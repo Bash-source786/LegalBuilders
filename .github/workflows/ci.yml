@@ -25,6 +25,8 @@ jobs:
           const publicCss = read("app/public.css");
           const studio = read("app/studio/page.tsx");
           const env = read(".env.example");
+          const nextConfig = read("next.config.ts");
+          for (const header of ["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy", "Strict-Transport-Security"]) assert(nextConfig.includes(header), `Missing security header: ${header}`);
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert(logo.includes("PRECEDENT") && logo.includes('cx="160" cy="169" r="129"') && logo.includes("VR visor"), "The illustrated Precedent wordmark is incomplete.");
           assert(mark.includes('cx="160" cy="169" r="129"') && mark.includes("VR visor"), "The illustrated Precedent mark is incomplete.");
