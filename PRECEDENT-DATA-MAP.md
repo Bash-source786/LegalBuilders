@@ -35,8 +35,8 @@ No newsletter provider or marketing email service is configured in the repositor
 
 ### Profile records
 - Database profile fields include username, display name, headline, biography, location, skills and interests.
-- The current profile row-level policy permits public reads. The public profile page currently selects display name, username, headline, biography, skills and interests; the database also contains a location field.
-- A member-controlled public/private visibility setting is **not implemented**. Decide whether to retain public-by-default profiles and add a clear opt-out, or restrict visibility until that control exists.
+- Profile rows are public by default, but a member-controlled visibility setting is now implemented. Members can switch their profile to private at /profile; the RLS policy then restricts reads to the owner.
+- The public profile page selects display name, username, headline, biography, skills and interests; the database also contains a location field, which is not selected by that page.
 
 ### Public problem submissions
 - The form collects title, who has the problem, frequency, current workaround, synthetic example, desired outcome, definition of done and prohibited outcomes.
@@ -87,7 +87,7 @@ No newsletter provider or marketing email service is configured in the repositor
 - Studio projects and version history are owner-scoped.
 - Moderation reports are readable/updatable only by the designated moderator function; users can submit reports for themselves.
 - Public problems and public repositories are intentionally readable without an account.
-- Profile rows currently have a public-read policy. There is no profile visibility column or member-facing visibility switch in the current schema.
+- Profile rows have an is_public flag, defaulting to true. The select policy allows public reads only while is_public is true, and always permits the owner to read their own row. Members can change the setting at /profile.
 - Discussion rows without a repository are publicly readable; authenticated users can create their own posts.
 - These observations are a point-in-time schema/policy inspection, not an independent penetration test.
 
@@ -121,7 +121,7 @@ The following are not established by the code and must not be guessed in the fin
 - No functioning waitlist, newsletter subscription or Sprint application is present.
 - No Sprint dates, venue, cohort size or application window have been confirmed.
 - No custom domain or old-domain redirect has been supplied/configured in this code change.
-- Profile visibility control is missing while profile rows are publicly readable.
+- Profile visibility control is implemented with an additive migration and owner-aware RLS policy; confirm the public/private toggle in a signed-in browser test.
 - Supabase's current security advisor reports that leaked-password protection is disabled. Passwordless email-link sign-in is the current account flow, but the setting should still be reviewed and enabled in the Supabase Auth dashboard.
 - Independent penetration testing, accessibility certification and a complete real-device/mobile-data test have not been completed.
 
