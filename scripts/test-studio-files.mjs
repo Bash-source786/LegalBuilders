@@ -19,6 +19,7 @@ runInNewContext(compiled, sandbox);
 const {
   isSafeStudioPath,
   isSafeGeneratedStudioPath,
+  containsLikelySecret,
   validateStudioFiles,
   parseGeneratedStudioFiles,
   readJsonBody,
@@ -35,6 +36,12 @@ assert.equal(isSafeGeneratedStudioPath(".env.production"), false);
 assert.equal(isSafeGeneratedStudioPath("keys/id_rsa"), false);
 assert.equal(isSafeGeneratedStudioPath("keys/private.pem"), false);
 assert.equal(isSafeGeneratedStudioPath(".env.example"), true);
+assert.equal(isSafeGeneratedStudioPath("secrets.json"), false);
+assert.equal(isSafeGeneratedStudioPath(".aws/credentials"), false);
+assert.equal(isSafeGeneratedStudioPath(".npmrc"), false);
+assert.equal(containsLikelySecret("OPENAI_API_KEY=sk-proj-123456789012345678901234"), true);
+assert.equal(containsLikelySecret("-----BEGIN PRIVATE KEY-----"), true);
+assert.equal(containsLikelySecret("OPENAI_API_KEY=your_placeholder_value"), false);
 
 const valid = validateStudioFiles([
   { path: "index.html", content: "<main>Legal technology</main>" },
@@ -48,6 +55,8 @@ assert.equal(validateStudioFiles([
 assert.equal(validateStudioFiles([{ path: "large.txt", content: "😀".repeat(26_000) }]), null);
 assert.equal(validateStudioFiles([{ path: "escaped.txt", content: String.fromCharCode(0).repeat(90_000) }]), null);
 assert.equal(validateStudioFiles([{ path: "../escape.txt", content: "x" }]), null);
+assert.equal(validateStudioFiles([{ path: "secrets.json", content: "{}" }]), null);
+assert.equal(validateStudioFiles([{ path: "README.md", content: "ghp_abcdefghijklmnopqrstuvwxyz1234567890" }]), null);
 
 const generated = parseGeneratedStudioFiles(JSON.stringify({
   files: [{ path: "index.html", content: "<main>Safe output</main>" }],
@@ -64,6 +73,11 @@ assert.equal(parseGeneratedStudioFiles(JSON.stringify({
   files: [{ path: "index.html", content: "😀".repeat(12_000) }],
 }), 8, 45_000), null);
 assert.equal(parseGeneratedStudioFiles("not JSON", 8, 45_000), null);
+assert.equal(parseGeneratedStudioFiles(JSON.stringify({
+  files: [{ path: "README.md", content: "AKIA1234567890ABCDEF" }],
+}), 8, 45_000), null);
+const aiRoute = readFileSync("app/api/ai/code/route.ts", "utf8");
+assert.ok(aiRoute.includes("containsLikelySecret(file.content)"), "AI context must be checked for credentials before being sent to a provider.");
 
 const parsed = await readJsonBody(new Request("https://example.test", {
   method: "POST",
