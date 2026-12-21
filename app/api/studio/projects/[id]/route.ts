@@ -21,7 +21,8 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       .eq("id", id)
       .single();
 
-    if (error || !data) return fail("Project not found.", 404);
+    if (error?.code === "PGRST116" || !data) return fail("Project not found.", 404);
+    if (error) return fail("Could not load project.", 500);
     return NextResponse.json({ project: data }, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
     return fail("Could not load project.", 500);
@@ -61,7 +62,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       .select("id,name,description,updated_at")
       .single();
 
-    if (error || !data) return fail("Could not save project. Check that you own it.", 404);
+    if (error?.code === "PGRST116" || !data) return fail("Project not found or you do not own it.", 404);
+    if (error) return fail("Could not save project.", 500);
 
     let historySaved = true;
     if (files) {
@@ -92,8 +94,14 @@ export async function DELETE(_request: NextRequest, { params }: { params: Promis
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return fail("Sign in to delete projects.", 401);
 
-    const { error } = await supabase.from("studio_projects").delete().eq("id", id);
+    const { data, error } = await supabase
+      .from("studio_projects")
+      .delete()
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
     if (error) return fail("Could not delete project.", 500);
+    if (!data) return fail("Project not found or you do not own it.", 404);
     return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return fail("Could not delete project.", 500);
