@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import type {FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 import {seedProblems} from "@/lib/seed-content";
@@ -49,7 +50,7 @@ export default function SprintInterestForm(){
   setShowForm(true);
  }
 
- async function submit(event:React.FormEvent<HTMLFormElement>){
+ async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   const db=createSupabaseBrowserClient();if(!db||!userId||busy)return;
   if(!name.trim()||!role||!problem||!consent){setNotice("Complete every field and confirm that Precedent may contact you about the Sprint.");return}
