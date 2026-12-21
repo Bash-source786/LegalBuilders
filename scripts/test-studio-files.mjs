@@ -20,6 +20,7 @@ const {
   isSafeStudioPath,
   isSafeGeneratedStudioPath,
   validateStudioFiles,
+  parseGeneratedStudioFiles,
   readJsonBody,
 } = module.exports;
 
@@ -46,6 +47,22 @@ assert.equal(validateStudioFiles([
 ]), null);
 assert.equal(validateStudioFiles([{ path: "large.txt", content: "😀".repeat(26_000) }]), null);
 assert.equal(validateStudioFiles([{ path: "../escape.txt", content: "x" }]), null);
+
+const generated = parseGeneratedStudioFiles(JSON.stringify({
+  files: [{ path: "index.html", content: "<main>Safe output</main>" }],
+}), 8, 45_000);
+assert.equal(generated?.length, 1);
+assert.equal(parseGeneratedStudioFiles(JSON.stringify({ files: [] }), 8, 45_000)?.length, 0);
+assert.equal(parseGeneratedStudioFiles(JSON.stringify({
+  files: Array.from({ length: 9 }, (_, i) => ({ path: `file-${i}.txt`, content: "x" })),
+}), 8, 45_000), null);
+assert.equal(parseGeneratedStudioFiles(JSON.stringify({
+  files: [{ path: ".env", content: "SECRET=value" }],
+}), 8, 45_000), null);
+assert.equal(parseGeneratedStudioFiles(JSON.stringify({
+  files: [{ path: "index.html", content: "😀".repeat(12_000) }],
+}), 8, 45_000), null);
+assert.equal(parseGeneratedStudioFiles("not JSON", 8, 45_000), null);
 
 const parsed = await readJsonBody(new Request("https://example.test", {
   method: "POST",
