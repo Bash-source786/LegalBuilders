@@ -1,9 +1,9 @@
-id,area,intake_text,known_deadline,documents_mentioned
-C-01,Housing,"Landlord says I must leave by Friday, no letter, I have two children.",Friday (verbal),none
-C-02,Employment,"Dismissed last month, appeal letter sent, no reply, rent due.",none stated,dismissal letter
-C-03,Housing,"Got a court letter about possession, date not clear, scared to open post.",unclear,court letter (unopened)
-C-04,Benefits,"Payment stopped, letter says overpayment, I do not understand why.",appeal window unknown,overpayment letter
-C-05,Debt,"Three creditors calling daily, one mentions bailiffs.",none stated,none
-C-06,Family,"Ex-partner will not return child's passport before school trip.",trip in 3 weeks,none
-C-07,Immigration,"Visa renewal refused, employer asking for proof of right to work.",employer deadline Friday,refusal letter
-C-08,Consumer,"Builder took deposit, work half done, now not answering.",none,"messages; bank transfer record"
+id,area,intake_text,known_deadline,documents_mentioned,dataset_notice
+C-01,Housing,"Landlord says I must leave by Friday, no letter, I have two children.",Friday (verbal),none,"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-02,Employment,"Dismissed last month, appeal letter sent, no reply, rent due.",none stated,dismissal letter,"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-03,Housing,"Got a court letter about possession, date not clear, scared to open post.",unclear,court letter (unopened),"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-04,Benefits,"Payment stopped, letter says overpayment, I do not understand why.",appeal window unknown,overpayment letter,"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-05,Debt,"Three creditors calling daily, one mentions bailiffs.",none stated,none,"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-06,Family,"Ex-partner will not return child's passport before school trip.",trip in 3 weeks,none,"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-07,Immigration,"Visa renewal refused, employer asking for proof of right to work.",employer deadline Friday,refusal letter,"Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
+C-08,Consumer,"Builder took deposit, work half done, now not answering.",none,"messages; bank transfer record","Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data."
