@@ -1,0 +1,9 @@
+id,deduction,amount_gbp,evidence_offered,tenant_evidence,missing
+D-01,Carpet replacement,450,landlord quote only,dated photos showing wear at check-in,"check-in inventory; carpet age"
+D-02,Cleaning,180,invoice,check-out photos,"check-in cleanliness record; agreement clause"
+D-03,Wall repainting,320,photos of marks,photos showing same marks at check-in,inventory comparison
+D-04,Garden clearance,150,invoice,none,"tenancy clause on garden; check-in photos"
+D-05,Key replacement,90,receipt,email returning all keys,key log signed at check-out
+D-06,Rent arrears (final week),210,rent statement,bank statement showing payment,reconciled statement
+
+Dataset notice: Fictional synthetic data. Any resemblance to real people or cases is coincidental. Do not add real client data.
