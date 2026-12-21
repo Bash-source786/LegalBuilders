@@ -131,3 +131,44 @@ jobs:
       - run: npm audit
       - run: npm run lint
       - run: npm run build
+
+  database-migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: precedent_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d precedent_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/precedent_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Create isolated Supabase-compatible test schema
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/sql-tests/precedent-bootstrap.sql
+      - name: Apply community, Studio and Sprint migrations
+        run: |
+          for migration in \
+            supabase/migrations/20261221161730_harden_community_content_updates.sql \
+            supabase/migrations/20261221162543_prune_studio_project_versions.sql \
+            supabase/migrations/20261221163148_restrict_public_trigger_functions.sql \
+            supabase/migrations/20261221163325_deduplicate_sprint_notifications.sql \
+            supabase/migrations/20261221163427_persist_sprint_notification_history.sql \
+            supabase/migrations/20261221170000_secure_sprint_notification_claims.sql \
+            supabase/migrations/20261221170500_least_privilege_public_table_grants.sql \
+            supabase/migrations/20261221171000_limit_studio_projects_per_user.sql
+          do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$migration"
+          done
+      - name: Verify database policies, RPCs and retention behavior
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/sql-tests/precedent-assertions.sql
