@@ -12,7 +12,7 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
   const {data,error}=await db.from("problem_interest_counts").select("interest_type,interest_count").eq("problem_key",problemKey);
   if(error){console.error("Problem interest counts unavailable",error.code);return}
   const next:Counts={have_problem:0,will_build:0};
-  for(const row of data||[]){if(row.interest_type==="have_problem"||row.interest_type==="will_build")next[row.interest_type]=Number(row.interest_count)||0}
+  for(const row of (data||[]) as Array<{interest_type:InterestType;interest_count:number}>){next[row.interest_type]=Number(row.interest_count)||0}
   setCounts(next);
  },[problemKey]);
  const registerInterest=useCallback(async(type:InterestType)=>{
@@ -32,7 +32,7 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
    else setNotice(type==="have_problem"?"Thanks. Your interest as a problem-owner has been recorded.":"Thanks. Your interest as a builder has been recorded.");
    await loadCounts();
   }catch{setNotice("We could not save your interest. Please try again.")}finally{setBusy(null)}
- },[loadCounts,pathname,problemKey]);
+ },[loadCounts,problemKey]);
  useEffect(()=>{
   void loadCounts();
   const pending=new URLSearchParams(window.location.search).get("interest");
