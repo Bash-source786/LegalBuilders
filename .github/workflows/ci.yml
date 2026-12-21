@@ -35,7 +35,7 @@ jobs:
           const searchPage = read("app/search/page.tsx");
           assert(searchPage.includes("new Set(tokens(") && searchPage.includes("haystack.has(token)"), "Search must keep whole-word token matching.");
           assert(publicCss.includes(':root[data-theme="dark"] .site-nav-brand img') && publicCss.includes('.law-login-card > img'), "Brand assets need readable dark-theme styling.");
-          assert(studio.includes('sandbox="allow-scripts"'), "Studio preview must remain sandboxed.");
+          assert(studio.includes('sandbox="allow-scripts"') && studio.includes("Content-Security-Policy") && studio.includes("connect-src 'none'"), "Studio preview must remain sandboxed and block external network access.");
           assert(!/OPENAI_API_KEY|OPENAI_MODEL|gpt-6-luna|Lawcraft/.test(env), "Obsolete AI environment configuration remains.");
           const home = read("app/page.tsx");
           const community = read("app/community/page.tsx");
