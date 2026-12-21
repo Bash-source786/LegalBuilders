@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { isSameOriginRequest } from "@/lib/request-security";
 import { sendBrevoTransactionalEmail } from "@/lib/brevo";
 
 export const runtime = "nodejs";
@@ -16,7 +17,8 @@ const escapeHtml = (value: string) =>
 const fail = (status: number) =>
   NextResponse.json({ ok: false }, { status, headers: { "Cache-Control": "no-store" } });
 
-export async function POST() {
+export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) return fail(403);
   let db: Awaited<ReturnType<typeof createSupabaseServerClient>> | null = null;
 
   try {
