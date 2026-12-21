@@ -9,7 +9,7 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
  const [notice,setNotice]=useState("");
  const loadCounts=useCallback(async()=>{
   const db=createSupabaseBrowserClient();if(!db)return;
-  const {data,error}=await db.rpc("get_problem_interest_counts",{p_problem_key:problemKey});
+  const {data,error}=await db.from("problem_interest_counts").select("interest_type,interest_count").eq("problem_key",problemKey);
   if(error){console.error("Problem interest counts unavailable",error.code);return}
   const next:Counts={have_problem:0,will_build:0};
   for(const row of data||[]){if(row.interest_type==="have_problem"||row.interest_type==="will_build")next[row.interest_type]=Number(row.interest_count)||0}
