@@ -63,6 +63,10 @@ jobs:
           assert(problemDetail.includes("Download the synthetic dataset") && problemDetail.includes("ProblemInterest"), "Problem detail pages must expose the dataset and interest flow.");
           const sqeDataset = read("public/datasets/sqe-hallucination-trainer.csv");
           assert(sqeDataset.includes("S-01") && sqeDataset.includes("S-06,Evidence") && sqeDataset.trim().split("\n").filter(line => /^S-0[1-6],/.test(line)).length === 6, "The SQE synthetic dataset must include all six playbook exercises.");
+          for (const path of ["public/datasets/clinic-intake-triage.csv", "public/datasets/tenancy-deposit-evidence.csv", "public/datasets/sqe-hallucination-trainer.csv"]) {
+            const csv = read(path);
+            assert(csv.includes("dataset_notice") && csv.includes("Fictional synthetic"), `${path} must carry its fictional-data warning inside the downloadable file.`);
+          }
           assert(read("app/projects/[slug]/page.tsx").includes("Optional: open the builder (requires your own API key)"), "Project pages must keep the AI builder clearly optional.");
           assert(problemDetail.includes('href={"/members/"+authorProfile.username}') && read("app/project/[id]/page.tsx").includes('href={"/members/"+ownerProfile.username}'), "Public problem and project authors must link to public profiles.");
           assert(caseDemo.includes("SYNTHETIC DEMO DATA") && caseDemo.includes("Back to the problem"), "CaseChronicle demo must remain labelled and linked to its originating problem.");
