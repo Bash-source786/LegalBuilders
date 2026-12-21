@@ -48,8 +48,8 @@ The exact activities can be adapted to the society, room and available equipment
 - Date and time: **[To be agreed]**
 - Room / venue: **[To be agreed]**
 - Society contact: **[Name and role, with permission]**
-- Precedent contact: **[Your preferred contact details]**
-- Proposed cohort capacity: **40–60 participants** (planning range; final capacity to be confirmed before applications open).
+- Precedent contact: **Bashir Bajwa — [Connect on LinkedIn](https://uk.linkedin.com/in/bashirbajwa)**
+- Proposed cohort capacity: **40 participants maximum** (proposed cap; confirm the final arrangement before applications open).
 - Event page: **https://precedent.up.railway.app**
 
 This is a proposal, not a confirmed event. No society partnership, event date, speaker or cohort place should be advertised until both sides have agreed it.

@@ -19,7 +19,7 @@ export default function CommunityPage(){
    <article className="public-card"><span className="public-meta">02 / BUILD WITH CARE</span><h2>Make a first prototype.</h2><p>Pair legal understanding with building, design, research and testing. Use synthetic data and keep a human responsible for every important check.</p></article>
    <article className="public-card"><span className="public-meta">03 / SHOW THE WORK</span><h2>Explain what happened.</h2><p>Share a problem page, a documented prototype and a portfolio-ready account of what worked, what failed and what still needs human review.</p></article>
   </div>
-  <h2>Proposed cohort size</h2><p>The planning range is 40–60 participants. Final capacity will be confirmed before applications open; no places are currently confirmed.</p>
+  <h2>Proposed cohort size</h2><p>The proposed founding cohort is capped at 40 participants. This is a planning limit, not an open application or a confirmed place.</p>
   <h2>The proposed four-week Sprint</h2>
   <p>The Sprint is planned around a kickoff, focused build weeks, testing and short Demo Friday sessions. The format is still a proposal; the <Link className="public-link" href="/sprint">Sprint page</Link> will be updated when real dates and practical arrangements are confirmed.</p>
   <h2>Founding seed briefs</h2>
