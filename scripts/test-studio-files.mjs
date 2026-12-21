@@ -96,4 +96,11 @@ try {
 }
 assert.equal(rejected, true);
 
+const projectLimitMigration = readFileSync("supabase/migrations/20261221171000_limit_studio_projects_per_user.sql", "utf8").toLowerCase();
+const projectRoute = readFileSync("app/api/studio/projects/route.ts", "utf8");
+const studioPage = readFileSync("app/studio/page.tsx", "utf8");
+assert.match(projectLimitMigration, /security invoker[\s\S]*?pg_advisory_xact_lock[\s\S]*?v_count >= 20/);
+assert.ok(projectRoute.includes(".limit(20)"));
+assert.ok(projectRoute.includes("count || 0) >= 20"));
+assert.ok(studioPage.includes("Up to 20 cloud projects"));
 process.stdout.write("Studio file validation tests passed.\n");
