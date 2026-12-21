@@ -23,7 +23,7 @@ This map describes the repository and connected Supabase project as inspected fo
 | User-selected AI provider | Receives the user's prompt and project-file context when they choose to use the optional AI builder or Studio AI feature. | Supported providers include OpenAI, Anthropic, Google Gemini and OpenRouter. The user supplies their own API key. Provider-side retention, training, region and contractual role depend on the selected provider and account settings; **verify**. |
 | Analytics | No analytics SDK or analytics provider was identified in the application package/source inspected. | Railway/Supabase operational telemetry and provider-side analytics/logging still need checking. |
 
-No newsletter provider or marketing email service is configured in the repository. MailerLite Free is the documented recommendation, but the account, sender domain, postal address and form ID are not yet connected. An authenticated, consent-based Sprint interest list is implemented; a formal Sprint application form is not.
+Brevo integration code is committed but not configured: no provider account, sender, contact list, double-opt-in template or Railway API credentials have been connected. The website signup is deliberately unavailable until these settings are present and tested. An authenticated, consent-based Sprint interest list is implemented; a formal Sprint application form is not.
 
 ## 3. Data collected by feature
 
@@ -43,7 +43,7 @@ No newsletter provider or marketing email service is configured in the repositor
 - Interest records store the problem key, interest type, authenticated user ID and creation time in a separate table. They do not duplicate the user's email address.
 - Row-level security allows a user to read/delete only their own registrations. A separate public table exposes aggregate counts only; it contains no user IDs or email addresses. A private-schema trigger maintains those counts.
 - The founder can export registrations from Supabase with an appropriately privileged account using: SELECT u.email, i.problem_key, i.interest_type, i.created_at FROM public.problem_interests i JOIN auth.users u ON u.id = i.user_id ORDER BY i.created_at DESC.
-- Automatic email notifications to the founder are **not configured**; a mail provider and alert workflow still need to be selected.
+- Founder Sprint-interest email alerts are not active until Brevo credentials are configured in Railway. The server-side notification route is implemented and sends only after the authenticated user has saved a consented interest entry.
 - The form collects title, who has the problem, an optional problem-owner/practitioner reviewer description, frequency (which may be marked unverified), current workaround, synthetic example input, expected example output, optional sample notes, desired outcome, acceptance tests, definition of done and prohibited outcomes.
 - The safety confirmation is appended to the published discussion body.
 - Publishing requires an authenticated account. The resulting problem brief is stored in the public discussions table and is publicly readable.
@@ -59,7 +59,7 @@ No newsletter provider or marketing email service is configured in the repositor
 - Signed-in users aged 18+ can register an interest in the proposed Sprint. The form shows the account name and confirmed Supabase Auth email, asks for role and a problem of interest, and requires explicit consent to be contacted about the Sprint.
 - The table stores user ID, role, selected problem, a consent flag and created/updated timestamps; it does not duplicate the name or email. The founder can export the list by joining the table to profiles and auth.users in Supabase with: SELECT p.display_name, u.email, w.role, w.problem_interest, w.consent_to_contact, w.created_at FROM public.sprint_waitlist w JOIN auth.users u ON u.id = w.user_id JOIN public.profiles p ON p.id = w.user_id ORDER BY w.created_at DESC.
 - Users can update or withdraw their own entry. RLS prevents one user from reading another user's entry.
-- No automated founder notification or marketing email is configured. The interest list is not a newsletter subscription and is not an application or confirmed place.
+- The Sprint-interest notification route is implemented but inactive until Brevo sender/API settings and the founder notification address are configured. The interest list is not a newsletter subscription and is not an application or confirmed place.
 
 ### Community discussions and contributions
 - The database contains discussions and contributions tables. Authenticated users can create their own discussions and contributions subject to row-level policies.
