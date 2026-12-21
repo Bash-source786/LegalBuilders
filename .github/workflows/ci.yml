@@ -40,7 +40,7 @@ jobs:
           const caseDemo = read("app/casechronicle/page.tsx");
           assert(home.includes("Post a problem") && home.includes("Browse problems") && home.includes("Builder (optional)"), "Homepage problem-first actions are missing.");
           assert(community.includes("SprintInterestForm") && community.includes("Founding cohort"), "Community founding-cohort interest route is missing.");
-assert(sprint.includes("returnTo={\"/community\"}") && read("components/sprint-interest-form.tsx").includes("returnTo+\"?waitlist=1\""), "Community interest sign-in must return to its originating page.");
+assert(community.includes("returnTo={\"/community\"}") && read("components/sprint-interest-form.tsx").includes("returnTo+\"?waitlist=1\""), "Community interest sign-in must return to its originating page.");
           assert(sprint.includes("No dates are confirmed") && sprint.includes("SprintInterestForm"), "Sprint must remain honest about unconfirmed dates and expose interest registration.");
           assert(problemForm.includes("PROBLEM OWNER / REVIEWER") && problemForm.includes("ACCEPTANCE TESTS") && problemForm.includes("SYNTHETIC EXAMPLE INPUT") && problemForm.includes("EXPECTED EXAMPLE OUTPUT"), "Problem brief template is missing review and test fields.");
           assert(problemDetail.includes("Download the synthetic dataset") && problemDetail.includes("ProblemInterest"), "Problem detail pages must expose the dataset and interest flow.");
