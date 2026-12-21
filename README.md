@@ -8,7 +8,7 @@ It is designed for legal practitioners, students and researchers, legal technolo
 
 - **Problems:** browse twelve founding legal problem briefs or publish a community problem. Founding briefs are starting points, not commissioned work or evidence of verified demand.
 - **Projects:** browse five worked examples built with synthetic data, discover public member projects and publish a project linked to a legal problem.
-- **Community:** participate in discussions, propose contributions and discover member profiles.
+- **Community:** an honest founding-cohort page for early-career legal people and builders. Discussion and member-directory features are not currently presented as live activity.
 - **Studio:** create and manage project files, edit code, preview supported static web projects, import/export text files and save projects to an account.
 - **AI builder:** generate a first legal-technology prototype using a supported external AI provider. The user supplies their own provider API key and model ID. Provider charges may apply; Precedent does not supply or pay for model usage.
 - **CaseChronicle:** a private, single-account chronology workspace with source references, verification status and CSV export. It does not ingest documents or support shared matter access.
@@ -33,6 +33,9 @@ Use synthetic data by default. Never submit privileged, confidential, client-ide
 - Studio provides a browser editor and supported static preview. It does not run arbitrary Node.js, Python or server-side projects.
 - AI-generated files must be reviewed before use. The AI builder requires a user's own provider key and may incur third-party charges.
 - Founding briefs and worked examples are synthetic and have not been independently validated by clinics, firms or problem owners.
+- The Sprint has no confirmed dates or open applications. There is not yet a functioning waitlist, newsletter subscription or application form.
+- The Community page is a founding-cohort information page; it does not collect waitlist entries yet.
+- Profiles are publicly readable under the current database policy. A member-controlled visibility setting is not yet implemented.
 - The Terms of Use and Privacy Notice remain pre-launch drafts and require completion and qualified review before unrestricted public registration.
 - The service has not undergone independent penetration testing, a formal accessibility audit or a complete real-device/browser certification. Automated CI checks dependency installation, audit, TypeScript and production build.
 
