@@ -32,12 +32,12 @@ export default function SprintInterestForm(){
    const {data:{user},error}=await db.auth.getUser();
    if(!alive)return;
    if(error||!user){setLoading(false);return}
-   setUserId(user.id);setEmail(user.email||"");
    const [{data:profile},{data:entry}]=await Promise.all([
     db.from("profiles").select("display_name").eq("id",user.id).maybeSingle(),
     db.from("sprint_waitlist").select("role,problem_interest,consent_to_contact").eq("user_id",user.id).maybeSingle()
    ]);
    if(!alive)return;
+   setUserId(user.id);setEmail(user.email||"");
    if(profile?.display_name)setName(profile.display_name);
    if(entry){const saved=entry as Existing;setRole(saved.role);setProblem(saved.problem_interest);setConsent(saved.consent_to_contact);setExisting(true)}
    setLoading(false);
@@ -56,8 +56,8 @@ export default function SprintInterestForm(){
   if(!name.trim()||!role||!problem||!consent){setNotice("Complete every field and confirm that Precedent may contact you about the Sprint.");return}
   setBusy(true);setNotice("");
   try{
-   const {error:profileError}=await db.from("profiles").update({display_name:name.trim()}).eq("id",userId);
-   if(profileError)throw profileError;
+   const {data:updatedProfile,error:profileError}=await db.from("profiles").update({display_name:name.trim()}).eq("id",userId).select("id").maybeSingle();
+   if(profileError||!updatedProfile)throw profileError||new Error("Profile not found");
    const {error}=await db.from("sprint_waitlist").upsert({user_id:userId,role,problem_interest:problem,consent_to_contact:true,updated_at:new Date().toISOString()},{onConflict:"user_id"});
    if(error)throw error;
    setExisting(true);setNotice("Your Sprint interest has been saved. This is not an application or a confirmed place; dates are not yet confirmed.");
