@@ -1,4 +1,4 @@
-import { isSafeGeneratedStudioPath } from "@/lib/studio-files";
+import { isSafeGeneratedStudioPath, parseGeneratedStudioFiles } from "@/lib/studio-files";
 
 export const runtime = "nodejs";
 
@@ -64,36 +64,6 @@ function extractProviderText(provider: string, data: any): string {
   return data.choices?.[0]?.message?.content || "";
 }
 
-function parseGeneratedFiles(output: string): { path: string; content: string }[] | null {
-  const cleaned = output.trim().replace(/^\x60{3}(?:json)?\s*/i, "").replace(/\s*\x60{3}$/i, "");
-  let parsed: any;
-  try {
-    parsed = JSON.parse(cleaned);
-  } catch {
-    return null;
-  }
-
-  if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.files)) return null;
-  if (parsed.files.length > MAX_OUTPUT_FILES) return null;
-
-  const paths = new Set<string>();
-  const files: { path: string; content: string }[] = [];
-  let totalBytes = 0;
-
-  for (const file of parsed.files) {
-    if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string") return null;
-    const canonicalPath = file.path.toLowerCase();
-    if (paths.has(canonicalPath)) return null;
-    paths.add(canonicalPath);
-
-    const bytes = new TextEncoder().encode(file.content).byteLength;
-    totalBytes += bytes;
-    if (totalBytes > MAX_OUTPUT_BYTES) return null;
-    files.push({ path: file.path, content: file.content });
-  }
-
-  return files;
-}
 
 const system = "You are Precedent Studio, a careful software engineer working only on legal technology and the legal world. Every project must directly serve law, legal practice, legal research, legal education, legal operations, legal design or access to justice. If a request is unrelated to those fields, return exactly {\"files\":[]} and do not build it. Return ONLY valid JSON with this exact shape: {\"files\":[{\"path\":\"relative/path\",\"content\":\"complete file contents\"}]}. Make the requested change to the supplied project. Return complete contents for every changed or newly-created file, not patches. Preserve unrelated files and existing conventions. Never include secrets, telemetry, remote script tags, eval, obfuscated code, or destructive behavior. Do not execute code. Prefer accessible, responsive, maintainable implementations. Never invent statutes, cases, legal authorities, citations, deadlines or legal requirements; use clearly labelled placeholders where authoritative sources are not supplied. Clearly label legal information as educational and not legal advice, and require human verification. Create the actual requested project as complete source files, not a plan. For new web projects include a working HTML entry point, CSS and JavaScript with functional interactions. Never return a plan or pseudo-code. Limit output to at most 8 files and 45 KB total. For HTML prototypes use plain HTML/CSS/JS. For other stacks follow the existing files.";
 
@@ -215,7 +185,7 @@ export async function POST(request: Request) {
     const output = extractProviderText(provider, data);
     if (!output) return json("The provider returned an empty response.", 502);
 
-    const generatedFiles = parseGeneratedFiles(output);
+    const generatedFiles = parseGeneratedStudioFiles(output, MAX_OUTPUT_FILES, MAX_OUTPUT_BYTES);
     if (!generatedFiles) {
       return json("The AI response was not a valid, safe file set. Try a smaller or more specific request.", 502);
     }
