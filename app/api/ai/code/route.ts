@@ -98,7 +98,7 @@ function parseGeneratedFiles(output: string): { path: string; content: string }[
   }
 
   if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.files)) return null;
-  if (parsed.files.length < 1 || parsed.files.length > MAX_OUTPUT_FILES) return null;
+  if (parsed.files.length > MAX_OUTPUT_FILES) return null;
 
   const paths = new Set<string>();
   const files: { path: string; content: string }[] = [];
