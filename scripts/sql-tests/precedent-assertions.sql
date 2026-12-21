@@ -52,8 +52,8 @@ begin
   order by created_at
   limit 1;
 
-  insert into public.studio_project_versions(project_id, name, files, created_at)
-  select v_project_id, 'Version ' || n, '{}'::jsonb, now() + (n || ' seconds')::interval
+  insert into public.studio_project_versions(project_id, owner_id, name, files, created_at)
+  select v_project_id, auth.uid(), 'Version ' || n, '{}'::jsonb, now() + (n || ' seconds')::interval
   from generate_series(1, 21) as gs(n);
 
   select count(*) into actual_count
