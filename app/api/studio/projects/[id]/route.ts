@@ -13,8 +13,12 @@ export async function PATCH(req:NextRequest,{params}:{params:Promise<{id:string}
  try{const {id}=await params;const s=await createSupabaseServerClient();const {data:{user}}=await s.auth.getUser();if(!user)return fail("Sign in to save projects.",401);
  const b=await req.json();const patch:any={};if(typeof b.name==="string"&&b.name.trim()&&b.name.length<=100)patch.name=b.name.trim();if(typeof b.description==="string")patch.description=b.description.slice(0,2000);if(b.files!==undefined){if(!validFiles(b.files))return fail("File set is invalid or too large.",400);patch.files=b.files;}if(!Object.keys(patch).length)return fail("No valid changes supplied.",400);
  const {data,error}=await s.from("studio_projects").update(patch).eq("id",id).select("id,name,description,updated_at").single();if(error||!data)return fail("Could not save project. Check that you own it.",404);
- if(Array.isArray(b.files)){await s.from("studio_project_versions").insert({project_id:id,owner_id:user.id,name:data.name,files:b.files});}
- return NextResponse.json({project:data},{headers:{"Cache-Control":"private, no-store"}});
+ let historySaved=true;
+ if(Array.isArray(b.files)){
+  const {error:historyError}=await s.from("studio_project_versions").insert({project_id:id,owner_id:user.id,name:data.name,files:b.files});
+  if(historyError){historySaved=false;console.error("Studio history snapshot failed",historyError.code);}
+ }
+ return NextResponse.json({project:data,historySaved},{headers:{"Cache-Control":"private, no-store"}});
  }catch{return fail("Invalid project update.",400);}
 }
 export async function DELETE(_req:NextRequest,{params}:{params:Promise<{id:string}>}){
