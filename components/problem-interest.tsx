@@ -45,10 +45,10 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
   <h2>Help move this problem forward.</h2>
   <p>Register whether you have experienced this problem or would like to build a solution. Sign in with an email link to record your interest.</p>
   <div className="public-actions">
-   <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts&&counts.have_problem>0?" · "+counts.have_problem:""}</button>
-   <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts&&counts.will_build>0?" · "+counts.will_build:""}</button>
+   <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts&&counts.have_problem>0?" · "+counts.have_problem+" have this problem":""}</button>
+   <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts&&counts.will_build>0?" · "+counts.will_build+" want to build":""}</button>
   </div>
-  {counts&&counts.have_problem===0&&counts.will_build===0&&<p className="public-meta">Be the first to register interest.</p>}
+  {counts&&counts.have_problem===0&&<p className="public-meta">Be the first to register as someone with this problem.</p>}{counts&&counts.will_build===0&&<p className="public-meta">Be the first to register as a builder.</p>}
   {notice&&<p className="public-status" role="status" aria-live="polite">{notice}</p>}
  </section>;
 }
