@@ -39,6 +39,10 @@ No newsletter provider or marketing email service is configured in the repositor
 - The public profile page selects display name, username, headline, biography, skills and interests; the database also contains a location field, which is not selected by that page.
 
 ### Public problem submissions
+- Each problem page offers “I have this problem” and “I'll build this” interest actions. A logged-out visitor is sent to the email-link sign-in flow and returned to the problem after authentication.
+- Interest records store the problem key, interest type, authenticated user ID and creation time in a separate table. They do not duplicate the user's email address.
+- Row-level security allows a user to read/delete only their own registrations. A narrowly scoped database function returns aggregate counts only; it does not expose identities or email addresses. The founder can export the registrations through the Supabase database using an appropriately privileged account.
+- Automatic email notifications to the founder are **not configured**; a mail provider and alert workflow still need to be selected.
 - The form collects title, who has the problem, frequency, current workaround, synthetic example, desired outcome, definition of done and prohibited outcomes.
 - The safety confirmation is appended to the published discussion body.
 - Publishing requires an authenticated account. The resulting problem brief is stored in the public discussions table and is publicly readable.
@@ -118,7 +122,7 @@ The following are not established by the code and must not be guessed in the fin
 
 - Terms of Use and Privacy Notice remain marked as drafts and have not been legally reviewed.
 - The legal operator and formal contact details are incomplete.
-- No functioning waitlist, newsletter subscription or Sprint application is present.
+- No functioning newsletter subscription or Sprint application is present. Per-problem interest registration is implemented; automatic founder email alerts are not configured.
 - No Sprint dates, venue, cohort size or application window have been confirmed.
 - No custom domain or old-domain redirect has been supplied/configured in this code change.
 - Profile visibility control is implemented with an additive migration and owner-aware RLS policy; confirm the public/private toggle in a signed-in browser test.
