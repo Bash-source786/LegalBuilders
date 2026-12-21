@@ -24,7 +24,7 @@ export default function SiteNav(){
  return <header className="site-nav">
   <Link className="site-nav-brand" href="/" onClick={()=>setMenuOpen(false)}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
   <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={()=>setMenuOpen(false)}>
-   <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/sprint">Sprint</Link><Link href="/community">Community</Link><Link href="/about">About</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
+   <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/sprint">Sprint</Link><Link href="/community">Community</Link><Link href="/about">About</Link><Link href="/guides">Guides</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
   </nav>
   <Link className="site-nav-search" href="/search">Search</Link>
   <ThemeToggle/>
