@@ -16,6 +16,8 @@ jobs:
       - run: npm ci
       - name: Test Studio file validation
         run: node scripts/test-studio-files.mjs
+      - name: Test Sprint notification claim security
+        run: node scripts/test-sprint-notification-security.mjs
       - name: Verify brand assets and preview isolation
         run: |
           node --input-type=module <<'NODE'
@@ -37,6 +39,7 @@ jobs:
           const sprintNotificationMigration = read("supabase/migrations/20261221163325_deduplicate_sprint_notifications.sql");
           const sprintNotificationRoute = read("app/api/notifications/sprint-interest/route.ts");
           const sprintNotificationHistory = read("supabase/migrations/20261221163427_persist_sprint_notification_history.sql");
+          const sprintNotificationSecurity = read("supabase/migrations/20261221170000_secure_sprint_notification_claims.sql");
           const sprintInterestForm = read("components/sprint-interest-form.tsx");
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert(safeRedirect.includes("destination.origin !== new URL(origin).origin") && safeRedirect.includes('value.includes("\\\\")'), "Post-auth redirects must reject cross-origin and backslash paths.");
@@ -47,6 +50,7 @@ jobs:
           assert(sprintNotificationMigration.includes("claim_sprint_notification") && sprintNotificationMigration.includes("notification_claimed_at") && sprintNotificationMigration.includes("interval '5 minutes'"), "Sprint notification delivery must have an atomic expiring claim.");
           assert(sprintNotificationRoute.includes("claim_sprint_notification") && sprintNotificationRoute.includes("complete_sprint_notification"), "Sprint notification endpoint must use the idempotent delivery claim.");
           assert(sprintNotificationHistory.includes("private.sprint_notification_history") && sprintNotificationHistory.includes("drop column if exists notification_sent_at"), "Sprint delivery history must survive waitlist deletion and re-registration.");
+          assert(sprintNotificationSecurity.includes("security invoker") && sprintNotificationSecurity.includes("drop function if exists public.complete_sprint_notification(boolean)") && sprintNotificationSecurity.includes("create or replace function public.complete_sprint_notification()"), "Sprint notification RPCs must be invoker-scoped and must not expose a replayable release flag.");
           assert(sprintInterestForm.includes("notification.status===409") && sprintInterestForm.includes("notificationBody.configured===false") && !sprintInterestForm.includes("if(!existing){const notification"), "Sprint interest UI must distinguish duplicate, disabled and retryable notification outcomes.");
           assert(studioAiRoute.includes("readLimitedBody") && studioAiRoute.includes("MAX_REQUEST_BYTES"), "Studio AI requests must be streamed with a strict size cap.");
           assert(studioAiRoute.includes("MAX_OUTPUT_FILES") && studioAiRoute.includes("MAX_OUTPUT_BYTES") && studioAiRoute.includes("parseGeneratedStudioFiles"), "Studio AI output must be schema-, path-, count- and size-validated.");
