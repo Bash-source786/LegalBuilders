@@ -34,7 +34,7 @@ Use synthetic data by default. Never submit privileged, confidential, client-ide
 - Studio provides a browser editor and supported static preview. It does not run arbitrary Node.js, Python or server-side projects.
 - AI-generated files must be reviewed before use. The AI builder requires a user's own provider key and may incur third-party charges.
 - Founding briefs and worked examples are synthetic and have not been independently validated by clinics, firms or problem owners.
-- The Sprint has no confirmed dates or open applications. There is not yet a functioning waitlist, newsletter subscription or application form.
+- The Sprint has no confirmed dates or open applications. The authenticated Sprint interest list is live, but there is no newsletter subscription or formal application form.
 - The Community page is a founding-cohort information page; it does not collect waitlist entries yet.
 - Public profiles now have a member-controlled visibility switch; profile visibility defaults to public and can be changed at /profile.
 - The Terms of Use and Privacy Notice remain pre-launch drafts and require completion and qualified review before unrestricted public registration.
