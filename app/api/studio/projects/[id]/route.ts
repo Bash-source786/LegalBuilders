@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { isJsonRequest, isSameOriginRequest } from "@/lib/request-security";
 import { readJsonBody, RequestBodyTooLargeError, validateStudioFiles } from "@/lib/studio-files";
 
 export const runtime = "nodejs";
@@ -30,6 +31,8 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 }
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!isSameOriginRequest(request)) return fail("Request origin could not be verified.", 403);
+  if (!isJsonRequest(request)) return fail("Send a JSON request.", 415);
   try {
     const { id } = await params;
     const supabase = await createSupabaseServerClient();
@@ -87,7 +90,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 }
 
-export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  if (!isSameOriginRequest(request)) return fail("Request origin could not be verified.", 403);
   try {
     const { id } = await params;
     const supabase = await createSupabaseServerClient();
