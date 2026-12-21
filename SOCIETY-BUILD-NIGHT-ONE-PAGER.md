@@ -8,12 +8,13 @@
 
 ## What happens
 
-1. **Bring a problem (10 minutes).** Participants describe a repetitive, confusing or error-prone task in plain English. No client names, matter references, privileged advice or confidential documents.
-2. **Make it buildable (10 minutes).** Small groups identify who has the problem, the current workaround, an invented example, a better outcome and a testable definition of done.
-3. **Pair people (10 minutes).** Match legal understanding with design, research and building skills. Agree what a first prototype should and should not do.
-4. **Show the first step (10 minutes).** Each group shares the problem, the proposed test and the human check that must remain in place.
+1. **Welcome and safety briefing (5 minutes).** Introduce the problem-first format and the synthetic-data rule.
+2. **Bring a problem (10 minutes).** Participants describe a repetitive, confusing or error-prone task in plain English. No client names, matter references, privileged advice or confidential documents.
+3. **Make it buildable (10 minutes).** Small groups identify who has the problem, the current workaround, an invented example, a better outcome and a testable definition of done.
+4. **Pair people (10 minutes).** Match legal understanding with design, research and building skills. Agree what a first prototype should and should not do.
+5. **Show the first step (10 minutes).** Each group shares the problem, the proposed test and the human check that must remain in place.
 
-The timings are a suggested 40-minute format, not a confirmed event schedule. A host can extend the session or add a break.
+The timings are a suggested 45-minute format, not a confirmed event schedule. A host can extend the session or add a break.
 
 ## What participants leave with
 
