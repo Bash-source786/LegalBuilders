@@ -24,9 +24,12 @@ export default function SiteNav(){
  return <header className="site-nav">
   <Link className="site-nav-brand" href="/" onClick={()=>setMenuOpen(false)}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
   <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={()=>setMenuOpen(false)}>
-   <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/community">Community</Link><Link href="/build">Build</Link><Link href="/sprint">Sprint</Link><Link href="/templates">Templates</Link><Link href="/about">About</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
+   <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/sprint">Sprint</Link><Link href="/community">Community</Link><Link href="/about">About</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
   </nav>
+  <Link className="site-nav-search" href="/search">Search</Link>
   <ThemeToggle/>
+  {signedIn&&<Link className="site-nav-profile" href="/profile">Profile</Link>}
+  <Link className="site-nav-cta" href="/problems/new">Post a problem</Link>
   <button type="button" className="site-nav-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Close navigation":"Open navigation"} aria-expanded={menuOpen} aria-controls="precedent-site-nav-links">{menuOpen?<X size={18}/>:<Menu size={18}/>}</button>
   <Link className="site-nav-account" href={signedIn?"/studio":"/login"}>{signedIn?"Your workspace":"Sign in"}</Link>
  </header>

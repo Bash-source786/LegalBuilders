@@ -1,0 +1,68 @@
+# Precedent review and release regression checklist
+
+Run after every production deployment. Record pass/fail and the tested device/browser; do not mark a test passed because the page merely loads.
+
+## Automated checks
+
+- [ ] GitHub Actions CI passes: dependency install, audit, TypeScript check and production build.
+- [ ] Supabase migration history matches the migrations in the release branch.
+- [ ] Supabase Security Advisor reviewed; every warning has an owner and disposition.
+- [ ] No service-role key, AI provider key or other secret is committed to the repository or exposed in client bundles.
+
+## Logged-out desktop checks
+
+- [ ] Open the homepage. The first and strongest action is Post a problem.
+- [ ] Browse problems without signing in; confirm the twelve founding briefs are labelled as seed content.
+- [ ] Open a seed brief. Confirm the AI builder is secondary and explicitly optional.
+- [ ] Click I have this problem and I'll build this while logged out. Confirm the email-link sign-in route returns to the same brief and records the chosen interest after authentication.
+- [ ] Confirm public interest counts show real positive totals only; no zero counters or names/emails appear.
+- [ ] Open the Community page. Confirm it is a founding-cohort information page, not empty discussions/members tabs.
+- [ ] Open the Sprint page. Confirm dates, venue and applications are explicitly unconfirmed, while the interest list is available.
+- [ ] Open the Builder. Confirm the no-API-key escape hatch points to Post a problem.
+- [ ] Open CaseChronicle from its project page, then use the return link to reach the originating problem.
+- [ ] Search for NDA. Confirm results match the whole word and do not match unrelated substrings such as bundle.
+- [ ] Open a made-up URL. Confirm the 404 page offers search and Post a problem.
+- [ ] Open Terms and Privacy. Confirm draft notices remain visible until solicitor review.
+
+## Signed-in checks
+
+- [ ] Create an account only with the 18+ attestation and terms version; confirm the email link.
+- [ ] Check that the profile settings link appears in the navigation.
+- [ ] Switch profile visibility to private. Confirm the public profile route is unavailable to another signed-out browser while the owner can still view their own profile.
+- [ ] Switch the profile back to public and confirm the public profile route works.
+- [ ] Register Sprint interest with name, confirmed email, role, problem choice and explicit consent.
+- [ ] Update the Sprint interest entry, then withdraw it. Confirm the row is removed and the UI reports the change.
+- [ ] Confirm one user cannot read, update or delete another user's interest entry.
+- [ ] Confirm a user's problem-interest registrations are private to that user; only aggregate counts are public.
+
+## Problem and project content checks
+
+- [ ] Open each of the three flagship briefs: clinic intake triage, tenancy deposit evidence checker and SQE hallucination trainer.
+- [ ] Download each CSV. Confirm it parses as a table and contains fictional data only.
+- [ ] Confirm reviewer and frequency fields say unverified/seeking a reviewer until a real owner supplies details.
+- [ ] Confirm every prototype/demo labels synthetic data, failure modes and human checks.
+- [ ] Confirm no client-identifiable, confidential or privileged material appears in seed content or demos.
+
+## Phone and accessibility checks
+
+- [ ] Test at 390px viewport width on a real iPhone and a real Android device if available.
+- [ ] Test on mobile data, not only Wi-Fi.
+- [ ] No horizontal overflow, clipped text, overlapping controls or layout flicker.
+- [ ] All interactive controls have at least 44px touch targets.
+- [ ] Body text is at least 14px where it carries essential content.
+- [ ] Keyboard-only navigation has a visible focus indicator.
+- [ ] Form labels, validation messages and status updates are announced clearly.
+- [ ] Check contrast in both light and dark modes.
+- [ ] Confirm reduced-motion preference is respected.
+- [ ] Confirm mobile menu exposes Problems, Projects, Sprint, Community, About, Guides and profile settings when signed in.
+
+## External launch gates
+
+- [ ] Configure the custom domain, HTTPS, canonical redirects and old Railway subdomain path preservation.
+- [ ] Configure and test newsletter provider, double opt-in, confirmation, receipt, one-click unsubscribe and CSV export.
+- [ ] Configure the sender domain and lawful postal address before newsletter sending.
+- [ ] Enable leaked-password protection in Supabase Auth settings and re-run the Security Advisor.
+- [ ] Confirm operator entity, privacy contact, processors, data locations, retention/deletion, IP/licensing and moderation policy.
+- [ ] Obtain qualified solicitor review of Terms and Privacy before removing draft notices.
+- [ ] Publish real Sprint dates, time zone, session duration, venue and cohort cap only after confirmed.
+- [ ] Confirm the first Demo Friday date before advertising it.

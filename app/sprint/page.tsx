@@ -1,5 +1,27 @@
 import Link from "next/link";
-import "../public.css";
 import SiteNav from "@/components/site-nav";
-export const metadata={title:"The Precedent Sprint",description:"A four-week founding cohort plan for building and testing practical legal tools."};
-export default function Sprint(){return <main className="public-page"><SiteNav/><p className="public-kicker">A COHORT, NOT A FORUM</p><h1>The Precedent Sprint.</h1><p className="public-lede">A four-week, problem-first build programme. Small teams choose a seed brief, make a prototype with synthetic data, test it honestly and show what they learned.</p><section className="public-warning"><b>Founding plan — applications are not open yet.</b> No cohort size, dates, mentors, judges or partners are confirmed. The schedule below is the proposed format, not an announced event.</section><div className="public-detail"><b>Week 0 · Recruit</b><span>Invite people through societies and clinics, match problem-owners with builders and choose briefs.</span></div><div className="public-detail"><b>Week 1 · Kickoff</b><span>45-minute session on standards, synthetic data, templates and team plans.</span></div><div className="public-detail"><b>Week 2 · Build</b><span>Build week and a short demo session: five demos, three minutes each, including what broke.</span></div><div className="public-detail"><b>Week 3 · Test</b><span>Test with a real user using synthetic data, record failures and capture feedback.</span></div><div className="public-detail"><b>Week 4 · Demo Day</b><span>Publish a gallery of problem-linked projects with data, failure modes, evaluation and human checks.</span></div><h2>What participants leave with</h2><ul><li>A problem page and a documented prototype.</li><li>A clear build log and evaluation checklist.</li><li>Feedback from collaborators and, where arranged, a real user.</li><li>A portfolio page that is honest about limits and results.</li></ul><p>The Sprint is a proposed programme, not an open application. Dates, places, mentors and the application process will be published here only once they are confirmed.</p><div className="public-actions"><Link className="public-button" href="/problems">Explore seed briefs</Link><Link className="public-button secondary" href="/templates">Use the templates</Link></div></main>}
+import SprintInterestForm from "@/components/sprint-interest-form";
+import "../public.css";
+
+export const metadata={title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed."};
+
+export default function Sprint(){
+ return <main className="public-page">
+  <SiteNav/>
+  <p className="public-kicker">A COHORT, NOT A FORUM</p>
+  <h1>The Precedent Sprint.</h1>
+  <p className="public-lede">A proposed four-week, problem-first build programme. Small teams choose a seed brief, make a prototype with synthetic data, test it honestly and show what they learned.</p>
+  <SprintInterestForm/><section className="public-warning"><b>Applications are not open. No dates are confirmed.</b> The schedule below is the proposed format, not an announced event. A kickoff date, Demo Friday dates, time zone, session length, venue, cohort size and application window will be published only when they are confirmed.</section>
+  <div className="public-detail"><b>Week 0 · Recruit</b><span>Invite people through societies and clinics, match problem-owners with builders and choose briefs.</span></div>
+  <div className="public-detail"><b>Week 1 · Kickoff</b><span>Proposed 45-minute session on standards, synthetic data, templates and team plans. The session time is not yet scheduled.</span></div>
+  <div className="public-detail"><b>Week 2 · Build</b><span>Build week and a short demo session: five demos, three minutes each, including what broke.</span></div>
+  <div className="public-detail"><b>Week 3 · Test</b><span>Test with a real user using synthetic data where a suitable tester is arranged, record failures and capture feedback.</span></div>
+  <div className="public-detail"><b>Week 4 · Demo Day</b><span>Publish a gallery of problem-linked projects with data, failure modes, evaluation and human checks.</span></div>
+  <h2>What participants should leave with</h2>
+  <ul><li>A problem page and a documented prototype.</li><li>A clear build log and evaluation checklist.</li><li>Feedback from collaborators and, where arranged, a real user.</li><li>A portfolio page that is honest about limits and results.</li></ul>
+  <h2>Who it is for</h2>
+  <p>Law students, SQE candidates, trainees, paralegals, clinic volunteers and builders. You do not need to arrive with a finished product or prior coding experience.</p>
+  <p>The programme is still being organised. Contact the founder if you want to express interest or discuss hosting a session; this is not an application or a confirmed place.</p>
+  <div className="public-actions"><Link className="public-button" href="/contact">Contact the founder</Link><Link className="public-button secondary" href="/problems">Explore seed briefs</Link><Link className="public-button secondary" href="/templates">Use the templates</Link></div>
+ </main>;
+}

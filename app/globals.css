@@ -382,7 +382,7 @@ html[data-theme="dark"] .hero-art-quote i{color:#a6c1a8}
 
 .precedent-intro-strip a{font-size:11px;color:var(--green);text-decoration:none;font-weight:600;margin-top:5px}.precedent-intro-strip a:hover{text-decoration:underline}
 .precedent-seed-section{padding-bottom:20px}.precedent-seed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}.precedent-seed-grid article{min-width:0;border:1px solid var(--border);background:var(--paper);padding:18px 17px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}.precedent-seed-grid h3{font:500 21px/1.2 'Source Serif 4',Georgia,serif;margin:0}.precedent-seed-grid p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.precedent-seed-grid a{font-size:11px;color:var(--green);text-decoration:none;font-weight:600;margin-top:auto}.precedent-seed-grid a:hover{text-decoration:underline}
-.gh-age-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:9px!important;font:11px/1.6 'DM Sans',sans-serif!important;color:var(--muted)!important}.gh-age-check input{margin:2px 0 0;min-width:16px;min-height:16px}.gh-age-check a{color:var(--green)}
+.gh-age-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:9px!important;font:11px/1.6 'DM Sans',sans-serif!important;color:var(--muted)!important}.gh-age-check input{margin:2px 0 0;width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px}.gh-age-check a{color:var(--green)}
 @media(max-width:700px){.precedent-seed-grid{grid-template-columns:1fr}.precedent-hero-actions{flex-wrap:wrap}.precedent-nav{overflow-x:auto;max-width:48vw}.precedent-nav button{white-space:nowrap}}
 
 
@@ -425,3 +425,8 @@ html[data-theme="dark"] .hero-art-quote i{color:#a6c1a8}
 .public-page input,.public-page textarea,.public-page select{min-height:44px}
 .gh-overlay input,.gh-overlay select{min-height:44px}
 @media(max-width:850px){.gh-sidebar{overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+
+/* Review pass: keyboard focus, touch targets and reduced-motion support. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.gh-sidebar>button{min-height:44px}.gh-menu{min-width:44px;min-height:44px;align-items:center;justify-content:center}.gh-search{min-height:44px}.gh-filters>div{height:44px;min-height:44px}.gh-filters select,.gh-overlay select{height:44px;min-height:44px}.gh-overlay input,.gh-overlay textarea{min-height:44px}.gh-user{min-width:44px;min-height:44px}.gh-matter-head button,.gh-overlay header button{min-width:44px;min-height:44px}.gh-top .theme-toggle{min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

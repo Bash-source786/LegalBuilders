@@ -1,43 +1,32 @@
-"use client";
-import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {createSupabaseBrowserClient} from "@/lib/supabase";
 import SiteNav from "@/components/site-nav";
 import {seedProblems,workedExamples} from "@/lib/seed-content";
-import "./community.css";
-import {ArrowLeft,MessageSquare,GitPullRequest,Users,Plus,Search,Send} from "lucide-react";
-type Tab="discussions"|"contributions"|"members";
-type Discussion={id:string;title:string;body:string;category:string;created_at:string;author_id:string;repository_id:string|null};
-type Contribution={id:string;title:string;description:string;status:string;created_at:string;repository_id:string;author_id:string};
-type Member={id:string;username:string;display_name:string;headline:string|null;bio:string|null;skills:string[]};
-type Repo={id:string;slug:string};
+import "../public.css";
+
+export const metadata={title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort."};
+
 export default function CommunityPage(){
- const db=useMemo(()=>createSupabaseBrowserClient(),[]);
- const [tab,setTab]=useState<Tab>("discussions"),[user,setUser]=useState<any>(null),[discussions,setDiscussions]=useState<Discussion[]>([]),[contributions,setContributions]=useState<Contribution[]>([]),[members,setMembers]=useState<Member[]>([]),[repos,setRepos]=useState<Repo[]>([]),[names,setNames]=useState<Record<string,string>>({}),[query,setQuery]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
- const [showForm,setShowForm]=useState(false),[title,setTitle]=useState(""),[body,setBody]=useState(""),[category,setCategory]=useState("General"),[repoId,setRepoId]=useState("");
- useEffect(()=>{const t=new URLSearchParams(window.location.search).get("tab");if(t==="contributions"||t==="members"||t==="discussions")setTab(t)},[]);
- useEffect(()=>{if(!db)return;void db.auth.getUser().then(({data})=>setUser(data.user));const {data:{subscription}}=db.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>subscription.unsubscribe()},[db]);
- async function load(){if(!db)return;setBusy(true);setNotice("");try{
-  const [d,c,m,r]=await Promise.all([
-   db.from("discussions").select("id,title,body,category,created_at,author_id,repository_id").order("created_at",{ascending:false}).limit(100),
-   db.from("contributions").select("id,title,description,status,created_at,repository_id,author_id").order("created_at",{ascending:false}).limit(100),
-   db.from("profiles").select("id,username,display_name,headline,bio,skills").order("display_name").limit(100),
-   db.from("repositories").select("id,slug").eq("visibility","public").order("slug").limit(100)
-  ]);
-  if(d.error)throw d.error;if(c.error)throw c.error;if(m.error)throw m.error;if(r.error)throw r.error;
-  setDiscussions((d.data||[]) as Discussion[]);setContributions((c.data||[]) as Contribution[]);setMembers((m.data||[]) as Member[]);setRepos((r.data||[]) as Repo[]);
-  const ids=Array.from(new Set([...(d.data||[]).map((x:any)=>x.author_id),...(c.data||[]).map((x:any)=>x.author_id)]));
-  const map:Record<string,string>={};for(const id of ids){const p=(m.data||[]).find((x:any)=>x.id===id);map[id]=p?.display_name||p?.username||"Community member"}setNames(map);
- }catch(e){console.error("Community load failed",e);setNotice("The community could not be loaded just now. Please refresh and try again.")}finally{setBusy(false)}}
- useEffect(()=>{void load()},[db]);
- function changeTab(t:Tab){setTab(t);window.history.replaceState(null,"","/community?tab="+t);setShowForm(false)}
- async function submit(e:React.FormEvent){e.preventDefault();if(!db||!user){setNotice("Sign in to post to the community.");return}if(title.trim().length<4||body.trim().length<10){setNotice("Add a clear title and at least 10 characters of detail.");return}setBusy(true);try{
-  if(tab==="discussions"){const {error}=await db.from("discussions").insert({author_id:user.id,title:title.trim(),body:body.trim(),category,repository_id:repoId||null});if(error)throw error;}
-  else {if(!repoId){setNotice("Choose a public project for this contribution.");setBusy(false);return}const {error}=await db.from("contributions").insert({repository_id:repoId,author_id:user.id,title:title.trim(),description:body.trim(),proposed_changes:[],status:"open"});if(error)throw error;}
-  setTitle("");setBody("");setRepoId("");setShowForm(false);setNotice("Your post has been published.");await load();
- }catch(e){console.error("Community post failed",e);setNotice("We could not publish that post. Please check the details and try again.")}finally{setBusy(false)}}
- const filteredD=discussions.filter(x=>(x.title+" "+x.body+" "+x.category).toLowerCase().includes(query.toLowerCase()));
- const filteredC=contributions.filter(x=>(x.title+" "+x.description).toLowerCase().includes(query.toLowerCase()));
- const filteredM=members.filter(x=>(x.display_name+" "+x.username+" "+(x.headline||"")+" "+(x.bio||"")+" "+(x.skills||[]).join(" ")).toLowerCase().includes(query.toLowerCase()));
- return <main className="community-page"><SiteNav/><section className="community-wrap"><Link href="/" className="community-back"><ArrowLeft size={14}/> Back to Precedent</Link><p className="community-kicker">THE COMMUNITY</p><h1>Build together.</h1><p className="community-intro">Share questions, improve projects and find people working on the future of law.</p><section className="community-seeds"><p className="community-kicker">FOUNDING SEED BRIEFS</p><div>{seedProblems.slice(0,3).map(p=><article key={p.id}><span>SEED BRIEF · {p.area}</span><h2>{p.title}</h2><p>{p.who}</p><Link href={"/problems/"+p.id}>Read brief →</Link></article>)}</div><p className="community-kicker">WORKED EXAMPLES</p><div>{workedExamples.slice(0,3).map(p=><article key={p.slug}><span>WORKED EXAMPLE · SYNTHETIC DATA</span><h2>{p.title}</h2><p>{p.what}</p><Link href={"/projects/"+p.slug}>Open example →</Link></article>)}</div></section><nav className="community-tabs"><button className={tab==="discussions"?"active":""} onClick={()=>changeTab("discussions")}><MessageSquare size={15}/> Discussions </button><button className={tab==="contributions"?"active":""} onClick={()=>changeTab("contributions")}><GitPullRequest size={15}/> Contributions </button><button className={tab==="members"?"active":""} onClick={()=>changeTab("members")}><Users size={15}/> Members </button></nav><div className="community-actions"><label><Search size={15}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={"Search "+tab+"…"}/></label>{tab!=="members"&&<button className="community-primary" onClick={()=>user?setShowForm(v=>!v):window.location.assign("/login")}><Plus size={15}/>{tab==="discussions"?"Start a discussion":"Submit a contribution"}</button>}</div>{showForm&&<form className="community-form" onSubmit={submit}><h2>{tab==="discussions"?"Start a discussion":"Submit a contribution"}</h2><label>Title<input required minLength={4} maxLength={140} value={title} onChange={e=>setTitle(e.target.value)} placeholder="What would you like to discuss?"/></label>{tab==="discussions"?<label>Topic<select value={category} onChange={e=>setCategory(e.target.value)}>{["General","Legal technology","Legal operations","Legal research","Legal design","Access to justice","Legal education","Events"].map(x=><option key={x}>{x}</option>)}</select></label>:<label>Project<select required value={repoId} onChange={e=>setRepoId(e.target.value)}><option value="">Choose a public project</option>{repos.map(r=><option key={r.id} value={r.id}>{r.slug}</option>)}</select></label>}<label>{tab==="discussions"?"Your post":"What would you change or add?"}<textarea required minLength={10} maxLength={8000} rows={5} value={body} onChange={e=>setBody(e.target.value)} placeholder="Give people enough context to respond or review your contribution."/></label><div><button type="button" onClick={()=>setShowForm(false)}>Cancel</button><button className="community-primary" disabled={busy}><Send size={14}/> Publish</button></div></form>}{notice&&<p className="community-notice" role="status">{notice}</p>}{busy&&!notice?<p className="community-loading">Loading…</p>:tab==="discussions"?<section className="community-list">{filteredD.map(d=><article key={d.id}><div className="community-item-meta">{d.category} · {new Date(d.created_at).toLocaleDateString("en-GB")} · {names[d.author_id]||"Community member"}</div><h2>{d.title}</h2><p>{d.body}</p>{d.repository_id&&<small>Linked project</small>}</article>)}{!filteredD.length&&<p className="community-empty">No discussions yet. Start the first conversation.</p>}</section>:tab==="contributions"?<section className="community-list">{filteredC.map(c=><article key={c.id}><div className="community-item-meta">{repos.find(r=>r.id===c.repository_id)?.slug||"Project"} · {new Date(c.created_at).toLocaleDateString("en-GB")} · {names[c.author_id]||"Community member"} · <b>{c.status.replace("_"," ")}</b></div><h2>{c.title}</h2><p>{c.description}</p></article>)}{!filteredC.length&&<p className="community-empty">No contributions yet. Choose a public project and suggest an improvement.</p>}</section>:<section className="community-members">{filteredM.map(m=><article key={m.id}><div className="community-avatar">{(m.display_name||m.username||"L")[0].toUpperCase()}</div><div><h2><Link href={"/members/"+m.username}>{m.display_name||m.username}</Link></h2><small>@{m.username}</small>{m.headline&&<p>{m.headline}</p>}{m.bio&&<p>{m.bio}</p>}{m.skills?.length>0&&<div className="community-skills">{m.skills.map(s=><span key={s}>{s}</span>)}</div>}</div></article>)}{!filteredM.length&&<p className="community-empty">No public member profiles found.</p>}</section>}</section></main>
+ return <main className="public-page">
+  <SiteNav/>
+  <p className="public-kicker">PRECEDENT / FOUNDING COHORT</p>
+  <h1>The founding cohort.</h1>
+  <p className="public-lede">A place for law students, SQE candidates, trainees, paralegals, clinic volunteers and builders who want to turn legal workflow problems into practical, carefully tested prototypes.</p>
+  <section className="public-warning"><b>Founding plan, not a live community directory.</b> The first cohort is being shaped now. Applications are not open and no dates or cohort places have been confirmed. The examples below are founding seed content, not live client requests or proof of demand.</section>
+  <h2>What the cohort will do</h2>
+  <div className="public-grid">
+   <article className="public-card"><span className="public-meta">01 / FIND THE PROBLEM</span><h2>Start with a real frustration.</h2><p>Describe a legal task in plain English. No coding experience, AI account or API key is needed to post or read problems.</p></article>
+   <article className="public-card"><span className="public-meta">02 / BUILD WITH CARE</span><h2>Make a first prototype.</h2><p>Pair legal understanding with building, design, research and testing. Use synthetic data and keep a human responsible for every important check.</p></article>
+   <article className="public-card"><span className="public-meta">03 / SHOW THE WORK</span><h2>Explain what happened.</h2><p>Share a problem page, a documented prototype and a portfolio-ready account of what worked, what failed and what still needs human review.</p></article>
+  </div>
+  <h2>The proposed four-week Sprint</h2>
+  <p>The Sprint is planned around a kickoff, focused build weeks, testing and short Demo Friday sessions. The format is still a proposal; the <Link className="public-link" href="/sprint">Sprint page</Link> will be updated when real dates and practical arrangements are confirmed.</p>
+  <h2>Founding seed briefs</h2>
+  <p>These twelve briefs give the room somewhere honest to start. Each is labelled as a seed example and is open for a real problem-owner to adopt and correct.</p>
+  <div className="public-grid">{seedProblems.map((p,i)=><article className="public-card" key={p.id}><span className="public-meta">SEED BRIEF {String(i+1).padStart(2,"0")} · {p.area.toUpperCase()}</span><h2>{p.title}</h2><p>{p.who}</p><Link href={"/problems/"+p.id}>Read the problem →</Link></article>)}</div>
+  <h2>Five worked examples</h2>
+  <div className="public-grid">{workedExamples.map(p=><article className="public-card" key={p.slug}><span className="public-meta">WORKED EXAMPLE · SYNTHETIC DATA</span><h2>{p.title}</h2><p>{p.what}</p><Link href={"/projects/"+p.slug}>Open example →</Link></article>)}</div>
+  <h2>Practical guides</h2><p>Start with <Link className="public-link" href="/guides">the Precedent field guides</Link> on responsible building, writing testable briefs and checking AI-generated legal claims.</p><h2>Interested in taking part?</h2>
+  <p>There is no application form yet. You can register interest in the proposed Sprint on the <Link className="public-link" href="/sprint">Sprint page</Link>; dates and places are not confirmed. Do not include confidential, privileged or client-identifiable information.</p>
+  <div className="public-actions"><Link className="public-button" href="/contact">Contact the founder</Link><Link className="public-button secondary" href="/problems/new">Post a problem</Link><Link className="public-button secondary" href="/sprint">Read the Sprint plan</Link></div>
+ </main>;
 }

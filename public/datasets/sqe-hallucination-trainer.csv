@@ -1,0 +1,6 @@
+id,topic,flawed_answer,planted_errors,check_method
+S-01,Contract,"Under the Sale of Goods Act 1979 s.99, consumers may reject faulty goods within five years, as held in Smith v Jones [2021] UKSC 99.","section and case invented; rejection period misstated","legislation.gov.uk contents page; BAILII case search"
+S-02,Tort,"A duty of care always exists between neighbours, per Donoghue v Stevenson, so liability follows automatically.","overstates ratio; ignores breach and causation","textbook elements checklist"
+S-03,Land,"A tenancy deposit must be protected within 90 days or the tenancy is void.","deadline and consequence wrong","official housing guidance summary"
+S-04,Crime,"Theft requires permanent deprivation, so borrowing a car overnight can never be theft.","ignores statutory extensions and intent evidence","Theft Act 1968 section 6 wording"
+S-05,Company,"Directors owe fiduciary duties to shareholders individually and must maximise dividends.","duties owed to the company; no such dividend rule","Companies Act 2006 sections 170 to 177 headings"
