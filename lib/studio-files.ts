@@ -93,6 +93,8 @@ export function validateStudioFiles(value: unknown): StudioFile[] | null {
     files.push({ path: file.path, content: file.content });
   }
 
+  // Match the database's JSONB text-size constraint, including escaping overhead.
+  if (encoder.encode(JSON.stringify(files)).byteLength > 450_000) return null;
   return files;
 }
 
