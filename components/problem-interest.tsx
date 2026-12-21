@@ -1,13 +1,10 @@
 "use client";
 import {useCallback,useEffect,useState} from "react";
-import {usePathname,useSearchParams} from "next/navigation";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 type InterestType="have_problem"|"will_build";
 type Counts={have_problem:number;will_build:number};
 export default function ProblemInterest({problemKey}:{problemKey:string}){
- const pathname=usePathname();
- const searchParams=useSearchParams();
- const [counts,setCounts]=useState<Counts>({have_problem:0,will_build:0});
+ const [counts,setCounts]=useState<Counts|null>(null);
  const [busy,setBusy]=useState<InterestType|null>(null);
  const [notice,setNotice]=useState("");
  const loadCounts=useCallback(async()=>{
@@ -25,7 +22,7 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
   try{
    const {data:{user},error:authError}=await db.auth.getUser();
    if(authError||!user){
-    const next=pathname+"?interest="+type;
+    const next=window.location.pathname+"?interest="+type;
     window.location.assign("/login?next="+encodeURIComponent(next));
     return;
    }
@@ -38,20 +35,20 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
  },[loadCounts,pathname,problemKey]);
  useEffect(()=>{
   void loadCounts();
-  const pending=searchParams.get("interest");
+  const pending=new URLSearchParams(window.location.search).get("interest");
   if(pending==="have_problem"||pending==="will_build"){
-   window.history.replaceState(null,"",pathname);
+   window.history.replaceState(null,"",window.location.pathname);
    void registerInterest(pending);
   }
- },[loadCounts,pathname,registerInterest,searchParams]);
+ },[loadCounts,registerInterest]);
  return <section className="public-panel" aria-label="Register interest in this problem">
   <h2>Help move this problem forward.</h2>
   <p>Register whether you have experienced this problem or would like to build a solution. Sign in with an email link to record your interest.</p>
   <div className="public-actions">
-   <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts.have_problem>0?" · "+counts.have_problem:""}</button>
-   <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts.will_build>0?" · "+counts.will_build:""}</button>
+   <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts&&counts.have_problem>0?" · "+counts.have_problem:""}</button>
+   <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts&&counts.will_build>0?" · "+counts.will_build:""}</button>
   </div>
-  {counts.have_problem===0&&counts.will_build===0&&<p className="public-meta">Be the first to register interest.</p>}
+  {counts&&counts.have_problem===0&&counts.will_build===0&&<p className="public-meta">Be the first to register interest.</p>}
   {notice&&<p className="public-status" role="status" aria-live="polite">{notice}</p>}
  </section>;
 }
