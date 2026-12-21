@@ -41,7 +41,8 @@ No newsletter provider or marketing email service is configured in the repositor
 ### Public problem submissions
 - Each problem page offers “I have this problem” and “I'll build this” interest actions. A logged-out visitor is sent to the email-link sign-in flow and returned to the problem after authentication.
 - Interest records store the problem key, interest type, authenticated user ID and creation time in a separate table. They do not duplicate the user's email address.
-- Row-level security allows a user to read/delete only their own registrations. A narrowly scoped database function returns aggregate counts only; it does not expose identities or email addresses. The founder can export the registrations through the Supabase database using an appropriately privileged account.
+- Row-level security allows a user to read/delete only their own registrations. A separate public table exposes aggregate counts only; it contains no user IDs or email addresses. A private-schema trigger maintains those counts.
+- The founder can export registrations from Supabase with an appropriately privileged account using: SELECT u.email, i.problem_key, i.interest_type, i.created_at FROM public.problem_interests i JOIN auth.users u ON u.id = i.user_id ORDER BY i.created_at DESC.
 - Automatic email notifications to the founder are **not configured**; a mail provider and alert workflow still need to be selected.
 - The form collects title, who has the problem, frequency, current workaround, synthetic example, desired outcome, definition of done and prohibited outcomes.
 - The safety confirmation is appended to the published discussion body.
