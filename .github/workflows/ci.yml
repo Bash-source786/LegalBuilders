@@ -38,6 +38,8 @@ jobs:
           assert(studio.includes('sandbox="allow-scripts"') && studio.includes("Content-Security-Policy") && studio.includes("connect-src 'none'"), "Studio preview must remain sandboxed and block external network access.");
           assert(!/OPENAI_API_KEY|OPENAI_MODEL|gpt-6-luna|Lawcraft/.test(env), "Obsolete AI environment configuration remains.");
           const home = read("app/page.tsx");
+          const projectsPage = read("app/projects/page.tsx");
+          assert(projectsPage.includes('from("repositories")') && projectsPage.includes('eq("visibility", "public")') && projectsPage.includes("workedExamples.map"), "Projects directory must include public community projects and founding examples.");
           const community = read("app/community/page.tsx");
           const sprint = read("app/sprint/page.tsx");
           const problemForm = read("app/problems/new/page.tsx");
