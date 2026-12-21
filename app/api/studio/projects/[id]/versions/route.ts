@@ -1,15 +1,78 @@
-import { NextRequest,NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
-export const runtime="nodejs";export const dynamic="force-dynamic";
-export async function GET(_req:NextRequest,{params}:{params:Promise<{id:string}>}){
- const {id}=await params;const s=await createSupabaseServerClient();const {data:{user}}=await s.auth.getUser();if(!user)return NextResponse.json({error:"Sign in required."},{status:401});
- const {data,error}=await s.from("studio_project_versions").select("id,name,created_at").eq("project_id",id).order("created_at",{ascending:false}).limit(20);
- if(error)return NextResponse.json({error:"Could not load history."},{status:500});return NextResponse.json({versions:data},{headers:{"Cache-Control":"private, no-store"}});
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const fail = (message: string, status: number) =>
+  NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
+
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params;
+    const s = await createSupabaseServerClient();
+    const { data: { user } } = await s.auth.getUser();
+    if (!user) return fail("Sign in required.", 401);
+
+    const { data, error } = await s
+      .from("studio_project_versions")
+      .select("id,name,created_at")
+      .eq("project_id", id)
+      .order("created_at", { ascending: false })
+      .limit(20);
+
+    if (error) return fail("Could not load history.", 500);
+    return NextResponse.json({ versions: data }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch {
+    return fail("Could not load history.", 500);
+  }
 }
-export async function POST(req:NextRequest,{params}:{params:Promise<{id:string}>}){
- const {id}=await params;const s=await createSupabaseServerClient();const {data:{user}}=await s.auth.getUser();if(!user)return NextResponse.json({error:"Sign in required."},{status:401});
- const b=await req.json();if(typeof b.versionId!=="string")return NextResponse.json({error:"Version required."},{status:400});
- const {data:version}=await s.from("studio_project_versions").select("files").eq("id",b.versionId).eq("project_id",id).single();if(!version)return NextResponse.json({error:"Version not found."},{status:404});
- const {error}=await s.from("studio_projects").update({files:version.files}).eq("id",id);if(error)return NextResponse.json({error:"Could not restore version."},{status:500});
- return NextResponse.json({files:version.files});
+
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params;
+    const s = await createSupabaseServerClient();
+    const { data: { user } } = await s.auth.getUser();
+    if (!user) return fail("Sign in required.", 401);
+
+    const body = await req.json();
+    if (!body || typeof body.versionId !== "string" || body.versionId.length > 80) {
+      return fail("A valid version is required.", 400);
+    }
+
+    const { data: project, error: projectError } = await s
+      .from("studio_projects")
+      .select("id,name,files")
+      .eq("id", id)
+      .maybeSingle();
+    if (projectError || !project) return fail("Project not found.", 404);
+
+    const { data: version, error: versionError } = await s
+      .from("studio_project_versions")
+      .select("files")
+      .eq("id", body.versionId)
+      .eq("project_id", id)
+      .maybeSingle();
+    if (versionError || !version) return fail("Version not found.", 404);
+
+    // Preserve the current working state before replacing it, so a restore can
+    // itself be undone. RLS scopes both records to the signed-in owner.
+    const { error: snapshotError } = await s.from("studio_project_versions").insert({
+      project_id: id,
+      owner_id: user.id,
+      name: project.name,
+      files: project.files
+    });
+    if (snapshotError) return fail("Could not create a restore point. No changes were made.", 500);
+
+    const { error: updateError } = await s
+      .from("studio_projects")
+      .update({ files: version.files })
+      .eq("id", id);
+    if (updateError) return fail("Could not restore version. Your previous files are preserved in history.", 500);
+
+    return NextResponse.json({ files: version.files }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch {
+    return fail("Could not restore version.", 400);
+  }
 }
