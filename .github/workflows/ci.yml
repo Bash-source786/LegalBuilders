@@ -37,6 +37,7 @@ jobs:
           const sprintNotificationMigration = read("supabase/migrations/20261221163325_deduplicate_sprint_notifications.sql");
           const sprintNotificationRoute = read("app/api/notifications/sprint-interest/route.ts");
           const sprintNotificationHistory = read("supabase/migrations/20261221163427_persist_sprint_notification_history.sql");
+          const sprintInterestForm = read("components/sprint-interest-form.tsx");
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert(safeRedirect.includes("destination.origin !== new URL(origin).origin") && safeRedirect.includes('value.includes("\\\\")'), "Post-auth redirects must reject cross-origin and backslash paths.");
           assert(read("app/auth/callback/route.ts").includes("safeInternalRedirect") && read("app/login/page.tsx").includes("safeInternalRedirect"), "Login and auth callback must share strict redirect validation.");
@@ -46,6 +47,7 @@ jobs:
           assert(sprintNotificationMigration.includes("claim_sprint_notification") && sprintNotificationMigration.includes("notification_claimed_at") && sprintNotificationMigration.includes("interval '5 minutes'"), "Sprint notification delivery must have an atomic expiring claim.");
           assert(sprintNotificationRoute.includes("claim_sprint_notification") && sprintNotificationRoute.includes("complete_sprint_notification"), "Sprint notification endpoint must use the idempotent delivery claim.");
           assert(sprintNotificationHistory.includes("private.sprint_notification_history") && sprintNotificationHistory.includes("drop column if exists notification_sent_at"), "Sprint delivery history must survive waitlist deletion and re-registration.");
+          assert(sprintInterestForm.includes("notification.status===409") && sprintInterestForm.includes("notificationBody.configured===false") && !sprintInterestForm.includes("if(!existing){const notification"), "Sprint interest UI must distinguish duplicate, disabled and retryable notification outcomes.");
           assert(studioAiRoute.includes("readLimitedBody") && studioAiRoute.includes("MAX_REQUEST_BYTES"), "Studio AI requests must be streamed with a strict size cap.");
           assert(studioAiRoute.includes("MAX_OUTPUT_FILES") && studioAiRoute.includes("MAX_OUTPUT_BYTES") && studioAiRoute.includes("parseGeneratedStudioFiles"), "Studio AI output must be schema-, path-, count- and size-validated.");
           assert(read("app/studio/page.tsx").includes("Array.isArray(d.files)"), "Studio client must consume validated server file objects.");
