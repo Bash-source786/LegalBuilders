@@ -35,3 +35,5 @@
 
 .site-nav-search{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--muted);font-size:12px;text-decoration:none}.site-nav-search:hover{color:var(--text)}.site-nav-search:focus-visible{outline:3px solid var(--green);outline-offset:3px}@media(max-width:700px){.site-nav-search{order:3}.site-nav nav{order:5}}
 .law-login-card input[type="checkbox"]{width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px;margin:2px 0 0}
+
+.site-nav-profile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--muted);font-size:12px;text-decoration:none}.site-nav-profile:hover{color:var(--text)}.site-nav-profile:focus-visible{outline:3px solid var(--green);outline-offset:3px}
