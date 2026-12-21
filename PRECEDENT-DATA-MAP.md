@@ -57,7 +57,7 @@ No newsletter provider or marketing email service is configured in the repositor
 
 ### Sprint interest list
 - Signed-in users aged 18+ can register an interest in the proposed Sprint. The form shows the account name and confirmed Supabase Auth email, asks for role and a problem of interest, and requires explicit consent to be contacted about the Sprint.
-- The table stores user ID, role, selected problem and consent timestamp metadata; it does not duplicate the name or email. The founder can export the list by joining the table to profiles and auth.users in Supabase.
+- The table stores user ID, role, selected problem, a consent flag and created/updated timestamps; it does not duplicate the name or email. The founder can export the list by joining the table to profiles and auth.users in Supabase with: SELECT p.display_name, u.email, w.role, w.problem_interest, w.consent_to_contact, w.created_at FROM public.sprint_waitlist w JOIN auth.users u ON u.id = w.user_id JOIN public.profiles p ON p.id = w.user_id ORDER BY w.created_at DESC.
 - Users can update or withdraw their own entry. RLS prevents one user from reading another user's entry.
 - No automated founder notification or marketing email is configured. The interest list is not a newsletter subscription and is not an application or confirmed place.
 
