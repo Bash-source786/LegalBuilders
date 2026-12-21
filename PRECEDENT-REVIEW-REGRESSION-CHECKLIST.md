@@ -38,6 +38,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 ## Problem and project content checks
 
 - [ ] Open each of the three flagship briefs: clinic intake triage, tenancy deposit evidence checker and SQE hallucination trainer.
+- [ ] Open the new-problem form. Confirm it asks for an optional reviewer, allows frequency to be marked unverified, separates synthetic input from expected output and requires acceptance tests.
 - [ ] Download each CSV. Confirm it parses as a table and contains fictional data only.
 - [ ] Confirm reviewer and frequency fields say unverified/seeking a reviewer until a real owner supplies details.
 - [ ] Confirm every prototype/demo labels synthetic data, failure modes and human checks.
