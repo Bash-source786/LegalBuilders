@@ -23,7 +23,7 @@ This map describes the repository and connected Supabase project as inspected fo
 | User-selected AI provider | Receives the user's prompt and project-file context when they choose to use the optional AI builder or Studio AI feature. | Supported providers include OpenAI, Anthropic, Google Gemini and OpenRouter. The user supplies their own API key. Provider-side retention, training, region and contractual role depend on the selected provider and account settings; **verify**. |
 | Analytics | No analytics SDK or analytics provider was identified in the application package/source inspected. | Railway/Supabase operational telemetry and provider-side analytics/logging still need checking. |
 
-No newsletter provider or marketing email service is configured in the repository. An authenticated, consent-based Sprint interest list is now implemented; a formal Sprint application form is not.
+No newsletter provider or marketing email service is configured in the repository. MailerLite Free is the documented recommendation, but the account, sender domain, postal address and form ID are not yet connected. An authenticated, consent-based Sprint interest list is implemented; a formal Sprint application form is not.
 
 ## 3. Data collected by feature
 
