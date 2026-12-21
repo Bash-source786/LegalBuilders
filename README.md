@@ -35,7 +35,7 @@ Use synthetic data by default. Never submit privileged, confidential, client-ide
 - AI-generated files must be reviewed before use. The AI builder requires a user's own provider key and may incur third-party charges.
 - Founding briefs and worked examples are synthetic and have not been independently validated by clinics, firms or problem owners.
 - The Sprint has no confirmed dates or open applications. The authenticated Sprint interest list is live, but there is no newsletter subscription or formal application form.
-- The Community page is a founding-cohort information page; it does not collect waitlist entries yet.
+- The Community page is a founding-cohort information page and shares the consent-based Sprint interest form. It is an expression of interest only, not a newsletter subscription, formal application or confirmed place.
 - Public profiles now have a member-controlled visibility switch; profile visibility defaults to public and can be changed at /profile.
 - The Terms of Use and Privacy Notice remain pre-launch drafts and require completion and qualified review before unrestricted public registration.
 - The service has not undergone independent penetration testing, a formal accessibility audit or a complete real-device/browser certification. Automated CI checks dependency installation, audit, TypeScript and production build.
