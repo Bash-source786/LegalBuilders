@@ -31,7 +31,7 @@ jobs:
           assert(nav.includes("aria-expanded") && nav.includes("aria-controls"), "The responsive navigation controls are missing.");
           assert(nav.includes('href="/guides"'), "Guides must be available in the responsive navigation.");
           assert(read("app/not-found.tsx").includes('action="/search"') && read("app/not-found.tsx").includes('href="/sprint"') && read("app/layout.tsx").includes("<SiteFooter />"), "404 and login routes must retain search, Sprint and the global footer.");
-          assert(publicCss.includes(".law-login-card input[type=checkbox]") && read("app/globals.css").includes("prefers-reduced-motion"), "Signup checkbox sizing and reduced-motion support must remain in place.");
+          assert(publicCss.includes('.law-login-card input[type="checkbox"]') && read("app/globals.css").includes("prefers-reduced-motion"), "Signup checkbox sizing and reduced-motion support must remain in place.");
           const searchPage = read("app/search/page.tsx");
           assert(searchPage.includes("new Set(tokens(") && searchPage.includes("haystack.has(token)"), "Search must keep whole-word token matching.");
           assert(publicCss.includes(':root[data-theme="dark"] .site-nav-brand img') && publicCss.includes('.law-login-card > img'), "Brand assets need readable dark-theme styling.");
