@@ -425,3 +425,8 @@ html[data-theme="dark"] .hero-art-quote i{color:#a6c1a8}
 .public-page input,.public-page textarea,.public-page select{min-height:44px}
 .gh-overlay input,.gh-overlay select{min-height:44px}
 @media(max-width:850px){.gh-sidebar{overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+
+/* Review pass: keyboard focus, touch targets and reduced-motion support. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.gh-sidebar>button{min-height:44px}.gh-menu{min-width:44px;min-height:44px;align-items:center;justify-content:center}.gh-search{min-height:44px}.gh-filters>div{height:44px;min-height:44px}.gh-filters select,.gh-overlay select{height:44px;min-height:44px}.gh-overlay input,.gh-overlay textarea{min-height:44px}.gh-user{min-width:44px;min-height:44px}.gh-matter-head button,.gh-overlay header button{min-width:44px;min-height:44px}.gh-top .theme-toggle{min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
