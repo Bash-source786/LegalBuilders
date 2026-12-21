@@ -26,6 +26,7 @@ export default function SiteNav(){
   <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={()=>setMenuOpen(false)}>
    <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/sprint">Sprint</Link><Link href="/community">Community</Link><Link href="/about">About</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
   </nav>
+  <Link className="site-nav-search" href="/search">Search</Link>
   <ThemeToggle/>
   <Link className="site-nav-cta" href="/problems/new">Post a problem</Link>
   <button type="button" className="site-nav-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Close navigation":"Open navigation"} aria-expanded={menuOpen} aria-controls="precedent-site-nav-links">{menuOpen?<X size={18}/>:<Menu size={18}/>}</button>
