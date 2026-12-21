@@ -95,3 +95,40 @@ export function validateStudioFiles(value: unknown): StudioFile[] | null {
 
   return files;
 }
+
+export function parseGeneratedStudioFiles(
+  output: string,
+  maxFiles: number,
+  maxBytes: number,
+): StudioFile[] | null {
+  if (new TextEncoder().encode(output).byteLength > maxBytes * 6) return null;
+  const cleaned = output.trim().replace(/^\x60{3}(?:json)?\s*/i, "").replace(/\s*\x60{3}$/i, "");
+  let parsed: any;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.files) || parsed.files.length > maxFiles) {
+    return null;
+  }
+
+  const paths = new Set<string>();
+  const files: StudioFile[] = [];
+  let totalBytes = 0;
+  const encoder = new TextEncoder();
+
+  for (const file of parsed.files) {
+    if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string") return null;
+    const canonicalPath = file.path.toLowerCase();
+    if (paths.has(canonicalPath)) return null;
+    paths.add(canonicalPath);
+
+    totalBytes += encoder.encode(file.content).byteLength;
+    if (totalBytes > maxBytes) return null;
+    files.push({ path: file.path, content: file.content });
+  }
+
+  return files;
+}
