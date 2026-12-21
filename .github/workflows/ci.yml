@@ -29,10 +29,12 @@ jobs:
           const safeRedirect = read("lib/safe-redirect.ts");
           const studioAiRoute = read("app/api/ai/code/route.ts");
           const communityHardening = read("supabase/migrations/20261221161730_harden_community_content_updates.sql");
+          const studioRetention = read("supabase/migrations/20261221162543_prune_studio_project_versions.sql");
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert(safeRedirect.includes("destination.origin !== new URL(origin).origin") && safeRedirect.includes('value.includes("\\\\")'), "Post-auth redirects must reject cross-origin and backslash paths.");
           assert(read("app/auth/callback/route.ts").includes("safeInternalRedirect") && read("app/login/page.tsx").includes("safeInternalRedirect"), "Login and auth callback must share strict redirect validation.");
           assert(communityHardening.includes("guard_issue_author_updates") && communityHardening.includes("guard_contribution_author_updates") && communityHardening.includes("new.status is distinct from old.status"), "Community update guards must prevent self-approval and repository reassignment.");
+          assert(studioRetention.includes("limit 20") && studioRetention.includes("prune_studio_project_versions_after_insert"), "Studio restore history must be capped at 20 versions per project.");
           assert(studioAiRoute.includes("readLimitedBody") && studioAiRoute.includes("MAX_REQUEST_BYTES"), "Studio AI requests must be streamed with a strict size cap.");
           assert(studioAiRoute.includes("MAX_OUTPUT_FILES") && studioAiRoute.includes("MAX_OUTPUT_BYTES") && studioAiRoute.includes("parseGeneratedFiles"), "Studio AI output must be schema-, path-, count- and size-validated.");
           assert(read("app/studio/page.tsx").includes("Array.isArray(d.files)"), "Studio client must consume validated server file objects.");
