@@ -46,6 +46,7 @@ assert.equal(validateStudioFiles([
   { path: "SRC/APP.JS", content: "two" },
 ]), null);
 assert.equal(validateStudioFiles([{ path: "large.txt", content: "😀".repeat(26_000) }]), null);
+assert.equal(validateStudioFiles([{ path: "escaped.txt", content: "\\u0000".repeat(90_000) }]), null);
 assert.equal(validateStudioFiles([{ path: "../escape.txt", content: "x" }]), null);
 
 const generated = parseGeneratedStudioFiles(JSON.stringify({
