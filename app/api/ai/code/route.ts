@@ -1,3 +1,5 @@
+import { isSafeGeneratedStudioPath } from "@/lib/studio-files";
+
 export const runtime = "nodejs";
 
 const MAX_REQUEST_BYTES = 600_000;
@@ -40,32 +42,6 @@ async function readLimitedBody(request: Request, maxBytes: number): Promise<stri
   return new TextDecoder().decode(bytes);
 }
 
-function safeFilePath(value: unknown): value is string {
-  if (
-    typeof value !== "string" ||
-    value.length < 1 ||
-    value.length > 180 ||
-    value !== value.trim() ||
-    value.startsWith("/") ||
-    value.startsWith("//") ||
-    /^[a-zA-Z]:/.test(value) ||
-    value.includes("\\") ||
-    /[\u0000-\u001f\u007f]/.test(value)
-  ) return false;
-
-  const segments = value.split("/");
-  if (segments.some(segment => !segment || segment === "." || segment === "..")) return false;
-
-  const filename = segments[segments.length - 1].toLowerCase();
-  if (
-    filename === ".env" ||
-    (/^\.env\./.test(filename) && filename !== ".env.example") ||
-    /\.(pem|key|p12|pfx)$/i.test(filename)
-  ) return false;
-
-  return true;
-}
-
 function extractProviderText(provider: string, data: any): string {
   if (provider === "openai") {
     return (data.output || [])
@@ -105,7 +81,7 @@ function parseGeneratedFiles(output: string): { path: string; content: string }[
   let totalBytes = 0;
 
   for (const file of parsed.files) {
-    if (!file || !safeFilePath(file.path) || typeof file.content !== "string") return null;
+    if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string") return null;
     const canonicalPath = file.path.toLowerCase();
     if (paths.has(canonicalPath)) return null;
     paths.add(canonicalPath);
@@ -171,7 +147,7 @@ export async function POST(request: Request) {
     let contextBytes = 0;
 
     for (const file of inputFiles) {
-      if (!file || !safeFilePath(file.path) || typeof file.content !== "string") {
+      if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string") {
         return json("One of the project files has an invalid path or content.", 400);
       }
       const canonicalPath = file.path.toLowerCase();
