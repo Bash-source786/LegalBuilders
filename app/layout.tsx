@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://precedent.up.railway.app"),
   title: "Precedent — A place to build what law needs next",
   description:
-    "An independent collaboration platform for legal projects, practical resources and people building the future of law.",
+    "A problem-first legal-building community for law students, SQE candidates, trainees, paralegals, clinic volunteers and builders.",
   icons: { icon: "/precedent-mark.svg" },
   openGraph: { type: "website", siteName: "Precedent", title: "Precedent — Law has enough opinions. It needs builders.", description: "A problem-first community for law students, trainees and early-career lawyers who build.", images: [{ url: "/precedent-logo.svg" }] },
   twitter: { card: "summary_large_image", title: "Precedent — Law has enough opinions. It needs builders.", description: "A problem-first community for law students, trainees and early-career lawyers who build.", images: ["/precedent-logo.svg"] },
