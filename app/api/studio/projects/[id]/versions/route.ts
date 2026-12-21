@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { isJsonRequest, isSameOriginRequest } from "@/lib/request-security";
 import { readJsonBody, RequestBodyTooLargeError } from "@/lib/studio-files";
 
 export const runtime = "nodejs";
@@ -30,6 +31,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  if (!isSameOriginRequest(req)) return fail("Request origin could not be verified.", 403);
+  if (!isJsonRequest(req)) return fail("Send a JSON request.", 415);
   try {
     const { id } = await params;
     const s = await createSupabaseServerClient();
