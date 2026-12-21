@@ -18,7 +18,6 @@ const fail = (status: number) =>
 
 export async function POST() {
   let db: Awaited<ReturnType<typeof createSupabaseServerClient>> | null = null;
-  let claimAcquired = false;
 
   try {
     db = await createSupabaseServerClient();
@@ -52,7 +51,6 @@ export async function POST() {
         { status: 409, headers: { "Cache-Control": "no-store" } },
       );
     }
-    claimAcquired = true;
 
     const email = escapeHtml(user.email || "Not available");
     const role = escapeHtml(claim.role || "Not specified");
@@ -64,27 +62,19 @@ export async function POST() {
       htmlContent: `<h2>New Sprint expression of interest</h2><p><b>Email:</b> ${email}</p><p><b>Role:</b> ${role}</p><p><b>Problem:</b> ${problem}</p><p>This person consented to be contacted about the Precedent Sprint. This is an expression of interest, not an application or confirmed place.</p>`,
     });
 
-    const { data: completed, error: completionError } = await db.rpc(
-      "complete_sprint_notification",
-      { p_sent: sent },
-    );
-    claimAcquired = false;
+    if (!sent) {
+      // Do not release a failed claim: it expires automatically after five
+      // minutes, preventing callers from repeatedly resetting it to spam email.
+      return fail(502);
+    }
 
+    const { data: completed, error: completionError } = await db.rpc("complete_sprint_notification");
     if (completionError || completed !== true) {
       console.error("Sprint notification completion failed", completionError?.code || "claim_not_found");
     }
 
-    return sent
-      ? NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } })
-      : fail(502);
+    return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    if (claimAcquired && db) {
-      try {
-        await db.rpc("complete_sprint_notification", { p_sent: false });
-      } catch {
-        // The claim expires automatically after five minutes.
-      }
-    }
     console.error("Sprint notification failed", error instanceof Error ? error.name : "unknown");
     return fail(503);
   }
