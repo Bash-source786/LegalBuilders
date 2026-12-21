@@ -61,6 +61,9 @@ jobs:
           assert(sprint.includes("No dates are confirmed") && sprint.includes("SprintInterestForm") && sprint.includes("40–60 participants") && community.includes("40–60 participants"), "Sprint must show the proposed cohort range, remain honest about unconfirmed dates and expose interest registration.");
           assert(problemForm.includes("PROBLEM OWNER / REVIEWER") && problemForm.includes("ACCEPTANCE TESTS") && problemForm.includes("SYNTHETIC EXAMPLE INPUT") && problemForm.includes("EXPECTED EXAMPLE OUTPUT"), "Problem brief template is missing review and test fields.");
           assert(problemDetail.includes("Download the synthetic dataset") && problemDetail.includes("ProblemInterest"), "Problem detail pages must expose the dataset and interest flow.");
+          const sqeDataset = read("public/datasets/sqe-hallucination-trainer.csv");
+          assert(sqeDataset.includes("S-01") && sqeDataset.includes("S-06,Evidence") && sqeDataset.split("\\n").filter(line => /^S-0[1-6],/.test(line)).length === 6, "The SQE synthetic dataset must include all six playbook exercises.");
+          assert(read("app/projects/[slug]/page.tsx").includes("Optional: open the builder (requires your own API key)"), "Project pages must keep the AI builder clearly optional.");
           assert(problemDetail.includes('href={"/members/"+authorProfile.username}') && read("app/project/[id]/page.tsx").includes('href={"/members/"+ownerProfile.username}'), "Public problem and project authors must link to public profiles.");
           assert(caseDemo.includes("SYNTHETIC DEMO DATA") && caseDemo.includes("Back to the problem"), "CaseChronicle demo must remain labelled and linked to its originating problem.");
           const demoArchive = read("app/demos/page.tsx");
