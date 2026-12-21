@@ -58,15 +58,40 @@ export function isSafeStudioPath(value: unknown): value is string {
   return !segments.some(segment => !segment || segment === "." || segment === "..");
 }
 
+const SECRET_FILE_NAMES = new Set([
+  ".env", ".npmrc", ".pypirc", ".netrc", "credentials", "credentials.json",
+  "secrets", "secrets.json", "secrets.yaml", "secrets.yml",
+  "service-account.json", "firebase-adminsdk.json", "dockerconfig.json",
+  ".dockerconfigjson", "id_rsa", "id_ed25519"
+]);
+
+const LIKELY_SECRET_PATTERNS = [
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/i,
+  /\bsk-(?:proj|ant)-[A-Za-z0-9_-]{20,}\b/i,
+  /\bsk_(?:live|test)_[A-Za-z0-9]{20,}\b/i,
+  /\bgh[pousr]_[A-Za-z0-9]{20,}\b/i,
+  /\bgitlab-[A-Za-z0-9_-]{20,}\b/i,
+  /\bAKIA[0-9A-Z]{16}\b/,
+  /\bAIza[0-9A-Za-z_-]{35}\b/,
+  /\bsb_secret_[A-Za-z0-9_-]{20,}\b/i,
+  /\b(?:SUPABASE_SERVICE_ROLE_KEY|SERVICE_ROLE_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|BREVO_API_KEY)\s*=\s*(?!your_|placeholder|example|<)[A-Za-z0-9/+=._-]{16,}/i,
+  /\bAuthorization\s*:\s*Bearer\s+(?!your|placeholder)[A-Za-z0-9._-]{24,}/i,
+  /\bpostgres(?:ql)?:\/\/[^\s:@/]+:[^\s@/]+@/i
+];
+
+export function containsLikelySecret(content: string): boolean {
+  return LIKELY_SECRET_PATTERNS.some(pattern => pattern.test(content));
+}
+
 export function isSafeGeneratedStudioPath(value: unknown): value is string {
   if (!isSafeStudioPath(value)) return false;
-  const filename = value.split("/").pop()!.toLowerCase();
+  const parts = value.split("/").map(part => part.toLowerCase());
+  const filename = parts[parts.length - 1];
   if (
-    filename === ".env" ||
+    parts.some(part => [".aws", ".ssh", ".gnupg", ".terraform"].includes(part)) ||
+    SECRET_FILE_NAMES.has(filename) ||
     (/^\.env\./.test(filename) && filename !== ".env.example") ||
-    /\.(pem|key|p8|p12|pfx|jks)$/i.test(filename) ||
-    filename === "id_rsa" ||
-    filename === "id_ed25519"
+    /\.(pem|key|p8|p12|pfx|jks|keystore|crt|cer|der|tfstate)$/i.test(filename)
   ) return false;
   return true;
 }
@@ -79,7 +104,7 @@ export function validateStudioFiles(value: unknown): StudioFile[] | null {
   const encoder = new TextEncoder();
 
   for (const file of value) {
-    if (!file || !isSafeStudioPath(file.path) || typeof file.content !== "string") return null;
+    if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string" || containsLikelySecret(file.content)) return null;
     const canonicalPath = file.path.toLowerCase();
     if (paths.has(canonicalPath)) return null;
     paths.add(canonicalPath);
@@ -122,7 +147,7 @@ export function parseGeneratedStudioFiles(
   const encoder = new TextEncoder();
 
   for (const file of parsed.files) {
-    if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string") return null;
+    if (!file || !isSafeGeneratedStudioPath(file.path) || typeof file.content !== "string" || containsLikelySecret(file.content)) return null;
     const canonicalPath = file.path.toLowerCase();
     if (paths.has(canonicalPath)) return null;
     paths.add(canonicalPath);
