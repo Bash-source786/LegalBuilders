@@ -25,6 +25,9 @@ export default function Sprint(){
   <h2>Who it is for</h2>
   <p>Law students, SQE candidates, trainees, paralegals, clinic volunteers and builders. You do not need to arrive with a finished product or prior coding experience.</p>
   <p>The programme is still being organised. Contact the founder if you want to express interest or discuss hosting a session; this is not an application or a confirmed place.</p>
+  <h2>Working with Precedent</h2>
+  <p>Societies can explore a 45-minute build night, mentors can offer a focused prototype review, and clinics can suggest a supervisor-led administrative workflow problem.</p>
+  <div className="public-actions"><Link className="public-button secondary" href="/societies">For societies</Link><Link className="public-button secondary" href="/mentors">For mentors</Link><Link className="public-button secondary" href="/clinics">For clinics</Link></div>
   <div className="public-actions"><Link className="public-button" href="/contact">Contact the founder</Link><Link className="public-button secondary" href="/problems">Explore seed briefs</Link><Link className="public-button secondary" href="/templates">Use the templates</Link></div>
  </main>;
 }
