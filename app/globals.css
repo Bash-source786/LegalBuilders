@@ -430,3 +430,16 @@ html[data-theme="dark"] .hero-art-quote i{color:#a6c1a8}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .gh-sidebar>button{min-height:44px}.gh-menu{min-width:44px;min-height:44px;align-items:center;justify-content:center}.gh-search{min-height:44px}.gh-filters>div{height:44px;min-height:44px}.gh-filters select,.gh-overlay select{height:44px;min-height:44px}.gh-overlay input,.gh-overlay textarea{min-height:44px}.gh-user{min-width:44px;min-height:44px}.gh-matter-head button,.gh-overlay header button{min-width:44px;min-height:44px}.gh-top .theme-toggle{min-width:44px;min-height:44px}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Mobile navigation repair: override the legacy hidden-sidebar rule. */
+@media(max-width:850px){
+  .gh-menu{display:inline-flex!important;align-items:center;justify-content:center}
+  .gh-sidebar{display:none!important}
+  .gh-sidebar.show{display:flex!important}
+  .gh-sidebar-backdrop{display:block;position:fixed;inset:56px 0 0;z-index:40}
+}
+@media(max-width:650px){
+  .gh-sidebar-backdrop{inset:54px 0 0}
+  .gh-sidebar{top:54px;bottom:0;z-index:45}
+}
