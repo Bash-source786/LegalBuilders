@@ -4,7 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
 
 const origin = "http://127.0.0.1:3000";
-const server = spawn("npm", ["run", "start", "--", "--hostname", "127.0.0.1", "--port", "3000"], {
+const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "3000"], {
   env: { ...process.env, NEXT_PUBLIC_SITE_URL: origin },
   stdio: "inherit"
 });
@@ -65,7 +65,7 @@ try {
     "Builder (optional)",
     "My matters"
   ]) {
-    await page.getByRole("button", { name: new RegExp(label.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")) }).waitFor({ state: "visible" });
+    await drawer.getByText(label, { exact: true }).waitFor({ state: "visible" });
   }
 
   await backdrop.click({ position: { x: 350, y: 200 } });
