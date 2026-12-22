@@ -36,7 +36,7 @@ try {
   await menu.click();
   const drawer = page.locator("#precedent-mobile-navigation");
   await drawer.waitFor({ state: "visible" });
-  assert((await drawer.getAttribute("class") || "").split(/\\s+/).includes("show"), "Drawer did not enter its open state.");
+  assert((await drawer.getAttribute("class") || "").split(/\s+/).includes("show"), "Drawer did not enter its open state.");
   assert.equal(await page.getByRole("button", { name: "Close navigation" }).getAttribute("aria-expanded"), "true");
 
   const headerBox = await page.locator(".gh-top").boundingBox();
