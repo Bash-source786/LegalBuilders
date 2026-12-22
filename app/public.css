@@ -45,3 +45,6 @@
  .newsletter-home{padding:0 16px}
  .site-footer-newsletter .newsletter-panel{padding:16px}
 }
+
+:root[data-theme="dark"] .site-nav-brand img,
+:root[data-theme="dark"] .law-login-card > img{filter:invert(1)}
