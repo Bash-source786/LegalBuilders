@@ -440,7 +440,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .gh-layout>.gh-sidebar.show{display:flex!important}
   .gh-layout>.gh-sidebar-backdrop{display:block!important;position:fixed!important;inset:76px 0 0!important;width:100%!important;height:calc(100dvh - 76px)!important;z-index:40!important;border:0!important;padding:0!important;background:rgba(12,16,13,.42)!important}
 }
-@media(max-width:650px){
-  .gh-layout>.gh-sidebar{top:54px!important;width:min(290px,84vw)!important}
-  .gh-layout>.gh-sidebar-backdrop{inset:54px 0 0!important;height:calc(100dvh - 54px)!important}
+@media(max-width:680px){
+  .gh-layout>.gh-sidebar{top:66px!important;width:min(290px,84vw)!important}
+  .gh-layout>.gh-sidebar-backdrop{inset:66px 0 0!important;height:calc(100dvh - 66px)!important}
 }
