@@ -21,7 +21,7 @@ jobs:
           const read = (path) => readFileSync(path, "utf8");
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           const aiRoute = read("app/api/ai/code/route.ts");
-          assert(aiRoute.includes("prompt.length>7000") && aiRoute.includes("fileBytes>450000") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive complete validated project context without silent truncation.");
+          assert(aiRoute.includes("prompt.length > 7_000") && aiRoute.includes("fileBytes>450000") && aiRoute.includes("parseGeneratedStudioFiles") && aiRoute.includes("containsLikelySecret") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive bounded, secret-screened project context and return validated files.");
           const packageJson = JSON.parse(read("package.json"));
           assert(packageJson.engines?.node === "22.x", "The project must target Node.js 22 or later.");
           const logo = read("public/precedent-logo.svg");
@@ -101,6 +101,14 @@ jobs:
 
           console.log("Brand consistency, mobile navigation, preview isolation and environment examples passed.");
           NODE
+      - name: Test Studio file validation
+        run: node scripts/test-studio-files.mjs
+      - name: Test Sprint notification claim security
+        run: node scripts/test-sprint-notification-security.mjs
+      - name: Test public table privilege boundaries
+        run: node scripts/test-public-table-privileges.mjs
+      - name: Test authenticated API request security
+        run: node scripts/test-request-security.mjs
       - run: npm audit
       - run: npm run lint
       - run: npm run build
