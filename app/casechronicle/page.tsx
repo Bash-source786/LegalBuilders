@@ -2,7 +2,6 @@
 import Link from "next/link";
 import {useMemo,useState} from "react";
 import {ArrowDownToLine,ArrowLeft,ShieldCheck} from "lucide-react";
-import "../public.css";
 import SiteNav from "@/components/site-nav";
 const events=[
  {date:"2025-02-03",title:"Initial enquiry recorded",detail:"Fictional tenant reports a leak in the kitchen ceiling.",source:"Synthetic email A",status:"Unverified"},
