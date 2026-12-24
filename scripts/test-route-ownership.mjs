@@ -17,5 +17,54 @@ assert.doesNotMatch(members, /createSupabaseServerClient|from\(["']profiles["']\
 assert.match(people, /is_public/);
 assert.doesNotMatch(people, /public\.css/, "The profile route must not re-import the root stylesheet.");
 assert.equal((layout.match(/import ["']\.\/public\.css["']/g) || []).length, 1, "The public stylesheet must have one root owner.");
+assert.deepEqual(duplicateStylesheetImports, [], "Only the root layout may import the public stylesheet.");
+
+function collectCssRules(source, context = "root", rules = []) {
+  let i = 0;
+  while (i < source.length) {
+    while (i < source.length && /\\s/.test(source[i])) i++;
+    if (source.startsWith("/*", i)) { const end = source.indexOf("*/", i + 2); i = end < 0 ? source.length : end + 2; continue; }
+    if (i >= source.length) break;
+    const start = i;
+    let quote = null;
+    while (i < source.length) {
+      const ch = source[i];
+      if (quote) { if (ch === "\\\\") i += 2; else { if (ch === quote) quote = null; i++; } continue; }
+      if (ch === "'" || ch === '"') { quote = ch; i++; continue; }
+      if (ch === "(" || ch === ")") { i++; continue; }
+      if (ch === "{") break;
+      i++;
+    }
+    if (i >= source.length) break;
+    const header = source.slice(start, i).trim().replace(/\\s+/g, " ");
+    i++;
+    const bodyStart = i;
+    let depth = 1;
+    quote = null;
+    while (i < source.length && depth) {
+      const ch = source[i];
+      if (quote) { if (ch === "\\\\") i += 2; else { if (ch === quote) quote = null; i++; } continue; }
+      if (ch === "'" || ch === '"') { quote = ch; i++; continue; }
+      if (source.startsWith("/*", i)) { const end = source.indexOf("*/", i + 2); i = end < 0 ? source.length : end + 2; continue; }
+      if (ch === "{") depth++;
+      else if (ch === "}") depth--;
+      i++;
+    }
+    const body = source.slice(bodyStart, i - 1);
+    if (header.startsWith("@media") || header.startsWith("@supports") || header.startsWith("@container") || header.startsWith("@layer")) {
+      collectCssRules(body, context + " " + header, rules);
+    } else if (!header.startsWith("@")) {
+      rules.push(context + "|" + header + "|" + body.trim().replace(/\\s+/g, " "));
+    }
+  }
+  return rules;
+}
+for (const file of ["app/globals.css", "app/public.css"]) {
+  const rules = collectCssRules(readFileSync(file, "utf8"));
+  const seen = new Set();
+  const duplicates = rules.filter(rule => seen.has(rule) || !seen.add(rule));
+  assert.deepEqual(duplicates, [], `${file} must not contain exact duplicate rules in the same media context.`);
+}
+
 
 console.log("Precedent homepage, public profile route and stylesheet ownership are consistent.");
