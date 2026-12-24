@@ -29,6 +29,20 @@ try {
   await page.goto(origin, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator(".gh-top").waitFor({ state: "visible" });
 
+  for (const width of [320, 360, 390, 540, 680, 760, 850, 900, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const header = page.locator(".gh-top");
+    const geometry = await header.evaluate(element => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    assert(geometry.scrollWidth <= geometry.clientWidth + 1, `Header contents overflow at ${width}px: ${JSON.stringify(geometry)}`);
+    assert(geometry.documentWidth <= geometry.viewportWidth + 1, `The page overflows horizontally at ${width}px: ${JSON.stringify(geometry)}`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+
   const menu = page.getByRole("button", { name: "Open navigation" });
   await menu.waitFor({ state: "visible" });
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
