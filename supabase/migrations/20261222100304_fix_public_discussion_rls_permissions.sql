@@ -1,5 +1,3 @@
--- Public visitors must be able to read public discussions without private-schema privileges.
--- Keep moderator visibility as a separate authenticated-only policy.
 
 drop policy if exists "discussions visible with repository" on public.discussions;
 
