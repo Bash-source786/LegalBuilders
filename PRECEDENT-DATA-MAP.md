@@ -101,6 +101,7 @@ Brevo integration code is committed but not configured: no provider account, sen
 - Public problems and public repositories are intentionally readable without an account.
 - Profile rows have an is_public flag, defaulting to true. The select policy allows public reads only while is_public is true, and always permits the owner to read their own row. Members can change the setting at /profile.
 - Discussion rows without a repository are publicly readable; authenticated users can create their own posts.
+- Comments inherit parent-object visibility. A production migration applied on 24 December 2026 also prevents non-moderators from reading or adding comments on discussions marked `Moderated hidden`; moderators retain read access for review.
 - These observations are a point-in-time schema/policy inspection, not an independent penetration test. A further live SQL review confirmed RLS is enabled on the inspected public application tables; owner-scoped policies were observed for private CaseChronicle and Studio records, Sprint-interest rows, problem-interest rows and profile visibility. Security-definer helper functions in the private schema use an empty search_path and are not executable by anon; the public trigger functions inspected are not executable by anon or authenticated roles. This does not establish that every application route is free of authorization defects.
 
 ## 5. Cookies, browser storage and telemetry
