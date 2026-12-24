@@ -7,7 +7,8 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] Confirm the latest CI run passes: TypeScript, production build, npm audit, mobile navigation and the new request-security, Studio file-validation, public-table privilege and Sprint notification tests.
 - [ ] GitHub Actions CI passes: dependency install, audit, TypeScript check and production build.
 - [ ] CI also verifies the generated social-preview image route, profile-aware authorship links and Guides navigation.
-- [ ] Supabase migration history matches the migrations in the release branch.
+- [x] Local migration history matches all 30 timestamped migrations applied to the production Supabase project, with no missing or extra applied versions.
+- [ ] Review and explicitly apply the three pending migrations for Sprint notification claims, least-privilege grants and the Studio project limit; then verify the production schema and feature journeys.
 - [ ] Supabase Security Advisor reviewed; every warning has an owner and disposition.
 - [ ] No service-role key, AI provider key or other secret is committed to the repository or exposed in client bundles.
 
