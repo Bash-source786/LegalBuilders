@@ -3,7 +3,6 @@ import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
-import "../../public.css";
 import SiteNav from "@/components/site-nav";
 type FormValues={title:string;who:string;reviewer:string;frequency:string;workaround:string;exampleInput:string;exampleOutput:string;sample:string;good:string;acceptanceTests:string;definition:string;never:string};
 const initial:FormValues={title:"",who:"",reviewer:"",frequency:"",workaround:"",exampleInput:"",exampleOutput:"",sample:"",good:"",acceptanceTests:"",definition:"",never:""};
