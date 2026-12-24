@@ -2,7 +2,6 @@ import Link from "next/link";
 import {createSupabaseServerClient} from "@/lib/supabase-server";
 import {seedProblems,workedExamples} from "@/lib/seed-content";
 import SiteNav from "@/components/site-nav";
-import "../public.css";
 
 export const dynamic="force-dynamic";
 export const metadata={title:"Search | Precedent",description:"Search legal problems and worked examples on Precedent."};
