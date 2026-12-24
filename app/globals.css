@@ -399,7 +399,7 @@ html[data-theme="dark"] .hero-art-quote i{color:#a6c1a8}
 .gh-sidebar>button{min-height:44px}
 .gh-matter-head button,.gh-overlay header button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .gh-overlay form{max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain}
-@media(max-width:850px){.precedent-nav{display:none}.gh-menu{display:inline-flex}}
+
 @media(max-width:650px){
  .gh-top{gap:7px}
  .gh-logo{width:90px!important;flex:0 0 90px!important}
@@ -434,15 +434,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Mobile navigation: the legacy shell hides the desktop sidebar globally.
    Reintroduce it as a fixed, scrollable drawer only while the menu is open. */
-@media(max-width:850px){
-  .gh-menu{display:inline-flex!important;align-items:center;justify-content:center}
-  .gh-layout>.gh-sidebar{display:none!important;position:fixed!important;top:76px!important;right:auto!important;bottom:0!important;left:0!important;width:min(300px,84vw)!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain;z-index:45!important;box-shadow:12px 0 36px rgba(0,0,0,.18)}
-  .gh-layout>.gh-sidebar.show{display:flex!important}
-  .gh-layout>.gh-sidebar-backdrop{display:block!important;position:fixed!important;inset:76px 0 0!important;width:100%!important;height:calc(100dvh - 76px)!important;z-index:40!important;border:0!important;padding:0!important;background:rgba(12,16,13,.42)!important}
-}
+
 @media(max-width:680px){
   .gh-layout>.gh-sidebar{top:66px!important;width:min(290px,84vw)!important}
-  .gh-layout>.gh-sidebar-backdrop{inset:66px 0 0!important;height:calc(100dvh - 66px)!important}
 }
 
 
@@ -459,4 +453,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .precedent-browse-head{padding:38px 0 16px;align-items:flex-start}
  .precedent-founder{margin-top:38px}
  .precedent-seed-grid article{padding:16px}
+}
+
+/* Responsive homepage header: switch to the drawer before the grouped nav runs out of room. */
+@media(max-width:1350px){
+  .gh-search{flex:0 1 260px;min-width:0;width:260px;margin-left:0}
+}
+@media(max-width:1500px){
+  .gh-cta-top{display:none}
+}
+@media(max-width:1100px){
+  .precedent-nav{display:none}
+  .gh-menu{display:inline-flex!important;align-items:center;justify-content:center}
+  .gh-layout{display:block;min-height:calc(100svh - 76px)}
+  .gh-layout>.gh-sidebar{display:none!important;position:fixed!important;top:76px!important;right:auto!important;bottom:0!important;left:0!important;width:min(300px,84vw)!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain;z-index:45!important;box-shadow:12px 0 36px rgba(0,0,0,.18)}
+  .gh-layout>.gh-sidebar.show{display:flex!important}
+  .gh-layout>.gh-sidebar-backdrop{display:block!important;position:fixed!important;inset:76px 0 0!important;width:100%!important;height:calc(100dvh - 76px)!important;z-index:40!important;border:0!important;padding:0!important;background:rgba(12,16,13,.42)!important}
+}
+@media(max-width:680px){
+  .gh-layout{min-height:calc(100svh - 66px)}
+  .gh-layout>.gh-sidebar{top:66px!important}
+  .gh-layout>.gh-sidebar-backdrop{inset:66px 0 0!important;height:calc(100dvh - 66px)!important}
+}
+
+/* Keep the full grouped navigation for wide desktop; compact it for laptop widths. */
+@media(max-width:2200px){
+  .precedent-nav{gap:clamp(8px,1vw,14px)}
+  .precedent-nav-group{gap:7px}
+  .precedent-nav-group>span{display:none}
+  .precedent-nav-group>a[href="/problems/new"],
+  .precedent-nav-group>a[href="/sprint"],
+  .precedent-nav-group>a[href="/glossary"],
+  .precedent-nav-group>a[href="/templates"],
+  .precedent-nav-group>a[href="/casechronicle"],
+  .precedent-nav-group>a[href="/build"]{display:none}
 }

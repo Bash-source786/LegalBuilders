@@ -29,6 +29,20 @@ try {
   await page.goto(origin, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator(".gh-top").waitFor({ state: "visible" });
 
+  for (const width of [320, 360, 390, 540, 680, 760, 850, 900, 1024, 1280, 1440, 1600, 1920]) {
+    await page.setViewportSize({ width, height: 844 });
+    const header = page.locator(".gh-top");
+    const geometry = await header.evaluate(element => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    assert(geometry.scrollWidth <= geometry.clientWidth + 1, `Header contents overflow at ${width}px: ${JSON.stringify(geometry)}`);
+    assert(geometry.documentWidth <= geometry.viewportWidth + 1, `The page overflows horizontally at ${width}px: ${JSON.stringify(geometry)}`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+
   const menu = page.getByRole("button", { name: "Open navigation" });
   await menu.waitFor({ state: "visible" });
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
@@ -78,6 +92,21 @@ try {
   await page.keyboard.press("Escape");
   await drawer.waitFor({ state: "hidden" });
   assert.equal(await page.getByRole("button", { name: "Open navigation" }).getAttribute("aria-expanded"), "false");
+
+  for (const width of [900, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
+    const laptopMenu = page.getByRole("button", { name: "Open navigation" });
+    await laptopMenu.waitFor({ state: "visible" });
+    await laptopMenu.click();
+    await drawer.waitFor({ state: "visible" });
+    const laptopHeader = await page.locator(".gh-top").boundingBox();
+    const laptopDrawer = await drawer.boundingBox();
+    assert(laptopHeader && laptopDrawer, `Header or drawer has no layout box at ${width}px.`);
+    assert(Math.abs(laptopDrawer.y - (laptopHeader.y + laptopHeader.height)) <= 1, `The drawer must align below the header at ${width}px.`);
+    await page.keyboard.press("Escape");
+    await drawer.waitFor({ state: "hidden" });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
 
   await page.goto(origin + "/problems", { waitUntil: "domcontentloaded" });
   const publicMenu = page.getByRole("button", { name: "Open navigation" });
