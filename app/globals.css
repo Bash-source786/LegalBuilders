@@ -475,3 +475,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .gh-layout>.gh-sidebar{top:66px!important}
   .gh-layout>.gh-sidebar-backdrop{inset:66px 0 0!important;height:calc(100dvh - 66px)!important}
 }
+
+/* Keep the full grouped navigation for wide desktop; compact it for laptop widths. */
+@media(max-width:1650px){
+  .precedent-nav{gap:clamp(8px,1vw,14px)}
+  .precedent-nav-group{gap:7px}
+  .precedent-nav-group>span{display:none}
+  .precedent-nav-group>a[href="/problems/new"],
+  .precedent-nav-group>a[href="/sprint"],
+  .precedent-nav-group>a[href="/glossary"],
+  .precedent-nav-group>a[href="/templates"],
+  .precedent-nav-group>a[href="/casechronicle"],
+  .precedent-nav-group>a[href="/build"]{display:none}
+}
