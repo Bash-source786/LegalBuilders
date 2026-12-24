@@ -444,3 +444,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .gh-layout>.gh-sidebar{top:66px!important;width:min(290px,84vw)!important}
   .gh-layout>.gh-sidebar-backdrop{inset:66px 0 0!important;height:calc(100dvh - 66px)!important}
 }
+
+
+/* Grouped homepage navigation and a shorter small-screen landing page. */
+.precedent-nav{gap:clamp(10px,1.5vw,20px)}
+.precedent-nav-group{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.precedent-nav-group>span{font:9px 'DM Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.precedent-nav-group>a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--muted);font-size:12px;font-weight:550;text-decoration:none}
+.precedent-nav-group>a:hover{color:var(--text)}
+.precedent-nav-group>a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:700px){
+ .precedent-intro-strip{display:none}
+ .precedent-bottom-invite{display:none}
+ .precedent-browse-head{padding:38px 0 16px;align-items:flex-start}
+ .precedent-founder{margin-top:38px}
+ .precedent-seed-grid article{padding:16px}
+}
