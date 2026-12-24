@@ -21,7 +21,7 @@ jobs:
           const read = (path) => readFileSync(path, "utf8");
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
           const aiRoute = read("app/api/ai/code/route.ts");
-          assert(aiRoute.includes("prompt.length>7000") && aiRoute.includes("fileBytes>450000") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive complete validated project context without silent truncation.");
+          assert(aiRoute.includes("prompt.length > 7_000") && aiRoute.includes("fileBytes>450000") && aiRoute.includes("parseGeneratedStudioFiles") && aiRoute.includes("containsLikelySecret") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive bounded, secret-screened project context and return validated files.");
           const packageJson = JSON.parse(read("package.json"));
           assert(packageJson.engines?.node === "22.x", "The project must target Node.js 22 or later.");
           const logo = read("public/precedent-logo.svg");
@@ -71,7 +71,7 @@ jobs:
           assert(login.includes("signInWithOtp") && !login.includes("signInWithPassword") && login.includes("18 or older"), "Account access must remain passwordless and retain the 18+ signup attestation.");
           assert(login.includes("Your profile starts public") && login.includes("Problems and projects you have already published remain public"), "Signup must explain public-by-default profile visibility and the limits of hiding a profile.");
           assert(home.includes('terms_version:"2026-12-20"') && login.includes('terms_version:"2026-12-20"'), "Both signup paths must record the Terms draft version after the required attestation.");
-          assert(home.includes("have read the <a href=\"/terms\">Terms draft</a>") && home.includes("href=\"/privacy\"") && login.includes("Read the current") && login.includes("href=\"/terms\"") && login.includes("href=\"/privacy\""), "Both signup paths must visibly link the current draft Terms and Privacy Notice alongside the required adult attestation.");
+          assert(home.includes("have read the <a href=\"/terms\">Terms draft</a>") && home.includes("href=\"/privacy\"") && login.includes("have read the <Link href=\"/terms\">Terms draft</Link>") && login.includes("href=\"/privacy\""), "Both signup paths must visibly link the current draft Terms and Privacy Notice alongside the required adult attestation.");
           assert(readme.includes("separate, explicit newsletter opt-in") && readme.includes("Brevo double opt-in"), "README must accurately describe the separate newsletter signup and provider integration.");
           assert(dataMap.includes("Brevo integration code is committed but not configured") && dataMap.includes("Founder Sprint-interest email alerts are not active until Brevo credentials are configured"), "Data map must accurately distinguish integrated code from live email configuration.");
           assert(community.includes('returnTo="/community"') && read("components/sprint-interest-form.tsx").includes('returnTo+"?waitlist=1"'), "Community interest sign-in must return to its originating page.");
@@ -101,6 +101,14 @@ jobs:
 
           console.log("Brand consistency, mobile navigation, preview isolation and environment examples passed.");
           NODE
+      - name: Test Studio file validation
+        run: node scripts/test-studio-files.mjs
+      - name: Test Sprint notification claim security
+        run: node scripts/test-sprint-notification-security.mjs
+      - name: Test public table privilege boundaries
+        run: node scripts/test-public-table-privileges.mjs
+      - name: Test authenticated API request security
+        run: node scripts/test-request-security.mjs
       - run: npm audit
       - run: npm run lint
       - run: npm run build

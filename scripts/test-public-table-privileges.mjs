@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const migration = readFileSync("supabase/migrations/20261221170500_least_privilege_public_table_grants.sql", "utf8").toLowerCase();
+const profilePage = readFileSync("app/people/[username]/page.tsx", "utf8");
+const legacyProfilePage = readFileSync("app/members/[username]/page.tsx", "utf8");
+const profileSettings = readFileSync("app/profile/page.tsx", "utf8");
+const sprintForm = readFileSync("components/sprint-interest-form.tsx", "utf8");
+
+assert.match(migration, /revoke truncate, references, trigger on all tables in schema public from public, anon, authenticated/);
+assert.match(migration, /revoke all on table public\.profiles from public, anon, authenticated/);
+const profileSelectGrant = migration.match(/grant select \(([\s\S]*?)\) on table public\.profiles to anon, authenticated/);
+assert.ok(profileSelectGrant && profileSelectGrant[1].includes("is_public"), "Public profile fields must remain readable.");
+assert.ok(!profileSelectGrant[1].includes("location"), "Profile location must not be granted to browser roles.");
+assert.match(migration, /grant update \(display_name, is_public\) on table public\.profiles to authenticated/);
+assert.match(migration, /revoke all on table public\.case_matters, public\.case_events[\s\S]*?from public, anon, authenticated/);
+assert.match(migration, /grant select on table public\.problem_interest_counts to anon, authenticated/);
+assert.match(migration, /revoke all on function public\.handle_new_user\(\) from public, anon, authenticated, service_role/);
+assert.ok(profilePage.includes('select("id,username,display_name,headline,bio,skills,interests,created_at,is_public")'));
+assert.ok(profileSettings.includes('select("username,display_name,is_public")'));
+assert.ok(legacyProfilePage.includes('.eq("is_public",true)'), "Legacy member URLs must respect profile privacy.");
+assert.ok(sprintForm.includes('update({display_name:name.trim()})'));
+
+process.stdout.write("Precedent least-privilege and profile privacy tests passed.\n");

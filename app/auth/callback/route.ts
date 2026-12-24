@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { safeInternalRedirect } from "@/lib/safe-redirect";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const next = url.searchParams.get("next");
-  const destination = new URL(
-    typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/studio",
-    url.origin
-  );
+  const destination = new URL(safeInternalRedirect(next, url.origin, "/studio"), url.origin);
 
   if (code) {
     const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
