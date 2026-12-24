@@ -57,6 +57,8 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] Check contrast in both light and dark modes.
 - [ ] Confirm reduced-motion preference is respected.
 - [ ] Confirm mobile menu exposes Problems, Projects, Sprint, Community, About, Guides and profile settings when signed in.
+- [ ] On `/problems`, open the public-page navigation at 390px, verify all six public links, then close with Escape.
+- [ ] Hide a discussion that has comments; verify ordinary signed-in users cannot read or add comments to it, while moderators can still review it.
 
 ## External launch gates
 
