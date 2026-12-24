@@ -76,7 +76,7 @@ function collectCssRules(source, context = "root", rules = []) {
       i++;
     }
     const body = source.slice(bodyStart, i - 1);
-    if (header.startsWith("@media") || header.startsWith("@supports") || header.startsWith("@container") || header.startsWith("@layer")) {
+    if (header.startsWith("@")) {
       collectCssRules(body, context + " " + header, rules);
     } else if (!header.startsWith("@")) {
       rules.push(context + "|" + header + "|" + body.trim().replace(/\s+/g, " "));
@@ -84,11 +84,11 @@ function collectCssRules(source, context = "root", rules = []) {
   }
   return rules;
 }
-const parserFixture = collectCssRules(".duplicate { color: red; }\n.duplicate { color: red; }\n@media (max-width: 600px) { .duplicate { color: red; } .duplicate { color: red; } }");
-assert.equal(parserFixture.length, 4, "The CSS scanner must parse ordinary and nested media rules.");
+const parserFixture = collectCssRules(".duplicate { color: red; }\n.duplicate { color: red; }\n@media (max-width: 600px) { .duplicate { color: red; } .duplicate { color: red; } }\n@keyframes pulse { from { opacity: 0; } from { opacity: 0; } }");
+assert.equal(parserFixture.length, 6, "The CSS scanner must parse ordinary, media and keyframe rules.");
 const fixtureSeen = new Set();
 const fixtureDuplicates = parserFixture.filter(rule => fixtureSeen.has(rule) || !fixtureSeen.add(rule));
-assert.equal(fixtureDuplicates.length, 2, "The CSS scanner must detect exact duplicate rules in root and media contexts.");
+assert.equal(fixtureDuplicates.length, 3, "The CSS scanner must detect exact duplicate rules in root, media and keyframe contexts.");
 
 for (const file of ["app/globals.css", "app/public.css"]) {
   const rules = collectCssRules(readFileSync(file, "utf8"));
