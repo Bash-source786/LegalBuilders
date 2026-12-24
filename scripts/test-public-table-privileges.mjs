@@ -18,7 +18,8 @@ assert.match(migration, /grant select on table public\.problem_interest_counts t
 assert.match(migration, /revoke all on function public\.handle_new_user\(\) from public, anon, authenticated, service_role/);
 assert.ok(profilePage.includes('select("id,username,display_name,headline,bio,skills,interests,created_at,is_public")'));
 assert.ok(profileSettings.includes('select("username,display_name,is_public")'));
-assert.ok(legacyProfilePage.includes('.eq("is_public",true)'), "Legacy member URLs must respect profile privacy.");
+assert.ok(profilePage.includes("profile.is_public!==true"), "The canonical public profile route must enforce profile privacy.");
+assert.ok(legacyProfilePage.includes("redirect(`/people/${encodeURIComponent(username)}`)"), "Legacy member URLs must redirect to the privacy-checked canonical profile route.");
 assert.ok(sprintForm.includes('update({display_name:name.trim()})'));
 
 process.stdout.write("Precedent least-privilege and profile privacy tests passed.\n");

@@ -2,7 +2,6 @@ import Link from "next/link";
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import {getWorkedExample,workedExamples,getProblem} from "@/lib/seed-content";
-import "../../public.css";
 import SiteNav from "@/components/site-nav";
 import ShareActions from "@/components/share-actions";
 export function generateStaticParams(){return workedExamples.map(p=>({slug:p.slug}))}

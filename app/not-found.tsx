@@ -1,5 +1,4 @@
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
-import "./public.css";
 export const metadata={title:"Page not found — Precedent",description:"That page could not be found. Search Precedent or browse legal problems."};
 export default function NotFound(){return <main className="public-page"><SiteNav/><p className="public-kicker">PRECEDENT / 404</p><h1>We couldn't find that page.</h1><p className="public-lede">The link may have moved, or the page may no longer be available. Search the founding briefs and worked examples, or start with a problem.</p><form action="/search" method="get" className="public-form"><label className="public-field">Search Precedent<input name="q" type="search" placeholder="Try clinic, deposit or chronology"/></label><button className="public-button">Search</button></form><div className="public-actions"><Link className="public-button" href="/problems/new">Post a problem</Link><Link className="public-button secondary" href="/problems">Browse problems</Link><Link className="public-button secondary" href="/sprint">Explore the Sprint</Link></div></main>}

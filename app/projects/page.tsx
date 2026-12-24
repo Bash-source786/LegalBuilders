@@ -2,7 +2,6 @@ import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { workedExamples } from "@/lib/seed-content";
 import SiteNav from "@/components/site-nav";
-import "../public.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = {

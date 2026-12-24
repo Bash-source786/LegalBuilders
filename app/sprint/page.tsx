@@ -2,7 +2,6 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import SprintInterestForm from "@/components/sprint-interest-form";
 import NewsletterSignup from "@/components/newsletter-signup";
-import "../public.css";
 
 export const metadata={title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed."};
 

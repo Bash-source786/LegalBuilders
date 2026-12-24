@@ -1,7 +1,6 @@
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import ShareActions from "@/components/share-actions";
-import "../public.css";
 
 export const metadata = {
   title: "For legal clinics | Precedent",

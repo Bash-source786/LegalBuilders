@@ -44,7 +44,9 @@ jobs:
           assert(studio.includes("browserBackupAvailable") && studio.includes("Browser backup is unavailable on this device."), "Studio account saving must continue when browser storage is unavailable.");
           assert(studio.includes('sandbox="allow-scripts"') && studio.includes("Content-Security-Policy") && studio.includes("connect-src 'none'"), "Studio preview must remain sandboxed and block external network access.");
           assert(!/OPENAI_API_KEY|OPENAI_MODEL|gpt-6-luna|Lawcraft/.test(env), "Obsolete AI environment configuration remains.");
-          const home = read("app/page.tsx");
+          const home = read("app/home-client.tsx");
+          const homeRoute = read("app/page.tsx");
+          assert(homeRoute.includes('import HomeClient from "./home-client"') && !homeRoute.includes('"use client"'), "Homepage route must keep the interactive client isolated behind a server component.");
           const projectsPage = read("app/projects/page.tsx");
           assert(projectsPage.includes('from("repositories")') && projectsPage.includes('eq("visibility", "public")') && projectsPage.includes("workedExamples.map"), "Projects directory must include public community projects and founding examples.");
           const community = read("app/community/page.tsx");
@@ -116,5 +118,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Test route and stylesheet ownership
+        run: node scripts/test-route-ownership.mjs
       - name: Test mobile navigation at 390px
         run: node scripts/test-mobile-nav.mjs

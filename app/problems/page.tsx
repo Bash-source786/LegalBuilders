@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {seedProblems} from "@/lib/seed-content";
 import {createSupabaseServerClient} from "@/lib/supabase-server";
-import "../public.css";
 import SiteNav from "@/components/site-nav";
 export const metadata={title:"Problems | Precedent",description:"Founding seed briefs looking for builders and problem-owners."};
 export const dynamic="force-dynamic";
