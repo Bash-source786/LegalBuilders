@@ -43,6 +43,7 @@ try {
   const drawerBox = await drawer.boundingBox();
   assert(headerBox && drawerBox, "Header or drawer has no layout box.");
   assert.equal(Math.round(headerBox.height), 66, "The mobile header should be 66px high at 390px.");
+  console.log("Mobile drawer geometry", { headerBox, drawerBox });
   assert(Math.abs(drawerBox.y - (headerBox.y + headerBox.height)) <= 1, "The drawer must begin directly below the mobile header.");
 
   const backdrop = page.locator(".gh-sidebar-backdrop");
@@ -91,7 +92,51 @@ try {
   await publicNav.waitFor({ state: "hidden" });
   assert.equal(await page.getByRole("button", { name: "Open navigation" }).getAttribute("aria-expanded"), "false");
 
-  console.log("Homepage and public-page mobile navigation passed at 390x844: menu visibility, drawer alignment, layering, all links, backdrop close and Escape close.");
+  await page.goto(origin + "/problems/new", { waitUntil: "domcontentloaded" });
+  const problemForm = page.locator("form.public-form");
+  await problemForm.waitFor({ state: "visible" });
+  const problemTitle = page.getByLabel("Problem title");
+  assert.equal(await problemTitle.evaluate(el => el.maxLength), 140, "Problem titles must have a 140-character limit.");
+  await problemTitle.fill("Short");
+  assert.equal(await problemTitle.evaluate(el => el.checkValidity()), false, "A problem title shorter than eight characters must fail validation.");
+  await problemTitle.fill('Housing: "what next?" & more');
+  assert.equal(await problemTitle.inputValue(), 'Housing: "what next?" & more', "Special characters must remain intact in the problem title.");
+  await problemTitle.fill('Housing workflow: what next?');
+  await page.getByLabel("Who has this problem?").fill("Volunteer advisers at a fictional community clinic.");
+  await page.getByLabel("How often does it happen?").fill("Not yet verified; frequency to be confirmed.");
+  await page.getByLabel("What is the current workaround?").fill("Staff copy information between a shared inbox and spreadsheet.");
+  await page.getByLabel("Synthetic example input").fill("A fictional tenant asks for help with an unclear notice.");
+  await page.getByLabel("Expected example output").fill("A human-reviewed summary with missing details and uncertainty.");
+  await page.getByLabel("What would a good outcome look like?").fill("A reviewer can identify missing information and next steps.");
+  await page.getByLabel("Acceptance tests").fill("Missing dates are flagged; no legal advice is generated.");
+  await page.getByLabel("How will you know the first version is done?").fill("All acceptance tests pass on the synthetic sample.");
+  await page.getByLabel("What must the tool never do?").fill("Never identify a client or make a legal decision.");
+  assert.equal(await problemForm.evaluate(el => el.checkValidity()), false, "The synthetic-data confirmation must be required.");
+  await page.getByRole("checkbox").check();
+  assert.equal(await problemForm.evaluate(el => el.checkValidity()), true, "A complete synthetic problem brief should pass browser validation.");
+  await page.getByRole("button", { name: "Publish public problem" }).click();
+  await page.getByRole("status").waitFor({ state: "visible" });
+  const submissionNotice = await page.getByRole("status").innerText();
+  assert(/temporarily unavailable|Sign in to publish|could not reach the publishing service/i.test(submissionNotice), "Unauthenticated or unavailable submission must show a friendly error without publishing data.");
+
+  await page.goto(origin + "/build", { waitUntil: "domcontentloaded" });
+  const builderForm = page.locator("form.builder-form");
+  await builderForm.waitFor({ state: "visible" });
+  const builderKey = page.locator('input[type="password"]');
+  const builderModel = page.getByLabel("Model ID");
+  const builderBrief = page.getByLabel("Describe the legal project");
+  assert.equal(await builderBrief.evaluate(el => el.maxLength), 5000, "Builder brief must have a 5,000-character limit.");
+  assert.equal(await page.getByRole("button", { name: /Build my project/ }).isDisabled(), true, "Builder must remain disabled until required fields are supplied.");
+  await builderKey.fill("test-key-not-real");
+  await builderModel.fill("test-model");
+  await builderBrief.fill("A legal workflow tool for fictional case intake.");
+  assert.equal(await page.getByRole("button", { name: /Build my project/ }).isDisabled(), false, "A complete builder brief should enable the submit action.");
+  const stored = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+  assert(!stored.includes("test-key-not-real"), "Provider API keys must not be persisted in browser storage.");
+  await page.locator('input[type="file"]').setInputFiles({ name: "large.txt", mimeType: "text/plain", buffer: Buffer.alloc(300001) });
+  await page.getByRole("alert").filter({ hasText: "File must be under 300 KB." }).waitFor({ state: "visible" });
+
+  console.log("390px navigation, public submission validation/recovery, builder limits and API-key storage checks passed.");
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");

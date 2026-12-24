@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'precedent/**']
 
 jobs:
   verify:
@@ -122,3 +122,5 @@ jobs:
         run: node scripts/test-route-ownership.mjs
       - name: Test mobile navigation at 390px
         run: node scripts/test-mobile-nav.mjs
+      - name: Test Precedent quality upgrade
+        run: node scripts/test-quality-upgrade.mjs
