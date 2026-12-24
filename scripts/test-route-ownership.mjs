@@ -19,9 +19,9 @@ assert.doesNotMatch(people, /public\.css/, "The profile route must not re-import
 assert.equal((layout.match(/import ["']\.\/public\.css["']/g) || []).length, 1, "The public stylesheet must have one root owner.");
 assert.deepEqual(duplicateStylesheetImports, [], "Only the root layout may import the public stylesheet.");
 const publicCss = readFileSync("app/public.css", "utf8");
-assert.equal((publicCss.match(/\\.public-checkbox\\s*\\{/g) || []).length, 1, "The public checkbox base rule must have one owner.");
-assert.equal((publicCss.match(/\\.public-checkbox input\\s*\\{/g) || []).length, 1, "The public checkbox input rule must have one owner.");
-assert.equal((publicCss.match(/\\.site-nav nav a,\\.site-nav-account\\s*\\{/g) || []).length, 1, "The shared public navigation link rule must have one base owner.");
+assert.equal((publicCss.match(/\.public-checkbox\s*\{/g) || []).length, 1, "The public checkbox base rule must have one owner.");
+assert.equal((publicCss.match(/\.public-checkbox input\s*\{/g) || []).length, 1, "The public checkbox input rule must have one owner.");
+assert.equal((publicCss.match(/\.site-nav nav a,\.site-nav-account\s*\{/g) || []).length, 1, "The shared public navigation link rule must have one base owner.");
 
 function collectCssRules(source, context = "root", rules = []) {
   let i = 0;
