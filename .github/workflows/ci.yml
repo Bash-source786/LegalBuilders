@@ -12,13 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm ci
       - name: Verify brand assets and preview isolation
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const read = (path) => readFileSync(path, "utf8");
+          const packageJson = JSON.parse(read("package.json"));
+          assert(packageJson.engines?.node === ">=22.0.0", "The project must target Node.js 22 or later.");
           const logo = read("public/precedent-logo.svg");
           const mark = read("public/precedent-mark.svg");
           const nav = read("components/site-nav.tsx");
@@ -35,6 +37,7 @@ jobs:
           const searchPage = read("app/search/page.tsx");
           assert(searchPage.includes("new Set(tokens(") && searchPage.includes("haystack.has(token)"), "Search must keep whole-word token matching.");
           assert(publicCss.includes(':root[data-theme="dark"] .site-nav-brand img') && publicCss.includes('.law-login-card > img'), "Brand assets need readable dark-theme styling.");
+          assert(studio.includes("browserBackupAvailable") && studio.includes("Browser backup is unavailable on this device."), "Studio account saving must continue when browser storage is unavailable.");
           assert(studio.includes('sandbox="allow-scripts"') && studio.includes("Content-Security-Policy") && studio.includes("connect-src 'none'"), "Studio preview must remain sandboxed and block external network access.");
           assert(!/OPENAI_API_KEY|OPENAI_MODEL|gpt-6-luna|Lawcraft/.test(env), "Obsolete AI environment configuration remains.");
           const home = read("app/page.tsx");
