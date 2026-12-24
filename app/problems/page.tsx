@@ -2,7 +2,6 @@ import Link from "next/link";
 import type {Metadata} from "next";
 import {seedProblems} from "@/lib/seed-content";
 import {createSupabaseServerClient} from "@/lib/supabase-server";
-import "../public.css";
 import SiteNav from "@/components/site-nav";
 export const metadata:Metadata={title:"Problems | Precedent",description:"Explore legal-work problems and founding briefs seeking real-world validation.",alternates:{canonical:"/problems"}};
 export const dynamic="force-dynamic";
