@@ -39,6 +39,7 @@ const mutationRoutes = [
   "app/api/studio/projects/[id]/route.ts",
   "app/api/studio/projects/[id]/versions/route.ts",
   "app/api/notifications/sprint-interest/route.ts",
+  "app/api/ai/code/route.ts",
 ];
 for (const path of mutationRoutes) {
   const route = readFileSync(path, "utf8");
@@ -47,5 +48,6 @@ for (const path of mutationRoutes) {
 assert.ok(readFileSync("app/api/studio/projects/route.ts", "utf8").includes("isJsonRequest"));
 assert.ok(readFileSync("app/api/studio/projects/[id]/route.ts", "utf8").includes("isJsonRequest"));
 assert.ok(readFileSync("app/api/studio/projects/[id]/versions/route.ts", "utf8").includes("isJsonRequest"));
+assert.ok(readFileSync("app/api/ai/code/route.ts", "utf8").includes("isJsonRequest"));
 
 process.stdout.write("Precedent authenticated API request-security tests passed.\n");
