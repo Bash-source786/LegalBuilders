@@ -1,3 +1,4 @@
+
 create or replace function public.require_precedent_age_attestation()
 returns trigger
 language plpgsql
