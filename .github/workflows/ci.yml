@@ -19,6 +19,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const read = (path) => readFileSync(path, "utf8");
+          const assert = (condition, message) => { if (!condition) throw new Error(message); };
           const aiRoute = read("app/api/ai/code/route.ts");
           assert(aiRoute.includes("prompt.length>7000") && aiRoute.includes("fileBytes>450000") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive complete validated project context without silent truncation.");
           const packageJson = JSON.parse(read("package.json"));
@@ -29,7 +30,6 @@ jobs:
           const publicCss = read("app/public.css");
           const studio = read("app/studio/page.tsx");
           const env = read(".env.example");
-          const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert(logo.includes("PRECEDENT") && logo.includes('cx="160" cy="169" r="129"') && logo.includes("VR visor"), "The illustrated Precedent wordmark is incomplete.");
           assert(mark.includes('cx="160" cy="169" r="129"') && mark.includes("VR visor"), "The illustrated Precedent mark is incomplete.");
           assert(nav.includes("aria-expanded") && nav.includes("aria-controls"), "The responsive navigation controls are missing.");
