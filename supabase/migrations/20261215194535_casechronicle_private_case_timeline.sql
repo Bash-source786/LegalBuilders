@@ -1,5 +1,6 @@
 -- CaseChronicle: private-by-default matter chronologies.
 alter table public.repositories alter column owner_id drop not null;
+
 create table public.case_matters (
  id uuid primary key default gen_random_uuid(),
  owner_id uuid not null references public.profiles(id) on delete cascade,
@@ -36,6 +37,8 @@ create policy "events visible to matter owner" on public.case_events for select 
 create policy "matter owners add events" on public.case_events for insert to authenticated with check(created_by=(select auth.uid()) and exists(select 1 from public.case_matters m where m.id=matter_id and m.owner_id=(select auth.uid())));
 create policy "matter owners update events" on public.case_events for update to authenticated using(exists(select 1 from public.case_matters m where m.id=matter_id and m.owner_id=(select auth.uid()))) with check(exists(select 1 from public.case_matters m where m.id=matter_id and m.owner_id=(select auth.uid())));
 create policy "matter owners delete events" on public.case_events for delete to authenticated using(exists(select 1 from public.case_matters m where m.id=matter_id and m.owner_id=(select auth.uid())));
+
+-- A public, community-owned starter project appears in Explore without exposing case data.
 insert into public.repositories(owner_id,slug,name,description,legal_area,project_type,visibility,readme,contribution_guidelines)
 values(null,'casechronicle','CaseChronicle','A private-by-default case chronology and evidence reference workspace. Build a dated, source-linked timeline, flag disputed facts and export a clean chronology.','Legal operations','Working tool','public',
 '# CaseChronicle

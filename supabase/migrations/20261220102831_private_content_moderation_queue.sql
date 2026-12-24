@@ -2,7 +2,7 @@ create table public.moderation_reports (
   id uuid primary key default gen_random_uuid(),
   reporter_id uuid not null references auth.users(id) on delete cascade,
   content_type text not null check (content_type in ('problem','project')),
-  content_id uuid,
+  content_id uuid not null,
   content_path text not null check (char_length(content_path) between 1 and 300),
   reason text not null check (reason in ('confidential_information','personal_information','harassment_or_abuse','spam_or_promotion','misleading_or_unsafe','copyright_or_ownership','other')),
   description text not null default '' check (char_length(description) <= 1200),
@@ -21,33 +21,19 @@ create index moderation_reports_status_created_idx
   on public.moderation_reports (status, created_at desc);
 create index moderation_reports_reporter_created_idx
   on public.moderation_reports (reporter_id, created_at desc);
-create unique index moderation_reports_one_per_reporter_content_idx
-  on public.moderation_reports (reporter_id, content_type, content_path);
 
 alter table public.moderation_reports enable row level security;
-revoke all on table public.moderation_reports from public, anon;
-grant select, insert, update on public.moderation_reports to authenticated;
-
-create policy "Authenticated users can submit moderation reports"
-on public.moderation_reports
-for insert
-to authenticated
-with check (reporter_id = (select auth.uid()));
 
 create schema if not exists private;
+
 create table private.precedent_moderators (
   user_id uuid primary key references auth.users(id) on delete cascade,
   created_at timestamptz not null default now()
 );
-alter table private.precedent_moderators enable row level security;
-create policy "No direct access to moderator registry"
-on private.precedent_moderators
-for all to public
-using (false)
-with check (false);
 
 insert into private.precedent_moderators (user_id)
-values ('f8417f12-db07-4ede-b028-e28c35c0c446');
+values ('f8417f12-db07-4ede-b028-e28c35c0c446')
+on conflict (user_id) do nothing;
 
 create or replace function private.is_precedent_moderator()
 returns boolean
@@ -58,7 +44,8 @@ set search_path = ''
 as $function$
   select (select auth.uid()) is not null
     and exists (
-      select 1 from private.precedent_moderators m
+      select 1
+      from private.precedent_moderators m
       where m.user_id = (select auth.uid())
     );
 $function$;
@@ -68,6 +55,14 @@ grant usage on schema private to authenticated;
 revoke all on table private.precedent_moderators from public, anon, authenticated;
 revoke all on function private.is_precedent_moderator() from public, anon;
 grant execute on function private.is_precedent_moderator() to authenticated;
+
+grant select, insert, update on public.moderation_reports to authenticated;
+
+create policy "Authenticated users can submit moderation reports"
+on public.moderation_reports
+for insert
+to authenticated
+with check (reporter_id = (select auth.uid()));
 
 create policy "Moderators can read moderation reports"
 on public.moderation_reports

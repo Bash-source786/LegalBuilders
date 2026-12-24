@@ -1,3 +1,4 @@
+
 alter policy "discussions visible with repository"
 on public.discussions
 using (

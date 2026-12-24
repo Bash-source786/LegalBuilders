@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const migration = readFileSync("supabase/migrations/20261221170500_least_privilege_public_table_grants.sql", "utf8").toLowerCase();
+const migration = readFileSync("supabase/migrations/20261224210100_least_privilege_public_table_grants.sql", "utf8").toLowerCase();
 const profilePage = readFileSync("app/people/[username]/page.tsx", "utf8");
 const legacyProfilePage = readFileSync("app/members/[username]/page.tsx", "utf8");
 const profileSettings = readFileSync("app/profile/page.tsx", "utf8");

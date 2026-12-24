@@ -1,5 +1,4 @@
--- Break the repositories <-> repository_members RLS recursion without
--- weakening private-project access or exposing membership data through the API.
+
 create schema if not exists private;
 revoke all on schema private from public;
 grant usage on schema private to authenticated;
@@ -33,8 +32,8 @@ using (
   or (select private.is_repository_member(id))
 );
 
--- The membership lookup above bypasses membership RLS in a narrowly-scoped
--- helper. This parent check can therefore remain without creating a policy loop.
+-- The helper above reads membership rows outside their RLS policy, so this
+-- membership policy can safely check the parent repository without recursion.
 drop policy if exists "repository members visible to permitted users" on public.repository_members;
 create policy "repository members visible to permitted users"
 on public.repository_members

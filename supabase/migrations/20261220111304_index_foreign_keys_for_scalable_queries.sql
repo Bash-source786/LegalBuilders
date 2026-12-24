@@ -1,4 +1,4 @@
--- Supporting indexes for foreign-key lookups and referential actions.
+
 create index if not exists case_events_created_by_idx on public.case_events (created_by);
 create index if not exists comments_author_id_idx on public.comments (author_id);
 create index if not exists comments_contribution_id_idx on public.comments (contribution_id);

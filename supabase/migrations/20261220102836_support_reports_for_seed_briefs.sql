@@ -1,0 +1,2 @@
+alter table public.moderation_reports alter column content_id drop not null;
+create unique index moderation_reports_one_per_reporter_content_idx on public.moderation_reports (reporter_id, content_type, content_path);

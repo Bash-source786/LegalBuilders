@@ -109,6 +109,8 @@ jobs:
         run: node scripts/test-sprint-notification-security.mjs
       - name: Test public table privilege boundaries
         run: node scripts/test-public-table-privileges.mjs
+      - name: Test migration history parity
+        run: node scripts/test-migration-history.mjs
       - name: Test authenticated API request security
         run: node scripts/test-request-security.mjs
       - run: npm audit

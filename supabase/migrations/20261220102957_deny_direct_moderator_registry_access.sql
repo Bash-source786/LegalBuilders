@@ -1,0 +1,1 @@
+create policy "No direct access to moderator registry" on private.precedent_moderators for all to public using (false) with check (false);

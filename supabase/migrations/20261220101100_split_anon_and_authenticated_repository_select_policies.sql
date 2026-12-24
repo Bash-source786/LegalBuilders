@@ -1,5 +1,4 @@
--- Keep anonymous public browsing independent from the authenticated-only
--- membership helper. The helper remains unavailable to anon and PUBLIC.
+
 drop policy if exists "repositories visible to permitted users" on public.repositories;
 
 create policy "public repositories visible to everyone"
