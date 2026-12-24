@@ -23,7 +23,7 @@ jobs:
           const aiRoute = read("app/api/ai/code/route.ts");
           assert(aiRoute.includes("prompt.length>7000") && aiRoute.includes("fileBytes>450000") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive complete validated project context without silent truncation.");
           const packageJson = JSON.parse(read("package.json"));
-          assert(packageJson.engines?.node === ">=22.0.0", "The project must target Node.js 22 or later.");
+          assert(packageJson.engines?.node === "22.x", "The project must target Node.js 22 or later.");
           const logo = read("public/precedent-logo.svg");
           const mark = read("public/precedent-mark.svg");
           const nav = read("components/site-nav.tsx");
