@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const page = readFileSync("app/page.tsx", "utf8");
@@ -6,6 +6,8 @@ const client = readFileSync("app/home-client.tsx", "utf8");
 const members = readFileSync("app/members/[username]/page.tsx", "utf8");
 const people = readFileSync("app/people/[username]/page.tsx", "utf8");
 const layout = readFileSync("app/layout.tsx", "utf8");
+function walk(dir) { return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(`${dir}/${entry.name}`) : [`${dir}/${entry.name}`]); }
+const duplicateStylesheetImports = walk("app").filter(path => /\\.(tsx?|jsx?)$/.test(path) && path !== "app/layout.tsx" && /public\\.css/.test(readFileSync(path, "utf8")));
 
 assert.match(page, /import HomeClient from ["']\.\/home-client["']/);
 assert.doesNotMatch(page, /^["']use client["'];/m, "The route entry must remain a server component.");
