@@ -11,6 +11,7 @@ assert(problems.includes("SEEKING VALIDATION")&&problems.includes("NOT INDEPENDE
 assert(form.includes("submitting.current")&&form.includes("beforeunload")&&form.includes('aria-live="polite"')&&form.includes("maxLength={1200}"),"Problem form must validate, guard duplicate clicks and announce errors.");
 assert(builder.includes("maxLength={5000}")&&builder.includes("aria-live=\"assertive\"")&&builder.includes("if(busy)return"),"Builder must validate limits and announce failures.");
 assert(guides.includes("CollectionPage")&&projects.includes("CollectionPage"),"Guide and project directories must expose structured data.");
+assert(read("app/build/layout.tsx").includes("Legal Project Builder")&&read("app/studio/layout.tsx").includes("robots:{index:false"),"Builder metadata must be descriptive and private Studio routes must not be indexed.");
 assert(privacy.includes("does not automatically anonymise")&&privacy.includes("backup expiry"),"Privacy draft must disclose retention and removal limitations.");
 assert(read("PRECEDENT-QUALITY-VERIFICATION.md").includes("Verify database uniqueness/idempotency"),"Launch checklist must distinguish client guards from server idempotency.");
 console.log("Precedent homepage, navigation, problem workflow, builder, structured data and privacy regression checks passed.");
