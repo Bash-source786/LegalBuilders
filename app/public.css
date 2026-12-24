@@ -84,3 +84,14 @@
  .site-nav nav.is-open{align-items:stretch}
  .home-server-intro{grid-template-columns:1fr;gap:12px;padding:10px 0 20px;margin-bottom:18px}
 }
+
+.problem-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.problem-filters a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--border);color:var(--muted);font-size:12px;text-decoration:none}
+.problem-filters a[aria-current="page"]{border-color:var(--green);color:var(--green);background:var(--subtle)}
+.problem-status{display:inline-flex;align-self:flex-start;align-items:center;min-height:26px;padding:4px 8px;border:1px solid var(--border);font:10px ui-monospace,monospace;letter-spacing:.05em}
+.status-seeking{border-color:var(--accent);color:var(--accent)}
+.status-unverified{color:var(--muted)}
+.public-field small{font-size:11px;line-height:1.6;color:var(--muted)}
+.public-form button:disabled{opacity:.55;cursor:not-allowed}
+.public-form [aria-invalid="true"]{border-color:#b34b40}
+@media(max-width:640px){.problem-filters{display:grid;grid-template-columns:1fr}.problem-filters a{width:100%}}
