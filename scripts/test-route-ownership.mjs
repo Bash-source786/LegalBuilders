@@ -80,6 +80,12 @@ function collectCssRules(source, context = "root", rules = []) {
   }
   return rules;
 }
+const parserFixture = collectCssRules(".duplicate { color: red; }\\n.duplicate { color: red; }\\n@media (max-width: 600px) { .duplicate { color: red; } .duplicate { color: red; } }");
+assert.equal(parserFixture.length, 4, "The CSS scanner must parse ordinary and nested media rules.");
+const fixtureSeen = new Set();
+const fixtureDuplicates = parserFixture.filter(rule => fixtureSeen.has(rule) || !fixtureSeen.add(rule));
+assert.equal(fixtureDuplicates.length, 2, "The CSS scanner must detect exact duplicate rules in root and media contexts.");
+
 for (const file of ["app/globals.css", "app/public.css"]) {
   const rules = collectCssRules(readFileSync(file, "utf8"));
   const seen = new Set();
