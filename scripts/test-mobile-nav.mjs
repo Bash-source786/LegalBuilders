@@ -97,7 +97,7 @@ try {
   await problemForm.waitFor({ state: "visible" });
   const problemTitle = page.getByLabel("Problem title");
   assert.equal(await problemTitle.evaluate(el => el.maxLength), 140, "Problem titles must have a 140-character limit.");
-  await problemTitle.fill('Housing: "what next?" & more');
+  await problemTitle.fill("Short");
   assert.equal(await problemTitle.evaluate(el => el.checkValidity()), false, "A problem title shorter than eight characters must fail validation.");
   await problemTitle.fill('Housing workflow: what next?');
   await page.getByLabel("Who has this problem?").fill("Volunteer advisers at a fictional community clinic.");
