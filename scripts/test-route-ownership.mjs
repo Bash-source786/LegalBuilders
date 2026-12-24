@@ -22,6 +22,9 @@ const publicCss = readFileSync("app/public.css", "utf8");
 assert.equal((publicCss.match(/\.public-checkbox\s*\{/g) || []).length, 1, "The public checkbox base rule must have one owner.");
 assert.equal((publicCss.match(/\.public-checkbox input\s*\{/g) || []).length, 1, "The public checkbox input rule must have one owner.");
 assert.equal((publicCss.match(/\.site-nav nav a,\.site-nav-account\s*\{/g) || []).length, 1, "The shared public navigation link rule must have one base owner.");
+assert.doesNotMatch(publicCss, /\.site-nav nav\{order:3;/, "Superseded mobile navigation order overrides must not return.");
+assert.doesNotMatch(publicCss, /\.site-nav nav a\{font-size:11px/, "Superseded mobile navigation font-size overrides must not return.");
+assert.doesNotMatch(publicCss, /\.site-nav-account\{margin-left:auto\}/, "Superseded mobile account alignment must not return.");
 
 function collectCssRules(source, context = "root", rules = []) {
   let i = 0;
