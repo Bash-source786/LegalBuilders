@@ -477,7 +477,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 /* Keep the full grouped navigation for wide desktop; compact it for laptop widths. */
-@media(max-width:1650px){
+@media(max-width:2000px){
   .precedent-nav{gap:clamp(8px,1vw,14px)}
   .precedent-nav-group{gap:7px}
   .precedent-nav-group>span{display:none}
