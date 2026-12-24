@@ -16,7 +16,7 @@ export async function POST(req:Request){
   for(const f of incomingFiles){
    if(!f||typeof f.path!=="string"||typeof f.content!=="string")return json("Every project file must include a path and text content.",400);
    const path=f.path,content=f.content;
-   if(!path.trim()||path.length>180||path.startsWith("/")||/^[a-zA-Z]:/.test(path)||path.includes("\\\\")||path.split("/").some((x:string)=>!x||x==="."||x===".."))return json("A project file path is invalid.",400);
+   if(!path.trim()||path.length>180||path.startsWith("/")||/^[a-zA-Z]:/.test(path)||path.includes(String.fromCharCode(92))||path.split("/").some((x:string)=>!x||x==="."||x===".."))return json("A project file path is invalid.",400);
    fileBytes+=path.length+content.length;
    if(fileBytes>450000)return json("Project context is too large (maximum 450 KB). Import fewer or smaller files.",413);
    files.push({path,content});
