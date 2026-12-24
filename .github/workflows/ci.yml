@@ -12,20 +12,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm ci
       - name: Verify brand assets and preview isolation
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync } from "node:fs";
           const read = (path) => readFileSync(path, "utf8");
+          const assert = (condition, message) => { if (!condition) throw new Error(message); };
+          const aiRoute = read("app/api/ai/code/route.ts");
+          assert(aiRoute.includes("prompt.length>7000") && aiRoute.includes("fileBytes>450000") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive complete validated project context without silent truncation.");
+          const packageJson = JSON.parse(read("package.json"));
+          assert(packageJson.engines?.node === "22.x", "The project must target Node.js 22 or later.");
           const logo = read("public/precedent-logo.svg");
           const mark = read("public/precedent-mark.svg");
           const nav = read("components/site-nav.tsx");
           const publicCss = read("app/public.css");
           const studio = read("app/studio/page.tsx");
           const env = read(".env.example");
-          const assert = (condition, message) => { if (!condition) throw new Error(message); };
           assert(logo.includes("PRECEDENT") && logo.includes('cx="160" cy="169" r="129"') && logo.includes("VR visor"), "The illustrated Precedent wordmark is incomplete.");
           assert(mark.includes('cx="160" cy="169" r="129"') && mark.includes("VR visor"), "The illustrated Precedent mark is incomplete.");
           assert(nav.includes("aria-expanded") && nav.includes("aria-controls"), "The responsive navigation controls are missing.");
@@ -35,6 +39,7 @@ jobs:
           const searchPage = read("app/search/page.tsx");
           assert(searchPage.includes("new Set(tokens(") && searchPage.includes("haystack.has(token)"), "Search must keep whole-word token matching.");
           assert(publicCss.includes(':root[data-theme="dark"] .site-nav-brand img') && publicCss.includes('.law-login-card > img'), "Brand assets need readable dark-theme styling.");
+          assert(studio.includes("browserBackupAvailable") && studio.includes("Browser backup is unavailable on this device."), "Studio account saving must continue when browser storage is unavailable.");
           assert(studio.includes('sandbox="allow-scripts"') && studio.includes("Content-Security-Policy") && studio.includes("connect-src 'none'"), "Studio preview must remain sandboxed and block external network access.");
           assert(!/OPENAI_API_KEY|OPENAI_MODEL|gpt-6-luna|Lawcraft/.test(env), "Obsolete AI environment configuration remains.");
           const home = read("app/page.tsx");
@@ -86,6 +91,9 @@ jobs:
           assert(demoArchive.includes("workedExamples.map") && demoArchive.includes("No Demo Friday sessions have been published yet"), "Demo archive must distinguish worked examples from actual sessions.");
           assert(guideOne.includes('href="/problems/new"') && guideOne.includes('href="/problems"') && guideThree.includes('href="/problems/new"') && guideThree.includes('href="/problems"'), "All starter guides must end with problem-first calls to action.");
           assert(read("docs/launch-assets/society-build-night-one-pager.md").includes("This is a proposal") && read("docs/launch-assets/four-week-linkedin-content-draft.md").includes("Status: drafts only"), "Launch outreach and content assets must remain honest drafts.");
+
+          const commentsRls = read("supabase/migrations/20261224014109_protect_comments_on_hidden_discussions.sql");
+          assert(commentsRls.includes('drop policy if exists "comments visible with parent object"') && commentsRls.includes("d.category <> 'Moderated hidden'") && commentsRls.includes("private.is_precedent_moderator()"), "Hidden discussions must not expose or accept comments for non-moderators.");
 
           console.log("Brand consistency, mobile navigation, preview isolation and environment examples passed.");
           NODE

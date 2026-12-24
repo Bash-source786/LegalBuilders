@@ -27,13 +27,16 @@ Run after every production deployment. Record pass/fail and the tested device/br
 
 ## Signed-in checks
 
-- [ ] Create an account only with the 18+ attestation and terms version; confirm the email link.
+- [ ] After final Terms/Privacy are approved and explicit acceptance is implemented, create an account with the 18+ attestation; confirm magic-link delivery and callback to the requested page.
+- [ ] Verify the configured email sender and Supabase redirect allowlist using a real test inbox before launch.
 - [ ] Check that the profile settings link appears in the navigation.
 - [ ] Switch profile visibility to private. Confirm the public profile route is unavailable to another signed-out browser while the owner can still view their own profile.
 - [ ] Switch the profile back to public and confirm the public profile route works.
 - [ ] Register Sprint interest with name, confirmed email, role, problem choice and explicit consent.
 - [ ] Update the Sprint interest entry, then withdraw it. Confirm the row is removed and the UI reports the change.
 - [ ] Confirm one user cannot read, update or delete another user's interest entry.
+- [ ] Create, save, reload, export and restore a Studio project; repeat the save test with browser storage blocked.
+- [ ] Create a CaseChronicle matter and event; confirm a second account cannot read or modify either.
 - [ ] Confirm a user's problem-interest registrations are private to that user; only aggregate counts are public.
 
 ## Problem and project content checks
@@ -57,14 +60,18 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] Check contrast in both light and dark modes.
 - [ ] Confirm reduced-motion preference is respected.
 - [ ] Confirm mobile menu exposes Problems, Projects, Sprint, Community, About, Guides and profile settings when signed in.
+- [ ] On `/problems`, open the public-page navigation at 390px, verify all six public links, then close with Escape.
+- [ ] Hide a discussion that has comments; verify ordinary signed-in users cannot read or add comments to it, while moderators can still review it.
 
 ## External launch gates
 
 - [ ] Configure the custom domain, HTTPS, canonical redirects and old Railway subdomain path preservation.
-- [ ] Configure and test newsletter provider, double opt-in, confirmation, receipt, one-click unsubscribe and CSV export.
+- [ ] If newsletter is part of launch, configure and test provider, double opt-in, confirmation, receipt, one-click unsubscribe and export. Otherwise keep subscriptions disabled and hidden.
 - [ ] Configure the sender domain and lawful postal address before newsletter sending.
-- [ ] Enable leaked-password protection in Supabase Auth settings and re-run the Security Advisor.
-- [ ] Confirm operator entity, privacy contact, processors, data locations, retention/deletion, IP/licensing and moderation policy.
+- [ ] Reassess Supabase's leaked-password-protection warning. Current authentication is passwordless; enable the feature before introducing password authentication, or when the plan supports it.
+- [ ] Choose release mode: unrestricted public registration only after legal review and explicit acceptance; otherwise disable new signups for a limited preview.
+- [ ] Confirm operator entity, service address, monitored privacy contact, processors, data locations, retention/deletion, IP/licensing and moderation policy.
+- [ ] Disclose Google Fonts requests in the Privacy Notice or self-host the fonts.
 - [ ] Obtain qualified solicitor review of Terms and Privacy before removing draft notices.
 - [ ] Publish real Sprint dates, time zone, session duration, venue and cohort cap only after confirmed.
 - [ ] Confirm the first Demo Friday date before advertising it.

@@ -78,7 +78,20 @@ try {
   await drawer.waitFor({ state: "hidden" });
   assert.equal(await page.getByRole("button", { name: "Open navigation" }).getAttribute("aria-expanded"), "false");
 
-  console.log("Mobile navigation passed at 390x844: menu visibility, drawer alignment, layering, all links, backdrop close and Escape close.");
+  await page.goto(origin + "/problems", { waitUntil: "domcontentloaded" });
+  const publicMenu = page.getByRole("button", { name: "Open navigation" });
+  await publicMenu.waitFor({ state: "visible" });
+  await publicMenu.click();
+  const publicNav = page.locator("#precedent-site-nav-links");
+  await publicNav.waitFor({ state: "visible" });
+  for (const label of ["Problems", "Projects", "Sprint", "Community", "About", "Guides"]) {
+    await publicNav.getByRole("link", { name: label, exact: true }).waitFor({ state: "visible" });
+  }
+  await page.keyboard.press("Escape");
+  await publicNav.waitFor({ state: "hidden" });
+  assert.equal(await page.getByRole("button", { name: "Open navigation" }).getAttribute("aria-expanded"), "false");
+
+  console.log("Homepage and public-page mobile navigation passed at 390x844: menu visibility, drawer alignment, layering, all links, backdrop close and Escape close.");
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");
