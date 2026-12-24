@@ -459,7 +459,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1350px){
   .gh-search{flex:0 1 260px;min-width:0;width:260px;margin-left:0}
 }
-@media(max-width:1200px){
+@media(max-width:1500px){
   .gh-cta-top{display:none}
 }
 @media(max-width:1100px){
@@ -477,7 +477,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 /* Keep the full grouped navigation for wide desktop; compact it for laptop widths. */
-@media(max-width:2000px){
+@media(max-width:2200px){
   .precedent-nav{gap:clamp(8px,1vw,14px)}
   .precedent-nav-group{gap:7px}
   .precedent-nav-group>span{display:none}
