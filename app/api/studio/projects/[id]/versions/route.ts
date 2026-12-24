@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { isJsonRequest, isSameOriginRequest } from "@/lib/request-security";
+import { readJsonBody, RequestBodyTooLargeError } from "@/lib/studio-files";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,13 +31,15 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  if (!isSameOriginRequest(req)) return fail("Request origin could not be verified.", 403);
+  if (!isJsonRequest(req)) return fail("Send a JSON request.", 415);
   try {
     const { id } = await params;
     const s = await createSupabaseServerClient();
     const { data: { user } } = await s.auth.getUser();
     if (!user) return fail("Sign in required.", 401);
 
-    const body = await req.json();
+    const body = await readJsonBody(req, 16_000) as any;
     if (!body || typeof body.versionId !== "string" || body.versionId.length > 80) {
       return fail("A valid version is required.", 400);
     }
@@ -72,7 +76,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (updateError) return fail("Could not restore version. Your previous files are preserved in history.", 500);
 
     return NextResponse.json({ files: version.files }, { headers: { "Cache-Control": "private, no-store" } });
-  } catch {
+  } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) return fail("Version request is too large.", 413);
     return fail("Could not restore version.", 400);
   }
 }
