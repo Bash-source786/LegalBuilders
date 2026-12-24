@@ -10,9 +10,10 @@ export default function SiteNav(){
  const [menuOpen,setMenuOpen]=useState(false);
  useEffect(()=>{
   const db=createSupabaseBrowserClient();if(!db)return;
-  void db.auth.getUser().then(({data})=>setUserId(data.user?.id??null));
+  let active=true;
+  void db.auth.getUser().then(({data})=>{if(active)setUserId(data.user?.id??null)}).catch(()=>{if(active)setUserId(null)});
   const {data:{subscription}}=db.auth.onAuthStateChange((_e,s)=>setUserId(s?.user?.id??null));
-  return()=>subscription.unsubscribe();
+  return()=>{active=false;subscription.unsubscribe()};
  },[]);
  useEffect(()=>{
   if(!menuOpen)return;
@@ -21,10 +22,15 @@ export default function SiteNav(){
   return()=>window.removeEventListener("keydown",close);
  },[menuOpen]);
  const signedIn=Boolean(userId);
+ const close=()=>setMenuOpen(false);
  return <header className="site-nav">
-  <Link className="site-nav-brand" href="/" onClick={()=>setMenuOpen(false)}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
-  <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={()=>setMenuOpen(false)}>
-   <Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/sprint">Sprint</Link><Link href="/community">Community</Link><Link href="/about">About</Link><Link href="/guides">Guides</Link>{userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
+  <Link className="site-nav-brand" href="/" onClick={close}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
+  <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={close}>
+   <div className="site-nav-group"><span>Learn</span><Link href="/guides">Guides</Link><Link href="/glossary">Glossary</Link><Link href="/templates">Templates</Link></div>
+   <div className="site-nav-group"><span>Explore</span><Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/community">Community</Link><Link href="/sprint">Sprint</Link></div>
+   <div className="site-nav-group"><span>Build</span><Link href="/build">Builder</Link><Link href="/studio">Studio</Link><Link href="/casechronicle">CaseChronicle</Link></div>
+   <Link href="/about">About</Link>
+   {userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
   </nav>
   <Link className="site-nav-search" href="/search">Search</Link>
   <ThemeToggle/>
