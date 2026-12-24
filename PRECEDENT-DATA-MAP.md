@@ -21,6 +21,7 @@ This map describes the repository and connected Supabase project as inspected fo
 | Supabase | Authentication, Postgres database, row-level security and saved Studio project storage. | Connected project: Legal Builders; region observed as eu-west-2 (London). **Verify** backups, log retention, support access, subprocessors and contractual terms. |
 | Supabase Auth email delivery | Sends passwordless sign-in links. | The application calls Supabase Auth OTP. The configured SMTP/email sender and delivery provider are **unknown — verify in Auth settings**. |
 | User-selected AI provider | Receives the user's prompt and project-file context when they choose to use the optional AI builder or Studio AI feature. | Supported providers include OpenAI, Anthropic, Google Gemini and OpenRouter. The user supplies their own API key. Provider-side retention, training, region and contractual role depend on the selected provider and account settings; **verify**. |
+| Google Fonts | Delivers web-font stylesheets and font assets imported by `app/globals.css`. | Browsers request assets from `fonts.googleapis.com` and `fonts.gstatic.com`; verify applicable terms, processing locations and disclosure, or self-host the fonts. |
 | Analytics | No analytics SDK or analytics provider was identified in the application package/source inspected. | Railway/Supabase operational telemetry and provider-side analytics/logging still need checking. |
 
 Brevo integration code is committed but not configured: no provider account, sender, contact list, double-opt-in template or Railway API credentials have been connected. The website signup is deliberately unavailable until these settings are present and tested. An authenticated, consent-based Sprint interest list is implemented; a formal Sprint application form is not.
@@ -107,6 +108,7 @@ Brevo integration code is committed but not configured: no provider account, sen
 - Supabase Auth maintains browser session state through the Supabase client/SSR cookie integration.
 - The colour theme is stored in local storage as precedent-theme.
 - Unsaved Studio project name/files are stored in local storage as precedent-studio-v1.
+- The global stylesheet imports Google Fonts, causing visitors' browsers to request font CSS/assets from `fonts.googleapis.com` and `fonts.gstatic.com`; this exposes normal request metadata such as IP address and browser information to Google. **Verify** the applicable terms, locations and disclosure, or self-host the fonts.
 - No analytics SDK was found in the inspected package manifest or source. **Verify** hosting logs, database logs, error monitoring, email provider telemetry and third-party AI provider telemetry.
 - No cookie banner or consent-management platform was identified in the inspected application.
 
