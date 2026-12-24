@@ -49,7 +49,7 @@ Use synthetic data by default. Never submit privileged, confidential, client-ide
 
 ## Local development
 
-Requires Node.js 20.9 or later.
+Requires Node.js 22 or later.
 
 ```bash
 npm ci
