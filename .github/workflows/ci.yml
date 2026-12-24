@@ -87,6 +87,9 @@ jobs:
           assert(guideOne.includes('href="/problems/new"') && guideOne.includes('href="/problems"') && guideThree.includes('href="/problems/new"') && guideThree.includes('href="/problems"'), "All starter guides must end with problem-first calls to action.");
           assert(read("docs/launch-assets/society-build-night-one-pager.md").includes("This is a proposal") && read("docs/launch-assets/four-week-linkedin-content-draft.md").includes("Status: drafts only"), "Launch outreach and content assets must remain honest drafts.");
 
+          const commentsRls = read("supabase/migrations/20261224014109_protect_comments_on_hidden_discussions.sql");
+          assert(commentsRls.includes('drop policy if exists "comments visible with parent object"') && commentsRls.includes("d.category <> 'Moderated hidden'") && commentsRls.includes("private.is_precedent_moderator()"), "Hidden discussions must not expose or accept comments for non-moderators.");
+
           console.log("Brand consistency, mobile navigation, preview isolation and environment examples passed.");
           NODE
       - run: npm audit
