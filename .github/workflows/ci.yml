@@ -33,6 +33,8 @@ jobs:
           assert(logo.includes("PRECEDENT") && logo.includes('cx="160" cy="169" r="129"') && logo.includes("VR visor"), "The illustrated Precedent wordmark is incomplete.");
           assert(mark.includes('cx="160" cy="169" r="129"') && mark.includes("VR visor"), "The illustrated Precedent mark is incomplete.");
           assert(nav.includes("aria-expanded") && nav.includes("aria-controls"), "The responsive navigation controls are missing.");
+          const nextConfig = read("next.config.ts");
+          for (const header of ["Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) assert(nextConfig.includes(header), `Missing security response header: ${header}`);
           assert(nav.includes('href="/guides"'), "Guides must be available in the responsive navigation.");
           assert(read("app/not-found.tsx").includes('action="/search"') && read("app/not-found.tsx").includes('href="/sprint"') && read("app/layout.tsx").includes("<SiteFooter />"), "404 and login routes must retain search, Sprint and the global footer.");
           assert(publicCss.includes('.law-login-card input[type="checkbox"]') && read("app/globals.css").includes("prefers-reduced-motion"), "Signup checkbox sizing and reduced-motion support must remain in place.");
