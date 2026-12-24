@@ -17,5 +17,6 @@ assert.doesNotMatch(members, /createSupabaseServerClient|from\(["']profiles["']\
 assert.match(people, /is_public/);
 assert.doesNotMatch(people, /public\.css/, "The profile route must not re-import the root stylesheet.");
 assert.equal((layout.match(/import ["']\.\/public\.css["']/g) || []).length, 1, "The public stylesheet must have one root owner.");
+assert.deepEqual(duplicateStylesheetImports, [], "Only the root layout may import the public stylesheet.");
 
 console.log("Precedent homepage, public profile route and stylesheet ownership are consistent.");
