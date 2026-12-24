@@ -15,6 +15,17 @@ runInNewContext(compiled, {
 });
 const { isSameOriginRequest, isJsonRequest } = module.exports;
 
+const redirectSource = readFileSync("lib/safe-redirect.ts", "utf8");
+const redirectCompiled = ts.transpile(redirectSource, { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 });
+const redirectModule = { exports: {} };
+runInNewContext(redirectCompiled, { module: redirectModule, exports: redirectModule.exports, URL });
+const { safeInternalRedirect } = redirectModule.exports;
+assert.equal(safeInternalRedirect("/studio?tab=code#files", "https://precedent.example"), "/studio?tab=code#files");
+assert.equal(safeInternalRedirect("//attacker.example/path", "https://precedent.example"), "/");
+assert.equal(safeInternalRedirect("/\\\\attacker.example/path", "https://precedent.example"), "/");
+assert.equal(safeInternalRedirect("https://attacker.example/path", "https://precedent.example"), "/");
+assert.equal(safeInternalRedirect("javascript:alert(1)", "https://precedent.example"), "/");
+
 assert.equal(isSameOriginRequest(new Request("https://precedent.example/api", { method: "POST", headers: { origin: "https://precedent.example" } })), true);
 assert.equal(isSameOriginRequest(new Request("https://internal.railway.app/api", { method: "POST", headers: { origin: "https://precedent.example" } })), true);
 assert.equal(isSameOriginRequest(new Request("https://precedent.example/api", { method: "POST", headers: { origin: "https://attacker.example" } })), false);
