@@ -103,4 +103,6 @@ assert.match(projectLimitMigration, /security invoker[\s\S]*?pg_advisory_xact_lo
 assert.ok(projectRoute.includes(".limit(20)"));
 assert.ok(projectRoute.includes("count || 0) >= 20"));
 assert.ok(studioPage.includes("Up to 20 cloud projects"));
+assert.ok(studioPage.includes("validateStudioFiles(files)") && studioPage.includes("f.size>100000"), "Studio local backups and imports must use the same server-side limits.");
+assert.ok(studioPage.includes("Array.isArray(d.files)") && !studioPage.includes("d.output"), "Studio must consume the validated file-array response contract.");
 process.stdout.write("Studio file validation tests passed.\n");
