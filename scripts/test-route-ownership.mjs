@@ -93,6 +93,8 @@ const fixtureSeen = new Set();
 const fixtureDuplicates = parserFixture.filter(rule => fixtureSeen.has(rule) || !fixtureSeen.add(rule));
 assert.equal(fixtureDuplicates.length, 3, "The CSS scanner must detect exact duplicate rules in root, media and keyframe contexts.");
 
+const globalsCss = readFileSync("app/globals.css", "utf8");
+assert.equal((globalsCss.match(/:root\{color-scheme:light/g) || []).length, 1, "The light theme palette must have one base owner.");
 for (const file of ["app/globals.css", "app/public.css"]) {
   const rules = collectCssRules(readFileSync(file, "utf8"));
   const seen = new Set();
