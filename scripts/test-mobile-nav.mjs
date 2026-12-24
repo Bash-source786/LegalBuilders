@@ -99,6 +99,8 @@ try {
   assert.equal(await problemTitle.evaluate(el => el.maxLength), 140, "Problem titles must have a 140-character limit.");
   await problemTitle.fill("Short");
   assert.equal(await problemTitle.evaluate(el => el.checkValidity()), false, "A problem title shorter than eight characters must fail validation.");
+  await problemTitle.fill('Housing: "what next?" & more');
+  assert.equal(await problemTitle.inputValue(), 'Housing: "what next?" & more', "Special characters must remain intact in the problem title.");
   await problemTitle.fill('Housing workflow: what next?');
   await page.getByLabel("Who has this problem?").fill("Volunteer advisers at a fictional community clinic.");
   await page.getByLabel("How often does it happen?").fill("Not yet verified; frequency to be confirmed.");
