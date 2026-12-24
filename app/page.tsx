@@ -9,11 +9,11 @@ export const metadata = {
 };
 
 export default function Home() {
-  return <>
+  return <HomeClient>
     <section className="home-server-intro" aria-labelledby="home-server-title">
       <div>
         <p className="public-kicker">PROBLEM → PEOPLE → PROGRESS</p>
-        <h1 id="home-server-title">Law has enough opinions. It needs builders.</h1>
+        <h2 id="home-server-title">Start with a problem worth solving.</h2>
         <p>Precedent is a community for people who want to improve legal work. Start with a practical problem, learn how to write a useful brief, explore worked examples, or build a prototype with appropriate human checks.</p>
         <nav aria-label="Explore Precedent">
           <Link href="/problems">Explore problems</Link>
@@ -30,6 +30,5 @@ export default function Home() {
         </ul>
       </div>
     </section>
-    <HomeClient />
-  </>;
+  </HomeClient>;
 }
