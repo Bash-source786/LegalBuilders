@@ -43,6 +43,7 @@ try {
   const drawerBox = await drawer.boundingBox();
   assert(headerBox && drawerBox, "Header or drawer has no layout box.");
   assert.equal(Math.round(headerBox.height), 66, "The mobile header should be 66px high at 390px.");
+  console.log("Mobile drawer geometry", { headerBox, drawerBox });
   assert(Math.abs(drawerBox.y - (headerBox.y + headerBox.height)) <= 1, "The drawer must begin directly below the mobile header.");
 
   const backdrop = page.locator(".gh-sidebar-backdrop");
