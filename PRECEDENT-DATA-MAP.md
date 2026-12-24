@@ -1,6 +1,6 @@
 # Precedent — factual data and processor map
 
-**Prepared:** 21 December 2026  
+**Prepared:** 24 December 2026  
 **Purpose:** factual handover for a qualified solicitor and the operator. This is not legal advice, a privacy notice, a DPIA or a substitute for checking live provider dashboards.
 
 This map describes the repository and connected Supabase project as inspected for the December 2026 review. Items marked **verify** require confirmation in the relevant provider dashboard or by the operator before the Privacy Notice is finalised.
@@ -10,7 +10,7 @@ This map describes the repository and connected Supabase project as inspected fo
 - Public founder attribution: Bashir Bajwa.
 - Public contact route: LinkedIn profile linked from the Contact page.
 - Legal operator entity, registered/service address, formal privacy contact and complaints contact: **not confirmed**.
-- Minimum account age: 18+. Account creation requires an age attestation and the current terms version in Supabase Auth user metadata. The database trigger rejects new accounts without those values.
+- Minimum account age: 18+. Account creation requires a combined 18+ and draft Terms/Privacy acknowledgement checkbox. The current draft version and separate acknowledgement timestamp are stored in Supabase Auth user metadata; the database trigger rejects new accounts without the required age and terms metadata. The documents remain drafts and are not final legal terms.
 - The age attestation is an account-creation gate, not an independent identity or age-verification process.
 
 ## 2. Services and processors
@@ -75,14 +75,15 @@ Brevo integration code is committed but not configured: no provider account, sen
 - The current public demo has filtering and CSV export. It is not an ingestion or automated evidence-extraction service.
 
 ### Studio
-- Saved Studio projects include project name, description and JSON file contents; version history stores snapshots of project files.
+- Saved Studio projects include project name, description and JSON file contents; version history stores snapshots of project files. API requests enforce same-origin JSON, streamed body limits and owner-scoped access. File validation rejects unsafe paths, case-insensitive duplicates and likely credentials; limits are 100 files, 100 KB per file and 450 KB per project. Accounts are capped at 20 projects and 20 restore points per project.
 - Server routes require an authenticated user and rely on owner-scoped database policies.
 - Unsaved Studio work is also stored in browser local storage under precedent-studio-v1; the selected theme is stored under precedent-theme.
-- The Studio preview is sandboxed. It supports static previews and does not run arbitrary server-side projects.
+- The Studio preview is sandboxed. It supports static previews and does not run arbitrary server-side projects. AI-generated files are parsed and validated server-side before the client accepts them; the client applies the same validation before local backup or cloud save.
 
 ### Moderation reports
 - Reports collect reporter account ID, content type, content ID/path, reason and optional description.
 - Reports are private to designated moderators under row-level security; authenticated users may submit reports for themselves.
+- Studio mutations and Sprint notification claims are protected by same-origin checks and bounded request bodies. Sprint email delivery uses an idempotent database-backed claim/complete flow.
 - Moderators can review, update and hide/restore reported content.
 
 ### Optional AI builder / Studio AI
@@ -136,7 +137,7 @@ The following are not established by the code and must not be guessed in the fin
 - No Sprint dates, venue, cohort size or application window have been confirmed.
 - No custom domain or old-domain redirect has been supplied/configured in this code change.
 - Profile visibility control is implemented with an additive migration and owner-aware RLS policy; confirm the public/private toggle in a signed-in browser test.
-- Supabase's current Security Advisor reports `auth_leaked_password_protection` as disabled. The current application uses passwordless email magic links only; it does not offer password creation or password sign-in. Supabase documents leaked-password protection as a Pro-plan-and-above Auth feature. The warning remains visible in the project advisor, but it does not describe an active password-based login path in this application. Reassess before introducing password authentication or changing plans. Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection.
+- Supabase's current Security Advisor reports `auth_leaked_password_protection` as disabled. The current application uses passwordless email magic links only; it does not offer password creation or password sign-in. The connected Supabase organisation is on the Free tier, and Supabase documents leaked-password protection as a Pro-plan-and-above Auth feature. The warning remains visible in the project advisor, but it does not describe an active password-based login path in this application. Reassess before introducing password authentication or changing plans. Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection.
 - Independent penetration testing, accessibility certification and a complete real-device/mobile-data test have not been completed.
 
 **Do not remove the draft banners or claim these items are complete until the operator has made the decisions, the relevant provider settings have been checked and a qualified solicitor has reviewed the final documents.**
