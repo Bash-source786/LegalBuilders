@@ -3,7 +3,6 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
-import "../public.css";
 
 type Profile={username:string;display_name:string;is_public:boolean};
 
