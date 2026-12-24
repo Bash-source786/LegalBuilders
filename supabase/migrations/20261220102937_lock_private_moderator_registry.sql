@@ -1,0 +1,1 @@
+alter table private.precedent_moderators enable row level security;
