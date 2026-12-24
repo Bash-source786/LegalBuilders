@@ -1,8 +1,35 @@
 import Link from "next/link";
+import type {Metadata} from "next";
 import {seedProblems} from "@/lib/seed-content";
 import {createSupabaseServerClient} from "@/lib/supabase-server";
 import "../public.css";
 import SiteNav from "@/components/site-nav";
-export const metadata={title:"Problems | Precedent",description:"Founding seed briefs looking for builders and problem-owners."};
+export const metadata:Metadata={title:"Problems | Precedent",description:"Explore legal-work problems and founding briefs seeking real-world validation.",alternates:{canonical:"/problems"}};
 export const dynamic="force-dynamic";
-export default async function Problems(){let posted:any[]=[];try{const db=await createSupabaseServerClient();const {data,error}=await db.from("discussions").select("id,title,body,created_at").eq("category","Problem brief").is("repository_id",null).order("created_at",{ascending:false}).limit(30);if(error)console.error("Problem list failed",error.code);else posted=data||[]}catch{console.error("Problem list unavailable")}return <main className="public-page"><SiteNav/><p className="public-kicker">PROBLEM → PEOPLE → PROGRESS</p><h1>Problems worth working on.</h1><p className="public-lede">These are founding seed briefs: starting points for builders, not claims that a clinic or firm has commissioned the work. Each uses invented examples and is looking for a real problem-owner to correct and adopt it.</p><section className="public-warning"><b>Founding seed briefs.</b> Looking for a clinic, charity, small firm or practitioner to adopt and correct them. They are not live client matters or verified demand.</section><div className="public-actions"><Link className="public-button" href="/problems/new">Post a problem</Link><Link className="public-button secondary" href="/projects">See worked examples</Link></div><div className="public-grid">{seedProblems.map((p,i)=><article className="public-card" key={p.id}><span className="public-meta">SEED BRIEF {String(i+1).padStart(2,"0")} · {p.area.toUpperCase()}</span><h2>{p.title}</h2><p>{p.who} {p.frequency}</p><Link href={"/problems/"+p.id}>Read brief and definition of done →</Link></article>)}</div>{posted.length>0&&<><h2>Community problems</h2><div className="public-grid">{posted.map(p=><article className="public-card" key={p.id}><span className="public-meta">COMMUNITY PROBLEM · {new Date(p.created_at).toLocaleDateString("en-GB")}</span><h2>{p.title}</h2><p>{String(p.body).slice(0,200)}</p><Link href={"/problems/"+p.id}>Read problem →</Link></article>)}</div></>}</main>}
+type Filter="all"|"seed"|"community";
+export default async function Problems({searchParams}:{searchParams:Promise<{type?:string}>}){
+ const params=await searchParams;
+ const filter:Filter=params.type==="seed"||params.type==="community"?params.type:"all";
+ let posted:any[]=[];
+ try{const db=await createSupabaseServerClient();const {data,error}=await db.from("discussions").select("id,title,body,created_at").eq("category","Problem brief").is("repository_id",null).order("created_at",{ascending:false}).limit(30);if(error)console.error("Problem list failed",error.code);else posted=data||[]}catch{console.error("Problem list unavailable")}
+ const showSeeds=filter!=="community",showCommunity=filter!=="seed";
+ return <main className="public-page"><SiteNav/>
+  <p className="public-kicker">PROBLEM → PEOPLE → PROGRESS</p><h1>Problems worth working on.</h1>
+  <p className="public-lede">A starting point for legal practitioners, clinics, charities, small firms, students, designers and builders. You do not need a technical solution to contribute.</p>
+  <section className="public-warning"><b>Transparency matters.</b> Founding seed briefs are proposals using invented examples. They are not commissioned work, verified demand or live client matters. Community submissions are public posts and are not independently verified by Precedent.</section>
+  <section className="public-panel" aria-labelledby="posting-guide"><h2 id="posting-guide">Thinking of posting a problem?</h2><div className="public-grid">
+   <div><b>Who should submit?</b><p>People who experience a recurring legal-work difficulty, or practitioners and organisations authorised to describe it safely.</p></div>
+   <div><b>What makes a good brief?</b><p>Explain who is affected, the current workaround, how often it happens, a synthetic example, acceptance tests and what a safe tool must never do.</p></div>
+   <div><b>How long does it take?</b><p>Allow around 10–15 minutes for a useful first brief. You can leave optional details blank.</p></div>
+   <div><b>Who can see it?</b><p>Published submissions are public and visible without signing in. Never include client names, case references, personal data, privileged advice or confidential information.</p></div>
+   <div><b>What happens next?</b><p>Your post appears in the community list. Other members can express interest and discuss building a prototype. Publication does not mean verification or endorsement.</p></div>
+   <div><b>Can a post be removed?</b><p>Use the Contact page to request review or removal. Do not post information that would cause harm if it remained public.</p></div>
+  </div><p className="public-meta">Read the <Link className="public-link" href="/privacy">Privacy Notice</Link> and <Link className="public-link" href="/terms">Terms</Link> before publishing. Both currently require final operator/legal review.</p></section>
+  <div className="public-actions"><Link className="public-button" href="/problems/new">Post a problem</Link><Link className="public-button secondary" href="/projects">See worked examples</Link><Link className="public-button secondary" href="/guides/write-a-problem-brief">How to write a brief</Link></div>
+  <nav className="problem-filters" aria-label="Filter problem listings">
+   <Link aria-current={filter==="all"?"page":undefined} href="/problems">All problems</Link><Link aria-current={filter==="seed"?"page":undefined} href="/problems?type=seed">Founding seed briefs</Link><Link aria-current={filter==="community"?"page":undefined} href="/problems?type=community">Community submissions</Link>
+  </nav>
+  {showSeeds&&<><h2>Founding seed briefs</h2><p className="public-meta">STATUS: SEEKING VALIDATION · All examples are synthetic.</p><div className="public-grid">{seedProblems.map((p,i)=><article className="public-card" key={p.id}><span className="problem-status status-seeking">SEEKING VALIDATION</span><span className="public-meta">SEED BRIEF {String(i+1).padStart(2,"0")} · {p.area.toUpperCase()}</span><h3>{p.title}</h3><p>{p.who} {p.frequency}</p><Link href={"/problems/"+p.id}>Read brief and definition of done →</Link></article>)}</div></>}
+  {showCommunity&&<><h2>Community submissions</h2><p className="public-meta">STATUS: NOT INDEPENDENTLY VERIFIED · Public member-submitted posts.</p>{posted.length?<div className="public-grid">{posted.map(p=><article className="public-card" key={p.id}><span className="problem-status status-unverified">NOT INDEPENDENTLY VERIFIED</span><span className="public-meta">COMMUNITY SUBMISSION · {new Date(p.created_at).toLocaleDateString("en-GB")}</span><h3>{p.title}</h3><p>{String(p.body).slice(0,200)}</p><Link href={"/problems/"+p.id}>Read problem →</Link></article>)}</div>:<section className="public-panel"><b>No community submissions yet.</b><p>Have a recurring problem you are authorised to describe? Share a short brief using synthetic examples only.</p><Link className="public-link" href="/problems/new">Be the first to post →</Link></section>}</>}
+ </main>
+}
