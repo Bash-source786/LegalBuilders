@@ -3,7 +3,6 @@ import SiteNav from "@/components/site-nav";
 import {seedProblems,workedExamples} from "@/lib/seed-content";
 import SprintInterestForm from "@/components/sprint-interest-form";
 import NewsletterSignup from "@/components/newsletter-signup";
-import "../public.css";
 
 export const metadata={title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort."};
 
