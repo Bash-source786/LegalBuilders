@@ -95,6 +95,8 @@ assert.equal(fixtureDuplicates.length, 3, "The CSS scanner must detect exact dup
 
 const globalsCss = readFileSync("app/globals.css", "utf8");
 assert.equal((globalsCss.match(/:root\{color-scheme:light/g) || []).length, 1, "The light theme palette must have one base owner.");
+assert.equal((globalsCss.match(/html,body\{/g) || []).length, 1, "The document base rule must have one owner.");
+assert.equal((globalsCss.match(/\\.gh\\{/g) || []).length, 1, "The app shell base rule must have one owner.");
 for (const file of ["app/globals.css", "app/public.css"]) {
   const rules = collectCssRules(readFileSync(file, "utf8"));
   const seen = new Set();
