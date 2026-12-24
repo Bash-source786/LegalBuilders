@@ -16,7 +16,7 @@ export default function BuildPage(){
   const r=await fetch("/api/ai/code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider,apiKey:key,model,prompt,files:context})});
   const d=await r.json();if(!r.ok)throw Error(d.error||"The AI provider could not complete this request. Check your API key, model ID and provider account, then try again.");
   if(!Array.isArray(d.files)||!d.files.length)throw Error("The AI did not return project files. Try a more specific brief.");
-  const files:ProjectFile[]=parsed.files.filter((x:any)=>x&&typeof x.path==="string"&&typeof x.content==="string"&&x.path.length<180&&!x.path.startsWith("/")&&!/^[a-zA-Z]:/.test(x.path)&&!x.path.includes("\\")&&!x.path.split("/").some((p:string)=>!p||p==="."||p==="..")).slice(0,30).map((x:any)=>({path:x.path,content:x.content}));
+  const files:ProjectFile[]=d.files.filter((x:any)=>x&&typeof x.path==="string"&&typeof x.content==="string"&&x.path.length<180&&!x.path.startsWith("/")&&!/^[a-zA-Z]:/.test(x.path)&&!x.path.includes("\\")&&!x.path.split("/").some((p:string)=>!p||p==="."||p==="..")).slice(0,30).map((x:any)=>({path:x.path,content:x.content}));
   if(!files.length||files.reduce((n,x)=>n+x.content.length+x.path.length,0)>450000)throw Error("The generated project is empty or too large. Narrow the brief and try again.");
   if(!files.some(x=>x.path==="README.md"))files.push({path:"README.md",content:"# "+idea.slice(0,80)+"\n\nGenerated in Precedent Studio. Review the files and follow the setup instructions before deployment.\n"});
   const name=idea.split(/[.!?\n]/)[0].trim().slice(0,80)||"My Precedent project";
