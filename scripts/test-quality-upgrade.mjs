@@ -1,0 +1,16 @@
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+const read=path=>readFileSync(path,"utf8");
+const home=read("app/page.tsx"),client=read("app/home-client.tsx"),nav=read("components/site-nav.tsx");
+const problems=read("app/problems/page.tsx"),form=read("app/problems/new/page.tsx"),builder=read("app/build/page.tsx");
+const privacy=read("app/privacy/page.tsx"),guides=read("app/guides/page.tsx"),projects=read("app/projects/page.tsx");
+assert(home.includes("home-server-intro")&&home.includes("Explore problems")&&home.includes("<HomeClient>"),"Homepage discovery must be server-rendered below the client header.");
+assert(client.includes("import type {ReactNode}")&&client.includes("{children}")&&client.includes("precedent-nav-group"),"Homepage client must render its server slot and grouped navigation.");
+assert(nav.includes("site-nav-group")&&nav.includes("Learn")&&nav.includes("Explore")&&nav.includes("Build")&&nav.includes("/sprint"),"Public navigation groups must retain all core destinations.");
+assert(problems.includes("SEEKING VALIDATION")&&problems.includes("NOT INDEPENDENTLY VERIFIED")&&problems.includes("10–15 minutes")&&problems.includes("CollectionPage"),"Problem directory must expose honest statuses, onboarding and structured data.");
+assert(form.includes("submitting.current")&&form.includes("beforeunload")&&form.includes('aria-live="polite"')&&form.includes("maxLength={1200}"),"Problem form must validate, guard duplicate clicks and announce errors.");
+assert(builder.includes("maxLength={5000}")&&builder.includes("aria-live=\"assertive\"")&&builder.includes("if(busy)return"),"Builder must validate limits and announce failures.");
+assert(guides.includes("CollectionPage")&&projects.includes("CollectionPage"),"Guide and project directories must expose structured data.");
+assert(privacy.includes("does not automatically anonymise")&&privacy.includes("backup expiry"),"Privacy draft must disclose retention and removal limitations.");
+assert(read("PRECEDENT-QUALITY-VERIFICATION.md").includes("Verify database uniqueness/idempotency"),"Launch checklist must distinguish client guards from server idempotency.");
+console.log("Precedent homepage, navigation, problem workflow, builder, structured data and privacy regression checks passed.");
