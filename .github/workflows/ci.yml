@@ -50,7 +50,7 @@ jobs:
           const problemDirectory = read("app/problems/page.tsx");
           const siteNav = read("components/site-nav.tsx");
           assert(siteNav.includes("site-nav-group") && siteNav.includes("Learn") && siteNav.includes("Explore") && siteNav.includes("Build"), "Primary navigation must group destinations into Learn, Explore and Build.");
-          assert(problemDirectory.includes("Seeking validation") && problemDirectory.includes("Not independently verified") && problemDirectory.includes("10–15 minutes") && problemDirectory.includes("public"), "Problem directory must explain status, onboarding time and public visibility.");
+          assert(problemDirectory.includes("SEEKING VALIDATION") && problemDirectory.includes("NOT INDEPENDENTLY VERIFIED") && problemDirectory.includes("10–15 minutes") && problemDirectory.includes("public"), "Problem directory must explain status, onboarding time and public visibility.");
           assert(problemForm.includes("submitting.current") && problemForm.includes("beforeunload") && problemForm.includes('aria-live="polite"'), "Problem submission must prevent duplicate clicks, warn before refresh and announce status.");
           assert(problemDirectory.includes("CollectionPage") && read("app/problems/new/layout.tsx").includes("robots:{index:false"), "Problem directory structured data and submission no-index metadata must be present.");
           const projectsPage = read("app/projects/page.tsx");
