@@ -53,6 +53,8 @@ jobs:
           assert(problemDirectory.includes("SEEKING VALIDATION") && problemDirectory.includes("NOT INDEPENDENTLY VERIFIED") && problemDirectory.includes("10–15 minutes") && problemDirectory.includes("public"), "Problem directory must explain status, onboarding time and public visibility.");
 
           assert(problemDirectory.includes("CollectionPage") && read("app/problems/new/layout.tsx").includes("robots:{index:false"), "Problem directory structured data and submission no-index metadata must be present.");
+          assert(read("app/guides/page.tsx").includes("CollectionPage") && read("app/projects/page.tsx").includes("CollectionPage"), "Guide and project directories must expose structured data.");
+          assert(read("app/privacy/page.tsx").includes("does not automatically anonymise") && read("app/privacy/page.tsx").includes("backup expiry"), "Privacy draft must disclose public-content and retention limitations.");
           const projectsPage = read("app/projects/page.tsx");
           assert(projectsPage.includes('from("repositories")') && projectsPage.includes('eq("visibility", "public")') && projectsPage.includes("workedExamples.map"), "Projects directory must include public community projects and founding examples.");
           const community = read("app/community/page.tsx");
