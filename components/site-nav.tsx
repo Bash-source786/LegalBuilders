@@ -27,7 +27,7 @@ export default function SiteNav(){
   <Link className="site-nav-brand" href="/" onClick={close}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
   <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={close}>
    <div className="site-nav-group"><span>Learn</span><Link href="/guides">Guides</Link><Link href="/glossary">Glossary</Link><Link href="/templates">Templates</Link></div>
-   <div className="site-nav-group"><span>Explore</span><Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/community">Community</Link></div>
+   <div className="site-nav-group"><span>Explore</span><Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/community">Community</Link><Link href="/sprint">Sprint</Link></div>
    <div className="site-nav-group"><span>Build</span><Link href="/build">Builder</Link><Link href="/studio">Studio</Link><Link href="/casechronicle">CaseChronicle</Link></div>
    <Link href="/about">About</Link>
    {userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
