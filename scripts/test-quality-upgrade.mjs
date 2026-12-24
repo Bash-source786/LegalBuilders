@@ -10,6 +10,7 @@ assert(nav.includes("site-nav-group")&&nav.includes("Learn")&&nav.includes("Subm
 assert(problems.includes("SEEKING VALIDATION")&&problems.includes("NOT INDEPENDENTLY VERIFIED")&&problems.includes("10–15 minutes")&&problems.includes("CollectionPage"),"Problem directory must expose honest statuses, onboarding and structured data.");
 assert(form.includes("submitting.current")&&form.includes("beforeunload")&&form.includes('aria-live="polite"')&&form.includes("maxLength={opts.max||1200}"),"Problem form must validate, guard duplicate clicks and announce errors.");
 assert(builder.includes("maxLength={5000}")&&builder.includes("aria-live=\"assertive\"")&&builder.includes("if(busy)return"),"Builder must validate limits and announce failures.");
+assert(builder.includes("Array.isArray(d.files)")&&!builder.includes("d.output")&&!builder.includes("JSON.parse(raw)"),"Builder must consume the validated files array returned by the AI API.");
 assert(guides.includes("CollectionPage")&&projects.includes("CollectionPage"),"Guide and project directories must expose structured data.");
 assert(read("app/build/layout.tsx").includes("Legal Project Builder")&&read("app/studio/layout.tsx").includes("robots:{index:false"),"Builder metadata must be descriptive and private Studio routes must not be indexed.");
 assert(privacy.includes("does not automatically anonymise")&&privacy.includes("backup expiry"),"Privacy draft must disclose retention and removal limitations.");
