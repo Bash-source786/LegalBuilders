@@ -2,11 +2,13 @@ import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { workedExamples } from "@/lib/seed-content";
 import SiteNav from "@/components/site-nav";
+import "../public.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Projects and tools | Precedent",
-  description: "Explore public community projects and worked examples showing how legal problems can become practical prototypes."
+  description: "Explore public community projects and worked examples showing how legal problems can become practical prototypes.",
+  alternates: { canonical: "/projects" }
 };
 
 export default async function Projects() {
@@ -39,8 +41,10 @@ export default async function Projects() {
     console.error("Public project directory unavailable");
   }
 
+  const structuredData = {"@context":"https://schema.org","@type":"CollectionPage",name:"Projects and tools | Precedent",description:"Public community projects and worked examples.",url:"https://precedent.up.railway.app/projects",mainEntity:{"@type":"ItemList",itemListElement:[...workedExamples.map((project,index)=>({"@type":"ListItem",position:index+1,name:project.title,url:"https://precedent.up.railway.app/projects/"+project.slug})),...memberProjects.map((project,index)=>({"@type":"ListItem",position:workedExamples.length+index+1,name:project.name||project.slug,url:"https://precedent.up.railway.app/project/"+project.id}))]}};
   return (
     <main className="public-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
       <SiteNav />
       <p className="public-kicker">PROBLEM → PEOPLE → PROGRESS</p>
       <h1>Projects built from problems.</h1>
