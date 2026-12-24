@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const migration = readFileSync("supabase/migrations/20261221170000_secure_sprint_notification_claims.sql", "utf8").toLowerCase();
+const migration = readFileSync("supabase/migrations/20261224210000_secure_sprint_notification_claims.sql", "utf8").toLowerCase();
 const route = readFileSync("app/api/notifications/sprint-interest/route.ts", "utf8");
 
 assert.match(migration, /create or replace function public\.claim_sprint_notification\(\)[\s\S]*?security invoker/);
