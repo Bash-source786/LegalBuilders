@@ -437,7 +437,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 @media(max-width:680px){
   .gh-layout>.gh-sidebar{top:66px!important;width:min(290px,84vw)!important}
-  .gh-layout>.gh-sidebar-backdrop{inset:66px 0 0!important;height:calc(100dvh - 66px)!important}
 }
 
 
