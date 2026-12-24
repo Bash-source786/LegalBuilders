@@ -29,7 +29,7 @@ try {
   await page.goto(origin, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.locator(".gh-top").waitFor({ state: "visible" });
 
-  for (const width of [320, 360, 390, 540, 680, 760, 850, 900, 1024, 1280]) {
+  for (const width of [320, 360, 390, 540, 680, 760, 850, 900, 1024, 1280, 1440, 1600, 1920]) {
     await page.setViewportSize({ width, height: 844 });
     const header = page.locator(".gh-top");
     const geometry = await header.evaluate(element => ({
