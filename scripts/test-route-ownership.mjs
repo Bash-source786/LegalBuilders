@@ -22,30 +22,51 @@ assert.deepEqual(duplicateStylesheetImports, [], "Only the root layout may impor
 function collectCssRules(source, context = "root", rules = []) {
   let i = 0;
   while (i < source.length) {
-    while (i < source.length && /\\s/.test(source[i])) i++;
-    if (source.startsWith("/*", i)) { const end = source.indexOf("*/", i + 2); i = end < 0 ? source.length : end + 2; continue; }
+    while (i < source.length && /\s/.test(source[i])) i++;
+    if (source.startsWith("/*", i)) {
+      const end = source.indexOf("*/", i + 2);
+      i = end < 0 ? source.length : end + 2;
+      continue;
+    }
     if (i >= source.length) break;
+
     const start = i;
     let quote = null;
+    let parens = 0;
     while (i < source.length) {
       const ch = source[i];
-      if (quote) { if (ch === "\\\\") i += 2; else { if (ch === quote) quote = null; i++; } continue; }
+      if (quote) {
+        if (ch === "\\") i += 2;
+        else { if (ch === quote) quote = null; i++; }
+        continue;
+      }
       if (ch === "'" || ch === '"') { quote = ch; i++; continue; }
-      if (ch === "(" || ch === ")") { i++; continue; }
-      if (ch === "{") break;
+      if (ch === "(") { parens++; i++; continue; }
+      if (ch === ")") { parens = Math.max(0, parens - 1); i++; continue; }
+      if (parens === 0 && (ch === "{" || ch === ";")) break;
       i++;
     }
     if (i >= source.length) break;
-    const header = source.slice(start, i).trim().replace(/\\s+/g, " ");
-    i++;
+    const header = source.slice(start, i).trim().replace(/\s+/g, " ");
+    const delimiter = source[i++];
+    if (delimiter === ";") continue;
+
     const bodyStart = i;
     let depth = 1;
     quote = null;
     while (i < source.length && depth) {
       const ch = source[i];
-      if (quote) { if (ch === "\\\\") i += 2; else { if (ch === quote) quote = null; i++; } continue; }
+      if (quote) {
+        if (ch === "\\") i += 2;
+        else { if (ch === quote) quote = null; i++; }
+        continue;
+      }
       if (ch === "'" || ch === '"') { quote = ch; i++; continue; }
-      if (source.startsWith("/*", i)) { const end = source.indexOf("*/", i + 2); i = end < 0 ? source.length : end + 2; continue; }
+      if (source.startsWith("/*", i)) {
+        const end = source.indexOf("*/", i + 2);
+        i = end < 0 ? source.length : end + 2;
+        continue;
+      }
       if (ch === "{") depth++;
       else if (ch === "}") depth--;
       i++;
@@ -54,7 +75,7 @@ function collectCssRules(source, context = "root", rules = []) {
     if (header.startsWith("@media") || header.startsWith("@supports") || header.startsWith("@container") || header.startsWith("@layer")) {
       collectCssRules(body, context + " " + header, rules);
     } else if (!header.startsWith("@")) {
-      rules.push(context + "|" + header + "|" + body.trim().replace(/\\s+/g, " "));
+      rules.push(context + "|" + header + "|" + body.trim().replace(/\s+/g, " "));
     }
   }
   return rules;
