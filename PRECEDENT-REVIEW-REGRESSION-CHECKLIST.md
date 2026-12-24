@@ -4,6 +4,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 
 ## Automated checks
 
+- [ ] Confirm the latest CI run passes: TypeScript, production build, npm audit, mobile navigation and the new request-security, Studio file-validation, public-table privilege and Sprint notification tests.
 - [ ] GitHub Actions CI passes: dependency install, audit, TypeScript check and production build.
 - [ ] CI also verifies the generated social-preview image route, profile-aware authorship links and Guides navigation.
 - [ ] Supabase migration history matches the migrations in the release branch.
@@ -27,15 +28,16 @@ Run after every production deployment. Record pass/fail and the tested device/br
 
 ## Signed-in checks
 
-- [ ] After final Terms/Privacy are approved and explicit acceptance is implemented, create an account with the 18+ attestation; confirm magic-link delivery and callback to the requested page.
+- [ ] For the current preview, create an account using the combined 18+ and draft Terms/Privacy acknowledgement; confirm the draft version and acknowledgement timestamp are stored, and the magic-link callback returns to the requested page.
+- [ ] After final Terms/Privacy are approved by a qualified solicitor, update the displayed documents and version, then require fresh explicit acceptance before unrestricted public registration.
 - [ ] Verify the configured email sender and Supabase redirect allowlist using a real test inbox before launch.
 - [ ] Check that the profile settings link appears in the navigation.
 - [ ] Switch profile visibility to private. Confirm the public profile route is unavailable to another signed-out browser while the owner can still view their own profile.
 - [ ] Switch the profile back to public and confirm the public profile route works.
-- [ ] Register Sprint interest with name, confirmed email, role, problem choice and explicit consent.
+- [ ] Register Sprint interest with name, confirmed email, role, problem choice and explicit consent. Confirm the entry is saved; because Brevo is not configured, the UI must clearly report that the founder email alert was not sent.
 - [ ] Update the Sprint interest entry, then withdraw it. Confirm the row is removed and the UI reports the change.
 - [ ] Confirm one user cannot read, update or delete another user's interest entry.
-- [ ] Create, save, reload, export and restore a Studio project; repeat the save test with browser storage blocked.
+- [ ] Create, save, reload, export and restore a Studio project; test 20-project/20-version limits, 100-file/100 KB per-file/450 KB total bounds, case-insensitive duplicate paths and secret-file rejection; repeat with browser storage blocked.
 - [ ] Create a CaseChronicle matter and event; confirm a second account cannot read or modify either.
 - [ ] Confirm a user's problem-interest registrations are private to that user; only aggregate counts are public.
 
