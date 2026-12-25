@@ -41,7 +41,7 @@ export default function ProfileSettings(){
  return <main className="public-page">
   <SiteNav/>
   <p className="public-kicker">ACCOUNT / PROFILE VISIBILITY</p>
-  <h1>Your public profile.</h1>
+  <h1>Your profile.</h1>
   <p className="public-lede">Choose whether your Precedent profile and its portfolio page can be viewed by anyone.</p>
   {loading?<p>Loading your profile…</p>:profile?<section className="public-panel">
    <p><b>{profile.display_name||profile.username}</b> · @{profile.username}</p>
@@ -51,6 +51,6 @@ export default function ProfileSettings(){
    {profile.is_public&&<p><Link className="public-link" href={"/people/"+profile.username}>View your public profile →</Link></p>}
   </section>:<section className="public-warning">{notice}{notice.startsWith("Sign in")&&<p><Link className="public-link" href="/login?next=/profile">Sign in →</Link></p>}</section>}
   {notice&&profile&&<p className="public-status" role="status">{notice}</p>}
-  <p className="public-meta">New profiles are public by default. You can change this setting at any time. Hiding your profile does not delete public problems or projects you have already published.</p>
+  <p className="public-meta">New profiles are private by default. You can choose to make your profile public at any time. Hiding your profile does not delete public problems or projects you have already published.</p>
  </main>;
 }
