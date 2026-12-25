@@ -24,13 +24,13 @@ export default function CaseChronicleWalkthrough(){
     <div className="public-grid">
       <article className="public-card">
         <span className="public-meta">SOURCE A · FICTIONAL EMAIL</span>
-        <h3>8 March 2026</h3>
+        <h3>6 February 2025</h3>
         <p>Synthetic note C records the inspection as having taken place on 6 February 2025.</p>
         <p className="public-meta">Reference: Synthetic note C</p>
       </article>
       <article className="public-card">
         <span className="public-meta">SOURCE B · FICTIONAL ATTENDANCE NOTE</span>
-        <h3>9 March 2026</h3>
+        <h3>7 February 2025</h3>
         <p>Synthetic note D records what appears to be the same inspection as having taken place on 7 February 2025.</p>
         <p className="public-meta">Reference: Synthetic note D</p>
       </article>
