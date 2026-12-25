@@ -20,7 +20,8 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 - [ ] \`npm ci\`
 - [ ] \`npm run lint\`
 - [ ] \`npm run build\`
-- [x] All repository CI scripts pass, including request-security, public-table privilege, Studio validation, Sprint notification security, and mobile navigation tests.\n- [x] All 33 local migration files are applied in production; no pending migrations remain.\n- [ ] Complete authenticated production regression journeys for the new Sprint notification, least-privilege and Studio limit controls.
+- [x] All repository CI scripts pass, including request-security, public-table privilege, Studio validation, Sprint notification security, and mobile navigation tests.
+- [x] All 33 local migration files are applied in production; no pending migrations remain.\n- [ ] Complete authenticated production regression journeys for the new Sprint notification, least-privilege and Studio limit controls.
 - [ ] Review the generated sitemap and robots output on the deployed host.
 - [ ] Confirm no secrets or user content are present in build logs.
 
