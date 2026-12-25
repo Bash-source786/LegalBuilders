@@ -16,8 +16,9 @@ It is designed for legal practitioners, students and researchers, legal technolo
 
 ## Account and access
 
-- New accounts are restricted to people aged 18 or over.
-- Sign-in uses passwordless email links through Supabase Auth.
+- New-account registration is closed by default. The `NEXT_PUBLIC_REGISTRATION_ENABLED` flag must remain `false` until the legal operator, safeguarding arrangements and final Terms/Privacy notices have been confirmed and reviewed.
+- When registration is explicitly enabled, accounts are restricted to adults aged 18 or over and Supabase enforces the required age/terms metadata at account creation. The age check is a self-attestation, not identity verification.
+- Existing members can sign in using passwordless email links through Supabase Auth; public problems, projects and guides remain browseable without an account.
 - Browsing public problems and projects does not require an account.
 - An account is required to publish, contribute and save private Studio projects.
 - Public projects and community posts are public. Private CaseChronicle matters and saved Studio projects are protected by owner-scoped database policies.
@@ -58,6 +59,7 @@ npm run dev
 ```
 
 Required environment variables:
+- `NEXT_PUBLIC_REGISTRATION_ENABLED=false` (keep false until the documented legal and safeguarding launch gates are approved; only then may it be set to `true`).
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
