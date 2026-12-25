@@ -3,7 +3,7 @@ import SiteNav from "@/components/site-nav";
 import SprintInterestForm from "@/components/sprint-interest-form";
 import NewsletterSignup from "@/components/newsletter-signup";
 
-export const metadata={title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed."};
+export const metadata={title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed.",alternates:{canonical:"/sprint"},openGraph:{type:"website",title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Sprint | Precedent",description:"The proposed four-week, problem-first Precedent Sprint. Dates will be published when confirmed.",images:["/opengraph-image"]}};
 
 export default function Sprint(){
  return <main className="public-page">
