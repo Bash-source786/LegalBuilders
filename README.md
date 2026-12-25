@@ -16,8 +16,8 @@ It is designed for legal practitioners, students and researchers, legal technolo
 
 ## Account and access
 
-- New-account registration is closed by default. The `NEXT_PUBLIC_REGISTRATION_ENABLED` flag must remain `false` until the legal operator, safeguarding arrangements and final Terms/Privacy notices have been confirmed and reviewed.
-- When registration is explicitly enabled, accounts are restricted to adults aged 18 or over and Supabase enforces the required age/terms metadata at account creation. The age check is a self-attestation, not identity verification.
+- New-account registration is closed by default in both Railway (`NEXT_PUBLIC_REGISTRATION_ENABLED=false`) and Supabase (`public.platform_settings.registration_enabled=false`). A database trigger blocks direct Supabase Auth sign-up calls as well as the UI. Keep both gates closed until the legal operator, safeguarding arrangements and final Terms/Privacy notices have been confirmed and reviewed.
+- If registration is later approved, accounts remain restricted to adults aged 18 or over; Supabase enforces age/terms metadata and the database registration gate. New profiles default to private, and members can opt in to public visibility. The age check is a self-attestation, not identity verification.
 - Existing members can sign in using passwordless email links through Supabase Auth; public problems, projects and guides remain browseable without an account.
 - Browsing public problems and projects does not require an account.
 - An account is required to publish, contribute and save private Studio projects.
