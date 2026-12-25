@@ -2,10 +2,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import ShareActions from "@/components/share-actions";
 
-export const metadata = {
-  title: "For law societies | Precedent",
-  description: "A practical 45-minute legal technology build-night format for law societies and student groups."
-};
+export const metadata={title:"For law societies | Precedent",description:"A practical 45-minute legal technology build-night format for law societies and student groups.",alternates:{canonical:"/societies"},openGraph:{type:"website",title:"For law societies | Precedent",description:"A practical 45-minute legal technology build-night format for law societies and student groups.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"For law societies | Precedent",description:"A practical 45-minute legal technology build-night format for law societies and student groups.",images:["/opengraph-image"]}};
 
 export default function SocietiesPage() {
   return <main className="public-page">
