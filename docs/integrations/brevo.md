@@ -46,7 +46,7 @@ The newsletter feature flag is intentionally off until the dedicated list and ac
 
 ## Verification checklist
 
-1. With the feature flag off, confirm the site shows the honest subscriptions-not-open message and the API refuses submissions.
+1. With the feature flag off, confirm the site shows `Newsletter subscriptions are temporarily paused while we finish the secure confirmation setup. The first issue will be announced here.` and the API refuses submissions.
 2. Enable only after all account values are configured.
 3. Submit a fresh test address on the homepage, `/sprint` and `/community`; also test the footer on another page.
 4. Confirm the page says to check the inbox and verify the contact is not subscribed before confirmation.
