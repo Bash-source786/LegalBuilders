@@ -85,8 +85,9 @@ Run after every production deployment. Record pass/fail and the tested device/br
 ## Additional preview and launch-gate checks (25 December 2026)
 
 - [ ] The homepage and every interior page use the same primary destinations: Problems, Projects, Guides, Societies, Mentors, Sprint, About and Search.
-- [ ] New registration remains disabled in Railway and in the build; the homepage, standalone login, Sprint interest form and problem-interest controls all explain the limitation.
+- [ ] New registration remains disabled in Railway, in the build and in the Supabase `auth.users` BEFORE INSERT trigger; direct Auth API sign-ups are rejected. The homepage, standalone login, Sprint interest form and problem-interest controls all explain the limitation.
 - [ ] The public safeguarding page is linked from the footer and sitemap; it does not imply that an adult safeguarding lead or legal operator has been appointed.
+- [ ] New profiles default to private in Supabase; existing members’ visibility choices remain unchanged.
 - [ ] The society one-pager download is clearly labelled as a proposal, not a confirmed partnership or event.
 - [ ] The CaseChronicle founding walkthrough uses the same synthetic conflict as the interactive demo and is not described as a live Demo Friday session or user test.
 - [ ] All three guides show Precedent attribution, a truthful update date and route-specific social metadata.
