@@ -13,7 +13,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 
 ## Logged-out desktop checks
 
-- [ ] Open the homepage. The first and strongest action is Post a problem.
+- [ ] Open the homepage. The first and strongest action is Explore problems while registration is paused; signed-in members can still post.
 - [ ] Confirm new-account registration is paused by default: the login page has no create-account control, explains why registration is closed and still allows existing members to sign in.
 - [ ] Confirm public problems, projects and guides remain fully browseable without an account.
 - [ ] Browse problems without signing in; confirm the twelve founding briefs are labelled as seed content.
@@ -22,10 +22,10 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] Confirm public interest counts show real positive totals only; no zero counters or names/emails appear.
 - [ ] Open the Community page. Confirm it is a founding-cohort information page, not empty discussions/members tabs.
 - [ ] Open the Sprint page. Confirm dates, venue and applications are explicitly unconfirmed, while the interest list is available.
-- [ ] Open the Builder. Confirm the no-API-key escape hatch points to Post a problem.
+- [ ] Open the Builder. Confirm the no-API-key escape hatch points to the public problem directory and brief-writing guide.
 - [ ] Open CaseChronicle from its project page, then use the return link to reach the originating problem.
 - [ ] Search for NDA. Confirm results match the whole word and do not match unrelated substrings such as bundle.
-- [ ] Open a made-up URL. Confirm the 404 page offers search and Post a problem.
+- [ ] Open a made-up URL. Confirm the 404 page offers search and the brief-writing guide while registration is paused.
 - [ ] Open Terms and Privacy. Confirm draft notices remain visible until solicitor review.
 
 ## Signed-in checks
@@ -35,7 +35,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] After the legal operator and safeguarding arrangements are confirmed and final Terms/Privacy are approved by a qualified solicitor, update the displayed documents and version, enable registration deliberately, and require fresh explicit acceptance before opening it.
 - [ ] Verify the configured email sender and Supabase redirect allowlist using a real test inbox before launch.
 - [ ] Check that the profile settings link appears in the navigation.
-- [ ] Review whether new profiles should default to private before registration opens; do not silently change existing members' visibility.
+- [ ] Confirm new profiles default to private and members must opt in to public visibility; existing members' choices remain unchanged.
 - [ ] Switch profile visibility to private. Confirm the public profile route is unavailable to another signed-out browser while the owner can still view their own profile.
 - [ ] Switch the profile back to public and confirm the public profile route works.
 - [ ] Register Sprint interest with name, confirmed email, role, problem choice and explicit consent. Confirm the entry is saved; because Brevo is not configured, the UI must clearly report that the founder email alert was not sent.
@@ -65,14 +65,14 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] Form labels, validation messages and status updates are announced clearly.
 - [ ] Check contrast in both light and dark modes.
 - [ ] Confirm reduced-motion preference is respected.
-- [ ] Confirm mobile menu exposes Problems, Projects, Sprint, Community, About, Guides and profile settings when signed in.
-- [ ] On `/problems`, open the public-page navigation at 390px, verify all six public links, then close with Escape.
+- [ ] Confirm interior navigation exposes Problems, Projects, Guides, Societies, Mentors, Sprint, About and Search; signed-in members also see Profile.
+- [ ] On `/problems`, open the public-page navigation at 360px and 390px, verify all seven primary destinations and Search, then close with Escape.
 - [ ] Hide a discussion that has comments; verify ordinary signed-in users cannot read or add comments to it, while moderators can still review it.
 
 ## External launch gates
 
 - [ ] Configure the custom domain, HTTPS, canonical redirects and old Railway subdomain path preservation.
-- [ ] If newsletter is part of launch, configure and test provider, double opt-in, confirmation, receipt, one-click unsubscribe and export. Otherwise keep subscriptions disabled and hidden.
+- [ ] If newsletter is part of launch, configure and test provider, double opt-in, confirmation, receipt, one-click unsubscribe and export. Until then keep subscriptions disabled and show the honest paused-state message.
 - [ ] Configure the sender domain and lawful postal address before newsletter sending.
 - [ ] Reassess Supabase's leaked-password-protection warning. Current authentication is passwordless; enable the feature before introducing password authentication, or when the plan supports it.
 - [ ] Choose release mode: unrestricted public registration only after legal review and explicit acceptance; otherwise disable new signups for a limited preview.
