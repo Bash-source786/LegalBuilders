@@ -9,7 +9,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
     "/guides/responsible-vibecoding","/guides/write-a-problem-brief",
     "/guides/spot-the-hallucination","/glossary","/build-log","/societies",
     "/mentors","/clinics","/demos","/templates","/responsible-building",
-    "/code-of-conduct","/contact","/casechronicle"
+    "/code-of-conduct","/contact","/casechronicle","/demos/casechronicle"
   ];
 
   // Do not stamp static pages with the current crawl time. That falsely signals
