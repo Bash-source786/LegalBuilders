@@ -51,6 +51,13 @@ try {
   const drawer = page.locator("#precedent-mobile-navigation");
   await drawer.waitFor({ state: "visible" });
   assert((await drawer.getAttribute("class") || "").split(/\s+/).includes("show"), "Drawer did not enter its open state.");
+  await drawer.getByText("My matters", { exact: true }).click();
+  const authDialog = page.getByRole("dialog");
+  await authDialog.waitFor({ state: "visible" });
+  await authDialog.getByText("New account registration is paused. Public pages remain open to browse.", { exact: true }).waitFor({ state: "visible" });
+  assert.equal(await authDialog.getByRole("button", { name: "Create an account" }).count(), 0, "The homepage private-workspace dialog must not expose a registration bypass.");
+  await page.getByRole("button", { name: "Close sign-in dialog" }).click();
+  await authDialog.waitFor({ state: "hidden" });
   assert.equal(await page.locator(".gh-top").getByRole("button", { name: "Close navigation" }).getAttribute("aria-expanded"), "true");
 
   const headerBox = await page.locator(".gh-top").boundingBox();
