@@ -1,6 +1,6 @@
 # Precedent — factual data and processor map
 
-**Prepared:** 24 December 2026  
+**Prepared:** 25 December 2026  
 **Purpose:** factual handover for a qualified solicitor and the operator. This is not legal advice, a privacy notice, a DPIA or a substitute for checking live provider dashboards.
 
 This map describes the repository and connected Supabase project as inspected for the December 2026 review. Items marked **verify** require confirmation in the relevant provider dashboard or by the operator before the Privacy Notice is finalised.
