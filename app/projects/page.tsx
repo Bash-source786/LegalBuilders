@@ -35,14 +35,38 @@ export default async function Projects() {
       console.error("Public project directory failed", error.code);
       unavailable = true;
     } else {
-      memberProjects = data || [];
+      memberProjects = (data || []).filter(project => project.slug !== "casechronicle");
     }
   } catch {
     unavailable = true;
     console.error("Public project directory unavailable");
   }
 
-  const structuredData = {"@context":"https://schema.org","@type":"CollectionPage",name:"Projects and tools | Precedent",description:"Public community projects and worked examples.",url:"https://precedent.up.railway.app/projects",mainEntity:{"@type":"ItemList",itemListElement:[...workedExamples.map((project,index)=>({"@type":"ListItem",position:index+1,name:project.title,url:"https://precedent.up.railway.app/projects/"+project.slug})),...memberProjects.map((project,index)=>({"@type":"ListItem",position:workedExamples.length+index+1,name:project.name||project.slug,url:"https://precedent.up.railway.app/project/"+project.id}))]}};
+  const siteUrl = (process.env.PRECEDENT_SITE_URL || "https://precedent.up.railway.app").replace(/\/$/, "");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Projects and tools | Precedent",
+    description: "Public community projects and worked examples.",
+    url: siteUrl + "/projects",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: [
+        ...workedExamples.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: project.title,
+          url: siteUrl + "/projects/" + project.slug,
+        })),
+        ...memberProjects.map((project, index) => ({
+          "@type": "ListItem",
+          position: workedExamples.length + index + 1,
+          name: project.name || project.slug,
+          url: siteUrl + "/project/" + project.id,
+        })),
+      ],
+    },
+  };
   return (
     <main className="public-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,"\\u003c")}}/>
