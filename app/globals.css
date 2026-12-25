@@ -505,3 +505,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .precedent-start-section .precedent-intro-strip a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 @media(max-width:900px){.precedent-start-section .precedent-intro-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.precedent-start-section{padding:40px 0 48px}.precedent-start-heading h2{font-size:34px}.precedent-start-section .precedent-intro-strip{grid-template-columns:1fr;gap:10px}.precedent-start-section .precedent-intro-strip article{padding:18px}}
+
+/* Keep the project builder genuinely single-column and shrink-safe on phones. */
+@media(max-width:760px){
+  .builder-grid{grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+  .builder-form,.builder-output{min-width:0;padding:18px}
+  .builder-form input,.builder-form select,.builder-form textarea{min-width:0;max-width:100%}
+  .builder-note{min-width:0;overflow-wrap:anywhere}
+  .builder-empty{min-width:0;max-width:100%}
+}
