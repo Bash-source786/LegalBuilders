@@ -6,6 +6,7 @@ import {createSupabaseBrowserClient} from "@/lib/supabase";
 import {seedProblems} from "@/lib/seed-content";
 
 type Existing={role:string;problem_interest:string;consent_to_contact:boolean};
+const registrationEnabled=process.env.NEXT_PUBLIC_REGISTRATION_ENABLED==="true";
 const roles=["Law student","SQE candidate","Trainee","Paralegal","Clinic volunteer","Developer or designer","Practitioner","Other"];
 
 export default function SprintInterestForm({returnTo="/sprint"}:{returnTo?:string}){
@@ -95,7 +96,7 @@ export default function SprintInterestForm({returnTo="/sprint"}:{returnTo?:strin
   <h2 id="sprint-interest-title">Interested in the first Sprint?</h2>
   <p>Register your interest while dates are being arranged. This is an interest list, not an application or a confirmed place. Sign in with your email link; the name and email below come from your account.</p>
   {!showForm&&<button className="public-button" type="button" onClick={openForm} disabled={loading}>{loading?"Checking sign-in…":userId?"Join the interest list":"Sign in to register interest"}</button>}
-  {showForm&&!userId&&<p className="public-status" role="status">Sign in or create an 18+ account to register your interest. <a className="public-link" href={"/login?next="+encodeURIComponent(returnTo+"?waitlist=1")}>Continue to sign in →</a></p>}
+  {showForm&&!userId&&<p className="public-status" role="status">{registrationEnabled?"Sign in or create an 18+ account to register your interest.":"New account registration is paused. Sign in to an existing 18+ account to register interest."} <a className="public-link" href={"/login?next="+encodeURIComponent(returnTo+"?waitlist=1")}>Continue to sign in →</a></p>}
   {showForm&&userId&&<form className="public-form" onSubmit={submit}>
    <label className="public-field">Name<input value={name} onChange={e=>setName(e.target.value)} maxLength={80} required/></label>
    <label className="public-field">Email<input type="email" value={email} readOnly disabled/><span className="public-meta">Confirmed through your Precedent sign-in.</span></label>
