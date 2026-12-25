@@ -1,12 +1,21 @@
-"use client";
-import {useEffect,useState} from "react";
-import {useParams,useRouter} from "next/navigation";
-import Link from "next/link";
-import {createSupabaseBrowserClient} from "@/lib/supabase";
-import {ArrowLeft,BookOpen,LockKeyhole,ExternalLink} from "lucide-react";
-import SiteNav from "@/components/site-nav";
-type Project={id:string;slug:string;name:string;description:string;legal_area:string;project_type:string;readme:string;contribution_guidelines:string;visibility:string;owner_id:string;created_at:string;updated_at:string};
-import ShareActions from "@/components/share-actions";
-import ReportContent from "@/components/report-content";
-function parseReadme(readme:string){const clean=readme.replace(/^Built from:.*\n+/m,"").replace(/^## /,"");return clean.split(/\n## /).filter(Boolean).map(part=>{const i=part.indexOf("\n");return {title:i<0?"Project notes":part.slice(0,i).trim(),body:i<0?part:part.slice(i+1).trim()}})}
-export default function ProjectPage(){const params=useParams<{id:string}>();const router=useRouter();const [project,setProject]=useState<Project|null>(null);const [ownerProfile,setOwnerProfile]=useState<{username:string;display_name:string}|null>(null);const [state,setState]=useState("Loading project…");useEffect(()=>{const db=createSupabaseBrowserClient();if(!db||!params.id){setState("Project service is not configured.");return}void db.from("repositories").select("id,slug,name,description,legal_area,project_type,readme,contribution_guidelines,visibility,owner_id,created_at,updated_at").eq("id",params.id).eq("visibility","public").maybeSingle().then(({data,error})=>{if(error){console.error("Project load failed",error.code);setState("This project could not be loaded. Please refresh and try again.");}else if(!data)setState("This project is private, unavailable or does not exist.");else if(data.slug==="casechronicle"){router.replace("/projects/casechronicle");}else{setProject(data as Project);setState("");void db.from("profiles").select("username,display_name").eq("id",data.owner_id).maybeSingle().then(({data:profile})=>{if(profile)setOwnerProfile(profile)})}})},[params.id,router]);const problemPath=project?.readme?.match(/^Built from:\s*(\/problems\/[a-z0-9-]+)/m)?.[1];const readmeSections=project?.readme?parseReadme(project.readme):[];return <main className="project-page"><SiteNav/>{project?<><section className="project-hero"><div className="project-kicker"><BookOpen size={15}/> {project.legal_area} <span>·</span> {project.project_type}</div><h1>{project.name||project.slug}</h1><p>{project.description}</p><div className="project-meta"><span><i/> Public project</span><span>Created {new Date(project.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></div></section><section className="public-warning"><b>Prototype notice.</b> Community content is not legal advice, may be incomplete or inaccurate, and is not endorsed by any court, regulator, law firm or professional body. Use synthetic data only and verify all outputs before relying on them.</section><ShareActions/><ReportContent contentType="project" contentId={project.id} contentPath={"/project/"+project.id}/><nav className="project-nav"><a href="#overview">Overview</a><a href="#readme">Readme</a><a href="#guidelines">Guidelines</a></nav><div className="project-content"><article id="overview"><h2>About this project</h2><div id="readme" className="markdown-lite">{problemPath&&<p><b>Built from this problem:</b> <Link href={problemPath}>Read the originating problem brief →</Link></p>}{readmeSections.length?readmeSections.map((section,i)=><section key={section.title+i}><h3>{section.title}</h3><p style={{whiteSpace:"pre-wrap"}}>{section.body}</p></section>):project.readme?.trim()||"The project owner has not added a README yet."}</div>{project.contribution_guidelines&&<><h2 id="guidelines">Contribution guidelines</h2><div className="markdown-lite">{project.contribution_guidelines}</div></>}</article><aside><h3>Project details</h3><p><b>Created by</b><span>{ownerProfile?<Link href={"/people/"+ownerProfile.username}>{ownerProfile.display_name||ownerProfile.username}</Link>:"Community member"}</span></p><p><b>Visibility</b><span><LockKeyhole size={13}/> Public</span></p><p><b>Legal area</b><span>{project.legal_area}</span></p><p><b>Project type</b><span>{project.project_type}</span></p><Link href="/build">Build a first version <ExternalLink size={13}/></Link></aside></div></>:<section className="project-loading"><h1>{state}</h1><Link href="/">Return to discovery</Link></section>}</main>}
+import {permanentRedirect} from "next/navigation";
+import {createSupabaseServerClient} from "@/lib/supabase-server";
+import ProjectClient from "./project-client";
+
+export default async function ProjectPage({params}:{params:Promise<{id:string}>}){
+  const {id}=await params;
+  try{
+    const db=await createSupabaseServerClient();
+    const {data,error}=await db.from("repositories").select("slug")
+      .eq("id",id).eq("visibility","public").maybeSingle();
+    if(!error&&data?.slug==="casechronicle"){
+      permanentRedirect("/projects/casechronicle");
+    }
+  }catch(error){
+    // The client view retains its own safe unavailable/error state if the
+    // public project lookup cannot be completed.
+    if(error&&typeof error==="object"&&"digest" in error)throw error;
+    console.error("Legacy project lookup unavailable");
+  }
+  return <ProjectClient id={id}/>;
+}
