@@ -59,7 +59,7 @@ npm run dev
 ```
 
 Required environment variables:
-- `NEXT_PUBLIC_REGISTRATION_ENABLED=false` (keep false until the documented legal and safeguarding launch gates are approved; only then may it be set to `true`).
+- `NEXT_PUBLIC_REGISTRATION_ENABLED=false` in Railway and `public.platform_settings.registration_enabled=false` in Supabase (keep both closed until the documented legal and safeguarding launch gates are approved; never enable only one gate).
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
