@@ -25,10 +25,10 @@ export default function SprintInterestForm({returnTo="/sprint"}:{returnTo?:strin
 
  useEffect(()=>{
   let alive=true;
-  const db=createSupabaseBrowserClient();
-  if(!db){setNotice("Sprint interest registration is temporarily unavailable.");setLoading(false);return}
   const params=new URLSearchParams(window.location.search);
   if(params.get("waitlist")==="1"){setShowForm(true);window.history.replaceState(null,"",window.location.pathname)}
+  const db=createSupabaseBrowserClient();
+  if(!db){setNotice("Sprint interest registration is temporarily unavailable.");setLoading(false);return()=>{alive=false}}
   void (async()=>{
    const {data:{user},error}=await db.auth.getUser();
    if(!alive)return;
