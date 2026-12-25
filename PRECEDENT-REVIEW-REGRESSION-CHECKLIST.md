@@ -92,7 +92,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] The CaseChronicle founding walkthrough uses the same synthetic conflict as the interactive demo and is not described as a live Demo Friday session or user test.
 - [ ] All three guides show Precedent attribution, a truthful update date and route-specific social metadata.
 - [ ] The tenancy-deposit brief does not claim a law-checked date until a qualified England and Wales reviewer has completed that review.
-- [ ] Mobile browser tests cover 360px and 390px layouts, six public routes, image alt attributes, horizontal overflow, 44px primary tap targets and closed-registration messaging.
+- [ ] Mobile browser tests cover 360px and 390px layouts, eight public routes, including the builder and templates, image alt attributes, horizontal overflow, 44px primary tap targets and closed-registration messaging.
 - [ ] The newsletter placeholder is absent; the honest paused state is shown while Brevo setup and end-to-end verification remain incomplete.
 - [ ] Do not publish the founder's age, school, location or an unapproved photograph.
 - [ ] Do not publish a Sprint date, Demo Friday date, partner name, mentor, testimonial or community "first" until it is genuinely confirmed.
