@@ -24,7 +24,7 @@ This map describes the repository and connected Supabase project as inspected fo
 | Google Fonts | Delivers web-font stylesheets and font assets imported by `app/globals.css`. | Browsers request assets from `fonts.googleapis.com` and `fonts.gstatic.com`; verify applicable terms, processing locations and disclosure, or self-host the fonts. |
 | Analytics | No analytics SDK or analytics provider was identified in the application package/source inspected. | Railway/Supabase operational telemetry and provider-side analytics/logging still need checking. |
 
-Brevo integration code is committed. The current integration notes report an active Precedent sender in the connected Brevo account, but the dedicated newsletter list, double-opt-in template and Railway API credentials still require configuration and end-to-end verification. The website signup is deliberately unavailable until these settings are present and tested. An authenticated, consent-based Sprint interest list is implemented; a formal Sprint application form is not.
+Brevo integration code is committed. The connected Brevo account has an active Precedent sender and an existing double-opt-in confirmation template (ID 1), but that template is inactive. The dedicated `Precedent Newsletter` list does not exist yet, and the Railway service does not currently have the Brevo API key or newsletter list/template/sender variables. The website signup is deliberately unavailable until the list is created, the existing template is reviewed and activated with approval, server-side variables are configured, and end-to-end confirmation/unsubscribe/export checks pass. An authenticated, consent-based Sprint interest list is implemented; a formal Sprint application form is not.
 
 ## 3. Data collected by feature
 
