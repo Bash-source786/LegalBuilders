@@ -33,6 +33,7 @@ jobs:
           assert(logo.includes("PRECEDENT") && logo.includes('cx="160" cy="169" r="129"') && logo.includes("VR visor"), "The illustrated Precedent wordmark is incomplete.");
           assert(mark.includes('cx="160" cy="169" r="129"') && mark.includes("VR visor"), "The illustrated Precedent mark is incomplete.");
           assert(nav.includes("aria-expanded") && nav.includes("aria-controls"), "The responsive navigation controls are missing.");
+          assert(nav.includes("Explore") && nav.includes("Participate") && nav.includes("/societies") && nav.includes("/mentors") && nav.includes("/about"), "Interior navigation must use the unified primary destinations.");
           const nextConfig = read("next.config.ts");
           for (const header of ["Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) assert(nextConfig.includes(header), `Missing security response header: ${header}`);
           assert(nav.includes('href="/guides"'), "Guides must be available in the responsive navigation.");
