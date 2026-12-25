@@ -179,13 +179,15 @@ try {
   assert.equal(await loginCard.getByRole("button", { name: "Create an account" }).count(), 0, "The standalone login page must not expose registration while the launch gate is closed.");
   await loginCard.getByLabel("Email address").waitFor({ state: "visible" });
 
-  for (const route of ["/problems/clinic-intake-triage", "/demos/casechronicle", "/societies", "/sprint", "/guides", "/projects/casechronicle"]) {
+  for (const route of ["/problems/clinic-intake-triage", "/demos/casechronicle", "/societies", "/sprint", "/guides", "/projects/casechronicle", "/build", "/templates"]) {
     for (const width of [360, 390]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(origin + route, { waitUntil: "domcontentloaded" });
       await page.locator("main h1").first().waitFor({ state: "visible" });
       if (route === "/societies") await page.getByRole("link", { name: "Download the one-page proposal" }).waitFor({ state: "visible" });
       if (route === "/problems/clinic-intake-triage") await page.getByText("New account registration is paused; existing members can still register interest.", { exact: false }).waitFor({ state: "visible" });
+      if (route === "/build") await page.getByRole("link", { name: /No API key\? Prepare a problem brief instead/ }).waitFor({ state: "visible" });
+      if (route === "/templates") await page.getByRole("link", { name: "Prepare a problem brief" }).waitFor({ state: "visible" });
       const audit = await page.evaluate(() => ({
         h1Count: document.querySelectorAll("main h1").length,
         missingAlt: [...document.images].filter(image => !image.hasAttribute("alt")).map(image => image.src),
@@ -206,7 +208,7 @@ try {
   const primaryTargets = await page.locator(".site-nav-menu, .site-nav-cta, .site-nav-account, a.public-button, button.public-button").evaluateAll(elements => elements.map(element => ({ label: element.textContent?.trim() || element.getAttribute("aria-label") || "unnamed", height: Math.round(element.getBoundingClientRect().height) })).filter(item => item.height > 0 && item.height < 44));
   assert.equal(primaryTargets.length, 0, `Primary interactive targets should be at least 44px high: ${JSON.stringify(primaryTargets)}`);
 
-  console.log("Mobile navigation, registration-gate, six public journeys, alt text, overflow, primary tap targets and form validation checks passed.");
+  console.log("Mobile navigation, registration-gate, eight public journeys, alt text, overflow, primary tap targets and form validation checks passed.");
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");
