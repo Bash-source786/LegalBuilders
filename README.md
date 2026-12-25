@@ -11,7 +11,7 @@ It is designed for legal practitioners, students and researchers, legal technolo
 - **Community:** an honest founding-cohort page for early-career legal people and builders. Discussion and member-directory features are not currently presented as live activity.
 - **Guides and Demo archive:** practical field guides and an empty-but-honest archive ready for the first approved Demo Friday write-up.
 - **Studio:** create and manage project files, edit code, preview supported static web projects, import/export text files and save projects to an account.
-- **AI builder:** generate a first legal-technology prototype using a supported external AI provider. The user supplies their own provider API key and model ID. Provider charges may apply; Precedent does not supply or pay for model usage.
+- **Project Studio:** create and manage project files manually, edit code, preview supported static web projects, import/export text files and save projects to an account. No AI provider, API key or paid generation service is used.
 - **CaseChronicle:** a private, single-account chronology workspace with source references, verification status and CSV export. It does not ingest documents or support shared matter access.
 
 ## Account and access
@@ -26,13 +26,13 @@ It is designed for legal practitioners, students and researchers, legal technolo
 
 Precedent is deliberately focused on law and the legal world: legal practice, legal technology, legal research, legal education, legal operations, legal design and access to justice. The AI generation instructions are scoped to this area; generated output still requires human review.
 
-Use synthetic data by default. Never submit privileged, confidential, client-identifiable or other sensitive case material to public pages or the AI builder. Generated content and prototypes are educational starting points, not legal advice. Verify every legal authority, calculation, source and output with a qualified human before relying on it.
+Use synthetic data by default. Never submit privileged, confidential, client-identifiable or other sensitive case material to public pages or prototypes. Projects are educational starting points, not legal advice. Verify every legal authority, calculation and source with a qualified human before relying on it.
 
 ## Important current limitations
 
 - CaseChronicle is single-owner only. Shared matter access, document ingestion and automated extraction are not implemented.
 - Studio provides a browser editor and supported static preview. It does not run arbitrary Node.js, Python or server-side projects.
-- AI-generated files must be reviewed before use. The AI builder requires a user's own provider key and may incur third-party charges.
+- Studio is a manual file editor and sandboxed static preview. It does not generate code or connect to AI providers.
 - Founding briefs and worked examples are synthetic and have not been independently validated by clinics, firms or problem owners.
 - The Sprint has no confirmed dates or open applications. The authenticated Sprint interest list is live; new entries can trigger a founder email alert when the Brevo sender and notification variables are configured.
 - The Community and Sprint pages include a separate, explicit newsletter opt-in. Newsletter enrollment uses Brevo double opt-in; the feature remains unavailable until the account, list, DOI template and Railway environment variables are configured. This is not a formal Sprint application or confirmed place.
