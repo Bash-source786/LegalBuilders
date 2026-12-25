@@ -20,8 +20,6 @@ jobs:
           import { readFileSync } from "node:fs";
           const read = (path) => readFileSync(path, "utf8");
           const assert = (condition, message) => { if (!condition) throw new Error(message); };
-          const aiRoute = read("app/api/ai/code/route.ts");
-          assert(aiRoute.includes("prompt.length > 7_000") && aiRoute.includes("fileBytes>450000") && aiRoute.includes("parseGeneratedStudioFiles") && aiRoute.includes("containsLikelySecret") && !aiRoute.includes("slice(0,12000)"), "Studio AI must receive bounded, secret-screened project context and return validated files.");
           const packageJson = JSON.parse(read("package.json"));
           assert(packageJson.engines?.node === "22.x", "The project must target Node.js 22 or later.");
           const logo = read("public/precedent-logo.svg");
@@ -43,7 +41,9 @@ jobs:
           assert(publicCss.includes(':root[data-theme="dark"] .site-nav-brand img') && publicCss.includes('.law-login-card > img'), "Brand assets need readable dark-theme styling.");
           assert(studio.includes("browserBackupAvailable") && studio.includes("Browser backup is unavailable on this device."), "Studio account saving must continue when browser storage is unavailable.");
           assert(studio.includes('sandbox="allow-scripts"') && studio.includes("Content-Security-Policy") && studio.includes("connect-src 'none'"), "Studio preview must remain sandboxed and block external network access.");
-          assert(!/OPENAI_API_KEY|OPENAI_MODEL|gpt-6-luna|Lawcraft/.test(env), "Obsolete AI environment configuration remains.");
+          assert(!/OPENAI_API_KEY|ANTHROPIC_API_KEY|GEMINI_API_KEY|OPENROUTER_API_KEY/.test(env), "AI provider configuration must not be present.");
+          assert(!studio.includes("/api/ai/") && !studio.includes("Build with your AI") && !read("app/build/page.tsx").includes("/api/ai/"), "The product must not expose AI generation.");
+          assert(read("app/build/page.tsx").includes("redirect(\"/studio\")"), "The legacy builder route must redirect to manual Studio.");
           const home = read("app/home-client.tsx");
           const homeRoute = read("app/page.tsx");
           assert(homeRoute.includes('import HomeClient from "./home-client"') && !homeRoute.includes('"use client"'), "Homepage route must keep the interactive client isolated behind a server component.");
