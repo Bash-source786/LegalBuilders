@@ -8,18 +8,18 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [x] Local migration history matches all 33 timestamped migrations applied to the production Supabase project, with no missing or extra applied versions.
 - [x] Applied the Sprint notification claims, least-privilege grants and Studio project-limit migrations to production; verified all 33 migration versions are present.\n- [ ] Complete signed-in regression journeys for Sprint notification handling, profile privacy and the 20-project Studio limit.
 - [ ] Supabase Security Advisor reviewed; every warning has an owner and disposition.
-- [ ] No service-role key, AI provider key or other secret is committed to the repository or exposed in client bundles.
+- [ ] No service-role key or other secret is committed to the repository or exposed in client bundles; no AI provider integration or API route exists.
 
 ## Logged-out desktop checks
 
 - [ ] Open the homepage. The first and strongest action is Post a problem.
 - [ ] Browse problems without signing in; confirm the twelve founding briefs are labelled as seed content.
-- [ ] Open a seed brief. Confirm the AI builder is secondary and explicitly optional.
+- [ ] Open a seed brief. Confirm the manual Project Studio link is available.
 - [ ] Click I have this problem and I'll build this while logged out. Confirm the email-link sign-in route returns to the same brief and records the chosen interest after authentication.
 - [ ] Confirm public interest counts show real positive totals only; no zero counters or names/emails appear.
 - [ ] Open the Community page. Confirm it is a founding-cohort information page, not empty discussions/members tabs.
 - [ ] Open the Sprint page. Confirm dates, venue and applications are explicitly unconfirmed, while the interest list is available.
-- [ ] Open the Builder. Confirm the no-API-key escape hatch points to Post a problem.
+- [ ] Open Project Studio. Confirm manual editing, preview, import and export work without API keys or paid services.
 - [ ] Open CaseChronicle from its project page, then use the return link to reach the originating problem.
 - [ ] Search for NDA. Confirm results match the whole word and do not match unrelated substrings such as bundle.
 - [ ] Open a made-up URL. Confirm the 404 page offers search and Post a problem.
