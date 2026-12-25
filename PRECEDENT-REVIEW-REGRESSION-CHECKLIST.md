@@ -8,7 +8,7 @@ Run after every production deployment. Record pass/fail and the tested device/br
 - [ ] GitHub Actions CI passes: dependency install, audit, TypeScript check and production build.
 - [ ] CI also verifies the generated social-preview image route, profile-aware authorship links and Guides navigation.
 - [x] Local migration history matches all 30 timestamped migrations applied to the production Supabase project, with no missing or extra applied versions.
-- [ ] Review and explicitly apply the three pending migrations for Sprint notification claims, least-privilege grants and the Studio project limit; then verify the production schema and feature journeys.
+- [x] Applied the Sprint notification claims, least-privilege grants and Studio project-limit migrations to production; verified all 33 migration versions are present.\n- [ ] Complete signed-in regression journeys for Sprint notification handling, profile privacy and the 20-project Studio limit.
 - [ ] Supabase Security Advisor reviewed; every warning has an owner and disposition.
 - [ ] No service-role key, AI provider key or other secret is committed to the repository or exposed in client bundles.
 
