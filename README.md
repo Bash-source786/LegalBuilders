@@ -9,7 +9,7 @@ It is designed for legal practitioners, students and researchers, legal technolo
 - **Problems:** browse twelve founding legal problem briefs, publish a community problem, and register whether you have a problem or want to build. Founding briefs are starting points, not commissioned work or evidence of verified demand.
 - **Projects:** browse five worked examples built with synthetic data, discover public member projects and publish a project linked to a legal problem.
 - **Community:** an honest founding-cohort page for early-career legal people and builders. Discussion and member-directory features are not currently presented as live activity.
-- **Guides and Demo archive:** practical field guides and an empty-but-honest archive ready for the first approved Demo Friday write-up.
+- **Guides and Demo archive:** three practical field guides and a clearly labelled synthetic CaseChronicle founding walkthrough. No live Demo Friday session or date is claimed until one has actually happened.
 - **Studio:** create and manage project files, edit code, preview supported static web projects, import/export text files and save projects to an account.
 - **AI builder:** generate a first legal-technology prototype using a supported external AI provider. The user supplies their own provider API key and model ID. Provider charges may apply; Precedent does not supply or pay for model usage.
 - **CaseChronicle:** a private, single-account chronology workspace with source references, verification status and CSV export. It does not ingest documents or support shared matter access.
