@@ -2,10 +2,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import ShareActions from "@/components/share-actions";
 
-export const metadata = {
-  title: "For mentors and reviewers | Precedent",
-  description: "A small, clearly scoped way to review a legal technology prototype or give feedback at a Precedent demo session."
-};
+export const metadata={title:"For mentors and reviewers | Precedent",description:"A small, clearly scoped way to review a legal technology prototype or give feedback at a Precedent demo session.",alternates:{canonical:"/mentors"},openGraph:{type:"website",title:"For mentors and reviewers | Precedent",description:"A small, clearly scoped way to review a legal technology prototype or give feedback at a Precedent demo session.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"For mentors and reviewers | Precedent",description:"A small, clearly scoped way to review a legal technology prototype or give feedback at a Precedent demo session.",images:["/opengraph-image"]}};
 
 export default function MentorsPage() {
   return <main className="public-page">
