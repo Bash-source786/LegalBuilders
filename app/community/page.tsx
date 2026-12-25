@@ -4,9 +4,9 @@ import {seedProblems,workedExamples} from "@/lib/seed-content";
 import SprintInterestForm from "@/components/sprint-interest-form";
 import NewsletterSignup from "@/components/newsletter-signup";
 
-export const metadata={title:"Founding cohort | Precedent",description:"Explore the proposed Precedent founding cohort. Applications are not open and dates are not confirmed.",alternates:{canonical:"/community"},openGraph:{type:"website",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:["/opengraph-image"]}};
+export const metadata={title:"Founding cohort | Precedent",description:"Explore the proposed Precedent founding cohort. Applications are not open and dates are not confirmed.",alternates:{canonical:"/community"},openGraph:{type:"website",title:"Founding cohort | Precedent",description:"Explore the proposed Precedent founding cohort. Applications are not open and dates are not confirmed.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Founding cohort | Precedent",description:"Explore the proposed Precedent founding cohort. Applications are not open and dates are not confirmed.",images:["/opengraph-image"]}};
 
-export default function CommunityPage(){
+export default function CommunityPage(){const registrationEnabled=process.env.NEXT_PUBLIC_REGISTRATION_ENABLED==="true";
  return <main className="public-page">
   <SiteNav/>
   <p className="public-kicker">PRECEDENT / FOUNDING COHORT</p>
