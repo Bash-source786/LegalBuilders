@@ -488,3 +488,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .precedent-nav-group>a[href="/casechronicle"],
   .precedent-nav-group>a[href="/build"]{display:none}
 }
+
+
+/* Clear first-visit paths: four plain-English ways to use Precedent. */
+.precedent-start-section{padding:54px 0 66px;border-bottom:1px solid var(--border)}
+.precedent-start-heading{max-width:720px;margin-bottom:25px}
+.precedent-start-heading h2{font:500 clamp(30px,4vw,45px)/1.08 'Source Serif 4',Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+.precedent-start-heading p{font-size:13px;line-height:1.75;color:var(--muted);margin:0}
+.precedent-start-section .precedent-intro-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;border:0}
+.precedent-start-section .precedent-intro-strip article{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0;padding:19px 17px 17px;border:1px solid var(--border);background:var(--paper);border-radius:4px}
+.precedent-step{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--green)}
+.precedent-start-section .precedent-intro-strip b{font:500 19px/1.2 'Source Serif 4',Georgia,serif}
+.precedent-start-section .precedent-intro-strip p{font-size:12px;line-height:1.7;color:var(--muted);margin:0;flex:1}
+.precedent-start-section .precedent-intro-strip a{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:11px;font-weight:650;text-decoration:none;margin-top:3px}
+.precedent-start-section .precedent-intro-strip a:hover{text-decoration:underline}
+.precedent-start-section .precedent-intro-strip a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:900px){.precedent-start-section .precedent-intro-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.precedent-start-section{padding:40px 0 48px}.precedent-start-heading h2{font-size:34px}.precedent-start-section .precedent-intro-strip{grid-template-columns:1fr;gap:10px}.precedent-start-section .precedent-intro-strip article{padding:18px}}
