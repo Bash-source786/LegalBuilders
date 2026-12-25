@@ -24,7 +24,7 @@ export default function SocietiesPage() {
     <section className="public-warning"><b>Safety and scope.</b> Precedent uses synthetic examples only. No client, confidential, privileged or identifiable matter information should be shared. The community is intended for adults aged 18+. A named adult moderator and safeguarding arrangements must be confirmed before any public recruitment or event is arranged. A build night is educational, not legal advice.</section>
     <h2>Interested in hosting one?</h2>
     <p>Send the society name, the type of members you represent and a couple of possible dates through the contact page. Nothing is booked until details are agreed directly.</p>
-    <div className="public-actions"><Link className="public-button" href="/contact">Discuss a build night</Link><Link className="public-button secondary" href="/templates">View the templates</Link><Link className="public-button secondary" href="/responsible-building">Responsible Building</Link></div>
+    <div className="public-actions"><Link className="public-button" href="/contact">Discuss a build night</Link><a className="public-button secondary" href="/launch-assets/society-build-night-one-pager.md" download>Download the one-page proposal</a><Link className="public-button secondary" href="/templates">View the templates</Link><Link className="public-button secondary" href="/responsible-building">Responsible Building</Link></div>
     <ShareActions />
   </main>;
 }
