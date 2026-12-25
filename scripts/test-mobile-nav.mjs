@@ -175,7 +175,7 @@ try {
   await page.goto(origin + "/login", { waitUntil: "domcontentloaded" });
   const loginCard = page.locator(".law-login-card");
   await loginCard.waitFor({ state: "visible" });
-  await loginCard.getByText("New account registration is paused while the legal operator, safeguarding arrangements and final legal notices are confirmed. Existing members can still sign in. Public pages remain open to browse.", { exact: true }).waitFor({ state: "visible" });
+  await loginCard.getByText("New account registration is currently paused. Existing members can still sign in, and public pages remain open to browse.", { exact: true }).waitFor({ state: "visible" });
   assert.equal(await loginCard.getByRole("button", { name: "Create an account" }).count(), 0, "The standalone login page must not expose registration while the launch gate is closed.");
   await loginCard.getByLabel("Email address").waitFor({ state: "visible" });
 
