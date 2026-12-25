@@ -121,7 +121,7 @@ try {
   await publicMenu.click();
   const publicNav = page.locator("#precedent-site-nav-links");
   await publicNav.waitFor({ state: "visible" });
-  for (const label of ["Problems", "Projects", "Sprint", "Community", "About", "Guides"]) {
+  for (const label of ["Problems", "Projects", "Guides", "Societies", "Mentors", "Sprint", "About"]) {
     await publicNav.getByRole("link", { name: label, exact: true }).waitFor({ state: "visible" });
   }
   await page.keyboard.press("Escape");
@@ -179,7 +179,29 @@ try {
   assert.equal(await loginCard.getByRole("button", { name: "Create an account" }).count(), 0, "The standalone login page must not expose registration while the launch gate is closed.");
   await loginCard.getByLabel("Email address").waitFor({ state: "visible" });
 
-  console.log("390px navigation, registration-gate, public submission validation/recovery, builder limits and API-key storage checks passed.");
+  for (const route of ["/problems/clinic-intake-triage", "/demos/casechronicle", "/societies", "/sprint", "/guides", "/projects/casechronicle"]) {
+    await page.goto(origin + route, { waitUntil: "domcontentloaded" });
+    await page.locator("main h1").first().waitFor({ state: "visible" });
+    const audit = await page.evaluate(() => ({
+      h1Count: document.querySelectorAll("main h1").length,
+      missingAlt: [...document.images].filter(image => !image.hasAttribute("alt")).map(image => image.src),
+      horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      firstHeading: document.querySelector("main h1")?.textContent?.trim() || ""
+    }));
+    assert.equal(audit.h1Count, 1, `${route} must have exactly one main heading.`);
+    assert.equal(audit.missingAlt.length, 0, `${route} contains images without an alt attribute: ${audit.missingAlt.join(", ")}`);
+    assert.equal(audit.horizontalOverflow, false, `${route} overflows horizontally at 390px.`);
+  }
+
+  await page.goto(origin + "/sprint", { waitUntil: "domcontentloaded" });
+  await page.getByText("Newsletter subscriptions are temporarily paused while we finish the secure confirmation setup. The first issue will be announced here.", { exact: true }).waitFor({ state: "visible" });
+  await page.getByText("New account registration is paused. Sign in to an existing 18+ account to register interest.", { exact: false }).waitFor({ state: "visible" });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const primaryTargets = await page.locator(".site-nav-menu, .site-nav-cta, .site-nav-account, a.public-button, button.public-button").evaluateAll(elements => elements.map(element => ({ label: element.textContent?.trim() || element.getAttribute("aria-label") || "unnamed", height: Math.round(element.getBoundingClientRect().height) })).filter(item => item.height > 0 && item.height < 44));
+  assert.equal(primaryTargets.length, 0, `Primary interactive targets should be at least 44px high: ${JSON.stringify(primaryTargets)}`);
+
+  console.log("Mobile navigation, registration-gate, six public journeys, alt text, overflow, primary tap targets and form validation checks passed.");
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");
