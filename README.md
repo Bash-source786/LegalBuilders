@@ -65,7 +65,7 @@ Never expose a Supabase service-role or secret key in browser code.
 
 ## Database changes
 
-Database migrations are tracked in `supabase/migrations`. The directory preserves the exact 30 timestamped migrations already applied to the production Supabase project. Three additional pending migrations are ordered after the latest applied version and must be reviewed and explicitly deployed before their database-backed features are treated as live.
+Database migrations are tracked in `supabase/migrations`. The directory preserves the exact 33 timestamped migrations applied to the production Supabase project. Local and production migration histories are aligned, with no pending migrations.
 
 ## Review and release documents
 
