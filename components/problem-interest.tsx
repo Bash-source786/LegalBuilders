@@ -3,6 +3,7 @@ import {useCallback,useEffect,useState} from "react";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 type InterestType="have_problem"|"will_build";
 type Counts={have_problem:number;will_build:number};
+const registrationEnabled=process.env.NEXT_PUBLIC_REGISTRATION_ENABLED==="true";
 export default function ProblemInterest({problemKey}:{problemKey:string}){
  const [counts,setCounts]=useState<Counts|null>(null);
  const [busy,setBusy]=useState<InterestType|null>(null);
@@ -43,7 +44,7 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
  },[loadCounts,registerInterest]);
  return <section className="public-panel" aria-label="Register interest in this problem">
   <h2>Help move this problem forward.</h2>
-  <p>Register whether you have experienced this problem or would like to build a solution. Sign in with an email link to record your interest.</p>
+  <p>Register whether you have experienced this problem or would like to build a solution. Sign in with an email link to record your interest. {registrationEnabled?"New members can create an account.":"New account registration is paused; existing members can still register interest."}</p>
   <div className="public-actions">
    <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts&&counts.have_problem>0?" · "+counts.have_problem+" have this problem":""}</button>
    <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts&&counts.will_build>0?" · "+counts.will_build+" want to build":""}</button>
