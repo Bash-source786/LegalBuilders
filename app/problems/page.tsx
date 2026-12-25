@@ -3,7 +3,7 @@ import type {Metadata} from "next";
 import {seedProblems} from "@/lib/seed-content";
 import {createSupabaseServerClient} from "@/lib/supabase-server";
 import SiteNav from "@/components/site-nav";
-export const metadata:Metadata={title:"Problems | Precedent",description:"Explore legal-work problems and founding briefs seeking real-world validation.",alternates:{canonical:"/problems"}};
+export const metadata:Metadata={title:"Problems | Precedent",description:"Explore legal-work problems and founding briefs seeking real-world validation.",alternates:{canonical:"/problems"},openGraph:{type:"website",title:"Problems | Precedent",description:"Explore legal-work problems and founding briefs seeking real-world validation.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Problems | Precedent",description:"Explore legal-work problems and founding briefs seeking real-world validation.",images:["/opengraph-image"]}};
 export const dynamic="force-dynamic";
 type Filter="all"|"seed"|"community";
 export default async function Problems({searchParams}:{searchParams:Promise<{type?:string}>}){
