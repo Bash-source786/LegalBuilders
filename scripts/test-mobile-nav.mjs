@@ -195,6 +195,7 @@ try {
 
   await page.goto(origin + "/sprint", { waitUntil: "domcontentloaded" });
   await page.getByText("Newsletter subscriptions are temporarily paused while we finish the secure confirmation setup. The first issue will be announced here.", { exact: true }).waitFor({ state: "visible" });
+  await page.goto(origin + "/sprint?waitlist=1", { waitUntil: "domcontentloaded" });
   await page.getByText("New account registration is paused. Sign in to an existing 18+ account to register interest.", { exact: false }).waitFor({ state: "visible" });
 
   await page.setViewportSize({ width: 390, height: 844 });
