@@ -10,8 +10,8 @@ This map describes the repository and connected Supabase project as inspected fo
 - Public founder attribution: Bashir Bajwa.
 - Public contact route: LinkedIn profile linked from the Contact page.
 - Legal operator entity, registered/service address, formal privacy contact and complaints contact: **not confirmed**.
-- Minimum account age when registration is open: 18+. New registration is now closed by default through `NEXT_PUBLIC_REGISTRATION_ENABLED=false`; the login page allows existing members to sign in but does not offer new account creation. Keep the flag false until the legal operator, safeguarding arrangements and final Terms/Privacy notices are confirmed and reviewed.
-- If registration is later enabled, the signup flow requires an 18+ and Terms/Privacy acknowledgement; the current draft version and acknowledgement timestamp are stored in Supabase Auth user metadata, and the database trigger rejects new accounts without the required metadata. The age attestation is a self-declaration, not independent identity or age verification.
+- Minimum account age when registration is open: 18+. New registration is closed by default in Railway (`NEXT_PUBLIC_REGISTRATION_ENABLED=false`) and in Supabase (`public.platform_settings.registration_enabled=false`). A BEFORE INSERT trigger on `auth.users` blocks direct Auth API sign-ups; existing members can still sign in. Keep the flag false until the legal operator, safeguarding arrangements and final Terms/Privacy notices are confirmed and reviewed.
+- If registration is later enabled, the signup flow requires an 18+ and Terms/Privacy acknowledgement; the current draft version and acknowledgement timestamp are stored in Supabase Auth user metadata, and the database trigger rejects new accounts without the required metadata. The age attestation is a self-declaration, not independent identity or age verification. A separate migration now sets `profiles.is_public` to `false` for new rows; existing members’ visibility choices are preserved.
 
 ## 2. Services and processors
 
@@ -36,7 +36,7 @@ Brevo integration code is committed. The connected Brevo account has an active P
 
 ### Profile records
 - Database profile fields include username, display name, headline, biography, location, skills and interests.
-- Profile rows are currently public by default, but a member-controlled visibility setting is implemented. Members can switch their profile to private at /profile; the RLS policy then restricts reads to the owner. Consider changing the database default to private before opening registration; existing visibility choices should not be changed without a separate migration and review.
+- New profile rows now default to private. Members can opt in to public visibility from /profile; the RLS policy restricts private profile reads to the owner. Existing members’ visibility choices were preserved by the migration.
 - The public profile page selects display name, username, headline, biography, skills and interests; the database also contains a location field, which is not selected by that page.
 
 ### Public problem submissions
