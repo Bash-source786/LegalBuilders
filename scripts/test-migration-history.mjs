@@ -49,6 +49,10 @@ for (const file of actual) {
   assert.ok(sql.trim().length > 0, `${file} must not be empty.`);
 }
 assert.equal(pending.length, 0, "No pending production migrations may remain.");
+
+const qualityChecklist = readFileSync("PRECEDENT-QUALITY-VERIFICATION.md", "utf8");
+assert.ok(qualityChecklist.includes(`All ${actual.length} local migration files are applied in production; no pending migrations remain.`), "The release checklist must match the current migration count.");
+assert.ok(!qualityChecklist.includes("\\n- [ ]"), "The release checklist must not contain a literal escaped newline between checklist items.");
 assert.ok(!actual.some(file => /^000[1-9]_/.test(file)), "Legacy untimestamped duplicate migrations must not return.");
 
 console.log("Precedent local migration history matches all 36 applied production migrations.");
