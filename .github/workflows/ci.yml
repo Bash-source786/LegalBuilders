@@ -87,7 +87,7 @@ jobs:
             assert(csv.includes("dataset_notice") && csv.includes("Fictional synthetic"), `${path} must carry its fictional-data warning inside the downloadable file.`);
           }
           assert(read("app/projects/[slug]/page.tsx").includes("Optional: open the builder (requires your own API key)"), "Project pages must keep the AI builder clearly optional.");
-          assert(problemDetail.includes('href={"/people/"+authorProfile.username}') && read("app/project/[id]/page.tsx").includes('href={"/people/"+ownerProfile.username}') && read("app/profile/page.tsx").includes('href={"/people/"+profile.username}') && read("app/people/[username]/page.tsx").includes("PUBLIC MEMBER PROFILE"), "Public problem/project authors and profile settings must use the playbook people profile route.");
+          assert(problemDetail.includes('href={"/people/"+authorProfile.username}') && read("app/project/[id]/project-client.tsx").includes('href={"/people/"+ownerProfile.username}') && read("app/profile/page.tsx").includes('href={"/people/"+profile.username}') && read("app/people/[username]/page.tsx").includes("PUBLIC MEMBER PROFILE"), "Public problem/project authors and profile settings must use the playbook people profile route.");
           const publicProfile = read("app/people/[username]/page.tsx");
           assert(publicProfile.includes("is_public") && publicProfile.includes("profile.is_public!==true"), "Private member profiles must not render publicly.");
           assert(caseDemo.includes("SYNTHETIC DEMO DATA") && caseDemo.includes("Back to the problem"), "CaseChronicle demo must remain labelled and linked to its originating problem.");
