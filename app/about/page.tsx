@@ -29,7 +29,7 @@ export default function About(){
     <p>Post a problem in plain English. Find people who want to help. Build and test a small tool using synthetic data. Share what worked, what failed and what a human must check. You do not need to know how to code to take part.</p>
 
     <h2>Founder</h2>
-    <p>I'm Bashir, 16, a UK student who hopes to become a lawyer. I'm interested in the systems people have to navigate, especially legal processes that can be difficult to understand at stressful moments. Precedent is my way of exploring how careful, human-reviewed technology and collaboration can make those systems clearer and more useful.</p>
+    <p>I'm Bashir, the founder of Precedent. I'm interested in the systems people have to navigate, especially legal processes that can be difficult to understand at stressful moments. Precedent is my way of exploring how careful, human-reviewed technology and collaboration can make those systems clearer and more useful.</p>
     <p>I also build BasePay, a separate financial-literacy project that helps young people understand how money works through private, game-like learning. The projects work in different areas, but share a design principle: explain complicated things in plain English, protect the people using them and be honest about limitations.</p>
     <p>Precedent's public starting library includes twelve founding legal problem briefs and five worked examples built with synthetic data. These are starting points for the community, not commissioned projects or proof of validated demand. Practitioners and problem-owners are invited to challenge, improve and adopt them.</p>
 
