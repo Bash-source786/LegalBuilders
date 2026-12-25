@@ -34,7 +34,7 @@ export default function Safeguarding(){
     <p>Use synthetic data only. Public problem posts are visible without signing in and are not pre-approved before publication.</p>
 
     <h2>How to report content</h2>
-    <p>Use the <b>Report this problem</b> or <b>Report this project</b> control on the relevant page. Reports are stored privately for moderation review. During this limited preview, the founder reviews the queue; there is no guaranteed response time or emergency response service.</p>
+    <p>Use the <b>Report this problem</b> or <b>Report this project</b> control on the relevant page. Reports are stored privately for moderation review. During this limited preview, the current platform administrator reviews the queue; there is no dedicated adult safeguarding lead, guaranteed response time or emergency response service.</p>
     <p>Do not repeat confidential or identifying information in a report. If you cannot sign in, use the <Link className="public-link" href="/contact">Contact page</Link> and send only the page URL and a short description. The current public contact route is LinkedIn; do not send sensitive information there.</p>
 
     <h2>Contact and boundaries</h2>
