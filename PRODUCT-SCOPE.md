@@ -11,7 +11,7 @@ Lawyers, trainees, paralegals, law students, researchers, legal technologists, d
 1. **Discover:** browse legal problem briefs, worked examples and public projects.
 2. **Describe:** publish a problem in plain English, with its users, frequency, current workaround, synthetic sample, definition of done and non-negotiable safeguards.
 3. **Collaborate:** discuss problems, discover members and propose contributions to public projects.
-4. **Build:** create a legal technology prototype with the AI builder or work directly in Studio.
+4. **Build:** create and refine a legal technology prototype manually in Studio.
 5. **Document:** publish the data used, known failure modes, evaluation, human checks and reuse licence.
 6. **Learn:** use templates, worked examples and the proposed Precedent Sprint format.
 
@@ -34,7 +34,7 @@ The platform is not a generic startup incubator, social network, jobs board, rec
 - Member profiles and founder moderation tools.
 - Passwordless Supabase authentication; new accounts are 18+ only.
 - Private Studio project storage, file editing, static preview, import and export.
-- AI-assisted legal project generation through user-supplied provider credentials.
+- Manual project editing, sandboxed static preview, import and export; no AI generation or external model provider.
 - CaseChronicle private chronology workspace with CSV export.
 - Responsible Building, Code of Conduct, About, Contact, Terms and Privacy pages.
 - Railway deployment and GitHub Actions checks.
@@ -43,7 +43,7 @@ The platform is not a generic startup incubator, social network, jobs board, rec
 
 - CaseChronicle is single-owner; no shared matters or document ingestion.
 - Studio previews supported static web files; it does not execute arbitrary backend projects.
-- AI output is a draft and must be reviewed; the user pays any external provider charges.
+- Studio does not generate code or call external AI providers.
 - Seed briefs and worked examples are synthetic and not proof of commissioned demand.
 - Terms and Privacy remain pre-launch drafts pending operator details and qualified review.
 - No independent penetration test, formal accessibility audit or full real-device certification has been completed.
