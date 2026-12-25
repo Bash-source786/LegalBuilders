@@ -37,10 +37,12 @@ const appliedRemote = [
   "20261224210000_secure_sprint_notification_claims.sql",
   "20261224210100_least_privilege_public_table_grants.sql",
   "20261224210200_limit_studio_projects_per_user.sql",
+  "20261225122632_close_registration_by_default.sql",
+  "20261225122734_new_profiles_private_by_default.sql",
 ].sort();
 const pending = [];
 
-assert.deepEqual(actual, [...appliedRemote, ...pending].sort(), "Local migrations must match all 33 applied production versions, with no pending or legacy duplicate migrations.");
+assert.deepEqual(actual, [...appliedRemote, ...pending].sort(), "Local migrations must match all 35 applied production versions, with no pending or legacy duplicate migrations.");
 for (const file of actual) {
   const sql = readFileSync(`${directory}/${file}`, "utf8");
   assert.ok(sql.trim().length > 0, `${file} must not be empty.`);
@@ -48,4 +50,4 @@ for (const file of actual) {
 assert.equal(pending.length, 0, "No pending production migrations may remain.");
 assert.ok(!actual.some(file => /^000[1-9]_/.test(file)), "Legacy untimestamped duplicate migrations must not return.");
 
-console.log("Precedent local migration history matches all 33 applied production migrations.");
+console.log("Precedent local migration history matches all 35 applied production migrations.");
