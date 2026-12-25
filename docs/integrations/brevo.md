@@ -4,20 +4,18 @@ Precedent uses Brevo for newsletter double-opt-in enrollment and transactional f
 
 ## Current account state
 
-- A Precedent sender is active in Brevo.
+- A Precedent sender is active in the connected Brevo account.
 - The existing default list, **Your first list** (ID 2), already contains a contact. Do not repurpose it for newsletter subscribers.
-- No transactional email templates are currently present in the account.
-- Create a dedicated list named **Precedent Newsletter** and a dedicated double-opt-in confirmation template before enabling signup.
-- The Brevo account connection used in ChatGPT does not provide the API key needed by the deployed application. Generate a private API key in Brevo and add it only as a Railway variable. Never paste it into GitHub or ChatGPT.
+- An existing double-opt-in template is present: **Precedent Newsletter — Confirm subscription** (template ID 1). It is currently inactive, has a Precedent sender assigned, and uses `{{ params.DOIurl }}` for the confirmation link. Review and activate this existing template only after explicit approval; do not create a duplicate.
+- A dedicated list named **Precedent Newsletter** does not yet exist. Create it separately from the default list.
+- The deployed Railway service does not currently have the Brevo API key or newsletter list/template/sender variables. Generate a private API key in Brevo and add it only as a Railway variable. Never paste it into GitHub or ChatGPT.
 
-## Create the Brevo assets
+## Prepare the Brevo assets
 
-1. In Brevo, create a contact list named `Precedent Newsletter` and record its numeric list ID.
-2. Create a transactional double-opt-in confirmation template named `Precedent Newsletter — Confirm subscription`.
-3. Use the active Precedent sender. Suggested subject: `Confirm your Precedent newsletter subscription`.
-4. The confirmation button must use Brevo's dynamic `{{ params.DOIurl }}` link. Explain that the person requested the weekly Precedent newsletter and must confirm before being subscribed.
-5. Save the template as active and record its numeric template ID.
-6. Generate a private Brevo API key with only the permissions required for contact management and transactional email. Keep it out of source control.
+1. Create a contact list named `Precedent Newsletter` and record its numeric list ID. Do not use the existing default list.
+2. Review existing template ID `1`, `Precedent Newsletter — Confirm subscription`. Its subject and dynamic `{{ params.DOIurl }}` links are already configured. Activate this existing template only after the user approves the exact change; do not create a duplicate.
+3. Confirm the active Precedent sender is selected and the subject remains `Confirm your Precedent newsletter subscription`.
+4. Generate a private Brevo API key with only the permissions required for contact management and transactional email. Keep it out of source control.
 
 ## Railway environment variables
 
@@ -32,7 +30,7 @@ Add these to Railway → Legal Builders project → `lb` service → production 
 - `PRECEDENT_SITE_URL`: `https://precedent.up.railway.app`.
 - `NEXT_PUBLIC_NEWSLETTER_ENABLED`: set to `true` only after all required values are present and the end-to-end test passes.
 
-The newsletter feature flag is intentionally off until the account setup is complete. After saving the variables, redeploy the service.
+The newsletter feature flag is intentionally off until the dedicated list and active template exist, all server-side variables are configured, and the end-to-end confirmation/unsubscribe/export checks pass. Keep it `false` during setup. After saving variables, redeploy the service; do not enable the public form until verification is complete.
 
 ## What the integration does
 
