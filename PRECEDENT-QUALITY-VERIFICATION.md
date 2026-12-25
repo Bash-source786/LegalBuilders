@@ -36,12 +36,11 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 - [ ] Verify database uniqueness/idempotency strategy before promising exactly-once submission. The client-side guard is not a substitute for a server-side idempotency key or database constraint.
 - [ ] Test mobile Safari and Android keyboard, viewport resizing, focus and scrolling.
 
-### Builder workflow
-- [ ] Missing key, model ID and short brief produce clear validation.
-- [ ] Oversized context files are rejected without losing the brief.
-- [ ] Provider timeout, rate limit, invalid key, malformed response and quota failure are understandable.
-- [ ] Confirm provider keys are not written to localStorage, sessionStorage, URLs, analytics or logs.
-- [ ] Confirm only generated files are stored in the Studio browser workspace and that storage failure is handled.
+### Manual Studio workflow
+- [ ] Create a project without an external provider, API key or paid service.
+- [ ] Edit HTML, CSS and JavaScript files, then confirm the isolated preview updates.
+- [ ] Import and export text files; verify unsafe paths, secrets, duplicate names and oversized projects are rejected.
+- [ ] Save, reload and restore a project using an account; confirm local editing and export still work when signed out or browser storage is unavailable.
 
 ### Accessibility
 - [ ] VoiceOver and at least one desktop screen reader pass.
