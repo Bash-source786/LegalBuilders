@@ -23,13 +23,13 @@ export default function CaseChronicleWalkthrough(){
     <p>A person is preparing a chronology of a fictional tenancy matter. Two synthetic notes describe the same inspection but give different dates.</p>
     <div className="public-grid">
       <article className="public-card">
-        <span className="public-meta">SOURCE A · FICTIONAL EMAIL</span>
+        <span className="public-meta">SOURCE C · FICTIONAL NOTE</span>
         <h3>6 February 2025</h3>
         <p>Synthetic note C records the inspection as having taken place on 6 February 2025.</p>
         <p className="public-meta">Reference: Synthetic note C</p>
       </article>
       <article className="public-card">
-        <span className="public-meta">SOURCE B · FICTIONAL ATTENDANCE NOTE</span>
+        <span className="public-meta">SOURCE D · FICTIONAL NOTE</span>
         <h3>7 February 2025</h3>
         <p>Synthetic note D records what appears to be the same inspection as having taken place on 7 February 2025.</p>
         <p className="public-meta">Reference: Synthetic note D</p>
