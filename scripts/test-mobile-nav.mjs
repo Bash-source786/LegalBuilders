@@ -182,6 +182,7 @@ try {
   for (const route of ["/problems/clinic-intake-triage", "/demos/casechronicle", "/societies", "/sprint", "/guides", "/projects/casechronicle"]) {
     await page.goto(origin + route, { waitUntil: "domcontentloaded" });
     await page.locator("main h1").first().waitFor({ state: "visible" });
+    if (route === "/societies") await page.getByRole("link", { name: "Download the one-page proposal" }).waitFor({ state: "visible" });
     const audit = await page.evaluate(() => ({
       h1Count: document.querySelectorAll("main h1").length,
       missingAlt: [...document.images].filter(image => !image.hasAttribute("alt")).map(image => image.src),
