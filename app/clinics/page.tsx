@@ -2,10 +2,7 @@ import Link from "next/link";
 import SiteNav from "@/components/site-nav";
 import ShareActions from "@/components/share-actions";
 
-export const metadata = {
-  title: "For legal clinics | Precedent",
-  description: "A supervisor-led way for legal clinics to describe an administrative workflow problem for a synthetic-data prototype."
-};
+export const metadata={title:"For legal clinics | Precedent",description:"A supervisor-led way for legal clinics to describe an administrative workflow problem for a synthetic-data prototype.",alternates:{canonical:"/clinics"},openGraph:{type:"website",title:"For legal clinics | Precedent",description:"A supervisor-led way for legal clinics to describe an administrative workflow problem for a synthetic-data prototype.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"For legal clinics | Precedent",description:"A supervisor-led way for legal clinics to describe an administrative workflow problem for a synthetic-data prototype.",images:["/opengraph-image"]}};
 
 export default function ClinicsPage() {
   return <main className="public-page">
