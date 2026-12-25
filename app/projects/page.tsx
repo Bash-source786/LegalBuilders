@@ -7,7 +7,9 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Projects and tools | Precedent",
   description: "Explore public community projects and worked examples showing how legal problems can become practical prototypes.",
-  alternates: { canonical: "/projects" }
+  alternates: { canonical: "/projects" },
+  openGraph: { type: "website", title: "Projects and tools | Precedent", description: "Explore public community projects and worked examples showing how legal problems can become practical prototypes.", images: [{ url: "/opengraph-image" }] },
+  twitter: { card: "summary_large_image", title: "Projects and tools | Precedent", description: "Explore public community projects and worked examples showing how legal problems can become practical prototypes.", images: ["/opengraph-image"] }
 };
 
 export default async function Projects() {
