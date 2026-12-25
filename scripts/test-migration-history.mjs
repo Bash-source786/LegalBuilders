@@ -34,19 +34,18 @@ const appliedRemote = [
   "20261222100304_fix_public_discussion_rls_permissions.sql",
   "20261223174606_consolidate_discussion_policies_and_lock_notification_rpcs.sql",
   "20261224014109_protect_comments_on_hidden_discussions.sql",
-].sort();
-const pending = [
   "20261224210000_secure_sprint_notification_claims.sql",
   "20261224210100_least_privilege_public_table_grants.sql",
   "20261224210200_limit_studio_projects_per_user.sql",
 ].sort();
+const pending = [];
 
-assert.deepEqual(actual, [...appliedRemote, ...pending].sort(), "Local migrations must include all 30 remote versions plus the three explicitly pending migrations, with no legacy duplicates.");
+assert.deepEqual(actual, [...appliedRemote, ...pending].sort(), "Local migrations must match all 33 applied production versions, with no pending or legacy duplicate migrations.");
 for (const file of actual) {
   const sql = readFileSync(`${directory}/${file}`, "utf8");
   assert.ok(sql.trim().length > 0, `${file} must not be empty.`);
 }
-assert.ok(pending.every(file => file.slice(0, 14) > "20261224014109"), "Pending migrations must sort after the latest applied remote migration.");
+assert.equal(pending.length, 0, "No pending production migrations may remain.");
 assert.ok(!actual.some(file => /^000[1-9]_/.test(file)), "Legacy untimestamped duplicate migrations must not return.");
 
-console.log("Precedent migration history is complete, ordered and free of legacy duplicates.");
+console.log("Precedent local migration history matches all 33 applied production migrations.");
