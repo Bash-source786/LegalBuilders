@@ -180,19 +180,21 @@ try {
   await loginCard.getByLabel("Email address").waitFor({ state: "visible" });
 
   for (const route of ["/problems/clinic-intake-triage", "/demos/casechronicle", "/societies", "/sprint", "/guides", "/projects/casechronicle"]) {
-    await page.goto(origin + route, { waitUntil: "domcontentloaded" });
-    await page.locator("main h1").first().waitFor({ state: "visible" });
-    if (route === "/societies") await page.getByRole("link", { name: "Download the one-page proposal" }).waitFor({ state: "visible" });
-    if (route === "/problems/clinic-intake-triage") await page.getByText("New account registration is paused; existing members can still register interest.", { exact: false }).waitFor({ state: "visible" });
-    const audit = await page.evaluate(() => ({
-      h1Count: document.querySelectorAll("main h1").length,
-      missingAlt: [...document.images].filter(image => !image.hasAttribute("alt")).map(image => image.src),
-      horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-      firstHeading: document.querySelector("main h1")?.textContent?.trim() || ""
-    }));
-    assert.equal(audit.h1Count, 1, `${route} must have exactly one main heading.`);
-    assert.equal(audit.missingAlt.length, 0, `${route} contains images without an alt attribute: ${audit.missingAlt.join(", ")}`);
-    assert.equal(audit.horizontalOverflow, false, `${route} overflows horizontally at 390px.`);
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(origin + route, { waitUntil: "domcontentloaded" });
+      await page.locator("main h1").first().waitFor({ state: "visible" });
+      if (route === "/societies") await page.getByRole("link", { name: "Download the one-page proposal" }).waitFor({ state: "visible" });
+      if (route === "/problems/clinic-intake-triage") await page.getByText("New account registration is paused; existing members can still register interest.", { exact: false }).waitFor({ state: "visible" });
+      const audit = await page.evaluate(() => ({
+        h1Count: document.querySelectorAll("main h1").length,
+        missingAlt: [...document.images].filter(image => !image.hasAttribute("alt")).map(image => image.src),
+        horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1
+      }));
+      assert.equal(audit.h1Count, 1, `${route} must have exactly one main heading.`);
+      assert.equal(audit.missingAlt.length, 0, `${route} contains images without an alt attribute: ${audit.missingAlt.join(", ")}`);
+      assert.equal(audit.horizontalOverflow, false, `${route} overflows horizontally at ${width}px.`);
+    }
   }
 
   await page.goto(origin + "/sprint", { waitUntil: "domcontentloaded" });
