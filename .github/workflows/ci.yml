@@ -95,7 +95,7 @@ jobs:
           const demoArchive = read("app/demos/page.tsx");
           const guideOne = read("app/guides/responsible-vibecoding/page.tsx");
           const guideThree = read("app/guides/spot-the-hallucination/page.tsx");
-          assert(demoArchive.includes("workedExamples.map") && demoArchive.includes("No Demo Friday sessions have been published yet"), "Demo archive must distinguish worked examples from actual sessions.");
+          assert(demoArchive.includes("workedExamples.map") && demoArchive.includes("No live Demo Friday sessions have taken place yet") && demoArchive.includes("/demos/casechronicle"), "Demo archive must distinguish the synthetic founding walkthrough from live sessions.");
           assert(guideOne.includes('href="/problems/new"') && guideOne.includes('href="/problems"') && guideThree.includes('href="/problems/new"') && guideThree.includes('href="/problems"'), "All starter guides must end with problem-first calls to action.");
           assert(read("docs/launch-assets/society-build-night-one-pager.md").includes("This is a proposal") && read("docs/launch-assets/four-week-linkedin-content-draft.md").includes("Status: drafts only"), "Launch outreach and content assets must remain honest drafts.");
 
