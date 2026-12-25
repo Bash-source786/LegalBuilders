@@ -6,7 +6,7 @@ import SiteFooter from "@/components/site-footer";
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://precedent.up.railway.app"),
+  metadataBase: new URL(process.env.PRECEDENT_SITE_URL || "https://precedent.up.railway.app"),
   title: "Precedent — A place to build what law needs next",
   description:
     "A problem-first legal-building community for law students, SQE candidates, trainees, paralegals, clinic volunteers and builders.",
