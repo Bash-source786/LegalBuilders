@@ -4,7 +4,7 @@ import {seedProblems,workedExamples} from "@/lib/seed-content";
 import SprintInterestForm from "@/components/sprint-interest-form";
 import NewsletterSignup from "@/components/newsletter-signup";
 
-export const metadata={title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort."};
+export const metadata={title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",alternates:{canonical:"/community"},openGraph:{type:"website",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:["/opengraph-image"]}};
 
 export default function CommunityPage(){
  return <main className="public-page">
