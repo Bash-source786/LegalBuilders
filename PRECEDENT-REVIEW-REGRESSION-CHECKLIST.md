@@ -13,6 +13,8 @@ Run after every production deployment. Record pass/fail and the tested device/br
 ## Logged-out desktop checks
 
 - [ ] Open the homepage. The first and strongest action is Post a problem.
+- [ ] Confirm new-account registration is paused by default: the login page has no create-account control, explains why registration is closed and still allows existing members to sign in.
+- [ ] Confirm public problems, projects and guides remain fully browseable without an account.
 - [ ] Browse problems without signing in; confirm the twelve founding briefs are labelled as seed content.
 - [ ] Open a seed brief. Confirm the AI builder is secondary and explicitly optional.
 - [ ] Click I have this problem and I'll build this while logged out. Confirm the email-link sign-in route returns to the same brief and records the chosen interest after authentication.
@@ -27,10 +29,12 @@ Run after every production deployment. Record pass/fail and the tested device/br
 
 ## Signed-in checks
 
-- [ ] For the current preview, create an account using the combined 18+ and draft Terms/Privacy acknowledgement; confirm the draft version and acknowledgement timestamp are stored, and the magic-link callback returns to the requested page.
-- [ ] After final Terms/Privacy are approved by a qualified solicitor, update the displayed documents and version, then require fresh explicit acceptance before unrestricted public registration.
+- [ ] Verify an existing account can still request a passwordless sign-in link and the magic-link callback returns to the requested page.
+- [ ] Do not test or enable new registration while `NEXT_PUBLIC_REGISTRATION_ENABLED=false`.
+- [ ] After the legal operator and safeguarding arrangements are confirmed and final Terms/Privacy are approved by a qualified solicitor, update the displayed documents and version, enable registration deliberately, and require fresh explicit acceptance before opening it.
 - [ ] Verify the configured email sender and Supabase redirect allowlist using a real test inbox before launch.
 - [ ] Check that the profile settings link appears in the navigation.
+- [ ] Review whether new profiles should default to private before registration opens; do not silently change existing members' visibility.
 - [ ] Switch profile visibility to private. Confirm the public profile route is unavailable to another signed-out browser while the owner can still view their own profile.
 - [ ] Switch the profile back to public and confirm the public profile route works.
 - [ ] Register Sprint interest with name, confirmed email, role, problem choice and explicit consent. Confirm the entry is saved; because Brevo is not configured, the UI must clearly report that the founder email alert was not sent.
