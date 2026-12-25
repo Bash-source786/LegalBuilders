@@ -4,7 +4,7 @@ import {seedProblems,workedExamples} from "@/lib/seed-content";
 import SprintInterestForm from "@/components/sprint-interest-form";
 import NewsletterSignup from "@/components/newsletter-signup";
 
-export const metadata={title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",alternates:{canonical:"/community"},openGraph:{type:"website",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:["/opengraph-image"]}};
+export const metadata={title:"Founding cohort | Precedent",description:"Explore the proposed Precedent founding cohort. Applications are not open and dates are not confirmed.",alternates:{canonical:"/community"},openGraph:{type:"website",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:[{url:"/opengraph-image"}]},twitter:{card:"summary_large_image",title:"Founding cohort | Precedent",description:"Join the early-career legal builders shaping Precedent's first problem-first cohort.",images:["/opengraph-image"]}};
 
 export default function CommunityPage(){
  return <main className="public-page">
@@ -28,9 +28,9 @@ export default function CommunityPage(){
   <h2>Five worked examples</h2>
   <div className="public-grid">{workedExamples.map(p=><article className="public-card" key={p.slug}><span className="public-meta">WORKED EXAMPLE · SYNTHETIC DATA</span><h2>{p.title}</h2><p>{p.what}</p><Link href={"/projects/"+p.slug}>Open example →</Link></article>)}</div>
   <h2>Practical guides</h2><p>Start with <Link className="public-link" href="/guides">the Precedent field guides</Link> on responsible building, writing testable briefs and checking AI-generated legal claims.</p><h2>Interested in taking part?</h2>
-  <p>Register your interest in the founding cohort below. The same form is available on the <Link className="public-link" href="/sprint">Sprint page</Link>. This is an expression of interest only, not an application or confirmed place; dates and places are not confirmed. Do not include confidential, privileged or client-identifiable information.</p>
+  <p>Register your interest in the founding cohort below. The same form is available on the <Link className="public-link" href="/sprint">Sprint page</Link>. This is an expression of interest only, not an application or confirmed place; dates and places are not confirmed. {registrationEnabled?"New members can create an account to register interest.":"New account registration is paused; only existing 18+ members can register interest."} Do not include confidential, privileged or client-identifiable information.</p>
   <SprintInterestForm returnTo="/community"/>
   <NewsletterSignup/>
-  <div className="public-actions"><Link className="public-button" href="/contact">Contact the founder</Link><Link className="public-button secondary" href="/problems/new">Post a problem</Link><Link className="public-button secondary" href="/sprint">Read the Sprint plan</Link></div>
+  <div className="public-actions"><Link className="public-button" href="/contact">Contact the founder</Link><Link className="public-button secondary" href={registrationEnabled?"/problems/new":"/guides/write-a-problem-brief"}>{registrationEnabled?"Post a problem":"Prepare a problem brief"}</Link><Link className="public-button secondary" href="/sprint">Read the Sprint plan</Link></div>
  </main>;
 }
