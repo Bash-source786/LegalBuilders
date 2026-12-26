@@ -166,7 +166,9 @@ try {
   await builderKey.fill("test-key-not-real");
   await builderModel.fill("test-model");
   await builderBrief.fill("A legal workflow tool for fictional case intake.");
-  assert.equal(await page.getByRole("button", { name: /Build my project/ }).isDisabled(), false, "A complete builder brief should enable the submit action.");
+  assert.equal(await page.getByRole("button", { name: /Build my project/ }).isDisabled(), true, "Builder must require external AI data-sharing acknowledgement.");
+  await page.getByRole("checkbox").check();
+  assert.equal(await page.getByRole("button", { name: /Build my project/ }).isDisabled(), false, "A complete builder brief with explicit provider data-sharing consent should enable the submit action.");
   const stored = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
   assert(!stored.includes("test-key-not-real"), "Provider API keys must not be persisted in browser storage.");
   await page.locator('input[type="file"]').setInputFiles({ name: "large.txt", mimeType: "text/plain", buffer: Buffer.alloc(300001) });
