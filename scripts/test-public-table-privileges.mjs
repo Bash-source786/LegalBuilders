@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const migration = readFileSync("supabase/migrations/20261224210100_least_privilege_public_table_grants.sql", "utf8").toLowerCase();
+const caseRlsHardening = readFileSync("supabase/migrations/20261226002733_harden_casechronicle_rls.sql", "utf8").toLowerCase();
+assert.match(caseRlsHardening, /alter table public\.case_matters force row level security/);
+assert.match(caseRlsHardening, /alter table public\.case_events force row level security/);
+assert.match(caseRlsHardening, /created_by = \(select auth\.uid\(\)\)/, "CaseChronicle event updates must remain bound to the authenticated creator.");
 const profilePage = readFileSync("app/people/[username]/page.tsx", "utf8");
 const legacyProfilePage = readFileSync("app/members/[username]/page.tsx", "utf8");
 const profileSettings = readFileSync("app/profile/page.tsx", "utf8");
