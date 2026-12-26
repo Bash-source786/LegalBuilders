@@ -4,10 +4,10 @@ import ShareActions from "@/components/share-actions";
 
 export const metadata={
   title:"Safeguarding and moderation | Precedent",
-  description:"Precedent's current limited-preview safeguarding status, reporting route and requirements before public recruitment or events.",
+  description:"Precedent's limited public-preview safeguarding status, reporting route and current account-registration restrictions.",
   alternates:{canonical:"/safeguarding"},
-  openGraph:{type:"website",title:"Safeguarding and moderation | Precedent",description:"Precedent's current limited-preview safeguarding status, reporting route and requirements before public recruitment or events.",images:[{url:"/opengraph-image"}]},
-  twitter:{card:"summary_large_image",title:"Safeguarding and moderation | Precedent",description:"Precedent's current limited-preview safeguarding status, reporting route and requirements before public recruitment or events.",images:["/opengraph-image"]}
+  openGraph:{type:"website",title:"Safeguarding and moderation | Precedent",description:"Precedent's limited public-preview safeguarding status, reporting route and current account-registration restrictions.",images:[{url:"/opengraph-image"}]},
+  twitter:{card:"summary_large_image",title:"Safeguarding and moderation | Precedent",description:"Precedent's limited public-preview safeguarding status, reporting route and current account-registration restrictions.",images:["/opengraph-image"]}
 };
 
 export default function Safeguarding(){
@@ -15,14 +15,14 @@ export default function Safeguarding(){
     <SiteNav/>
     <p className="public-kicker">SAFETY AND ACCOUNTABILITY</p>
     <h1>Safeguarding and moderation.</h1>
-    <p className="public-lede">Precedent is a limited public preview. Account registration is open to adults aged 18 and over. Wider recruitment, events and public applications remain on hold until the operating, data-protection and safeguarding arrangements are confirmed.</p>
+    <p className="public-lede">Precedent is a limited public preview. Public pages can be browsed without an account, but new account registration is currently paused. Wider recruitment, events and public applications are also on hold until the operating, data-protection and safeguarding arrangements are confirmed.</p>
 
     <section className="public-warning">
-      <b>Current status: limited preview.</b> Account registration is open to adults aged 18 and over only. No Sprint dates, public events or open applications are confirmed. A named adult safeguarding lead and the legal operating arrangements have not yet been confirmed publicly. Precedent will not present those arrangements as complete until they have been agreed and reviewed.
+      <b>Current status: public preview, registration paused.</b> Existing members can sign in. New accounts cannot currently be created. No Sprint dates, public events or open applications are confirmed. A named adult safeguarding lead, legal operating entity and formal privacy contact have not yet been confirmed publicly. Precedent will not present those arrangements as complete until they have genuinely been agreed and checked.
     </section>
 
     <h2>Who the platform is intended for</h2>
-    <p>Precedent is intended for adults aged 18 and over, and account creation requires an 18+ declaration. Under-18s cannot create accounts. Wider recruitment, events and public applications remain paused while the legal operator, data controller, adult safeguarding lead and final legal notices are confirmed. Public problems, guides and synthetic worked examples can be browsed without an account.</p>
+    <p>Precedent is designed for adults aged 18 and over. If registration reopens, account creation will remain restricted to adults aged 18 and over and will require an age declaration. That declaration is not independent age verification. Under-18s must not create accounts. Public problems, guides and synthetic worked examples can be browsed without signing in.</p>
 
     <h2>What must never be shared</h2>
     <ul>
@@ -34,8 +34,8 @@ export default function Safeguarding(){
     <p>Use synthetic data only. Public problem posts are visible without signing in and are not pre-approved before publication.</p>
 
     <h2>How to report content</h2>
-    <p>Use the <b>Report this problem</b> or <b>Report this project</b> control on the relevant page. Reports are stored privately for moderation review. During this limited preview, the current platform administrator reviews the queue; there is no dedicated adult safeguarding lead, guaranteed response time or emergency response service.</p>
-    <p>Do not repeat confidential or identifying information in a report. If you cannot sign in, use the <Link className="public-link" href="/contact">Contact page</Link> and send only the page URL and a short description. The current public contact route is LinkedIn; do not send sensitive information there.</p>
+    <p>Where available, use the <b>Report this problem</b> or <b>Report this project</b> control on the relevant page. Reports are stored privately for moderation review. During this limited preview, the current platform administrator reviews the queue; there is no dedicated adult safeguarding lead, guaranteed response time or emergency response service.</p>
+    <p>Do not repeat confidential or identifying information in a report. If you cannot use an in-product report control, use the <Link className="public-link" href="/contact">Contact page</Link> and send only the page URL and a short description. The current public contact route is LinkedIn; do not send sensitive information there.</p>
 
     <h2>Contact and boundaries</h2>
     <ul>
@@ -45,8 +45,8 @@ export default function Safeguarding(){
       <li>For immediate danger, contact the appropriate emergency service or safeguarding authority directly.</li>
     </ul>
 
-    <h2>Before wider recruitment and events</h2>
-    <p>Before wider recruitment, events or public applications begin, Precedent must confirm and publish a responsible adult operator and data controller, a named adult safeguarding lead, a monitored contact email, an under-18 handling process, moderation response expectations and the approved Terms and Privacy wording. These details will be added only after they are genuinely agreed.</p>
+    <h2>Before registration, recruitment or events reopen</h2>
+    <p>Precedent must confirm and publish a legally responsible adult operator and data controller, a named adult safeguarding lead, a monitored privacy and complaints contact, an under-18 handling process, moderation response expectations and final Terms and Privacy wording. Provider contracts, data locations, retention and deletion arrangements must also be checked. These details will be published only after they are genuinely agreed and verified.</p>
 
     <div className="public-actions">
       <Link className="public-button" href="/code-of-conduct">Read the Code of Conduct</Link>
