@@ -70,7 +70,7 @@ Brevo integration code is committed. The connected Brevo account has an active P
 ### CaseChronicle
 - Private matter records include title, reference, jurisdiction, matter type and notes.
 - Chronology events include event date, title, detail, source reference, page reference and verification status.
-- Case matter and event tables have row-level security policies that restrict reads and writes to the authenticated matter owner.
+- Case matter and event tables have row-level security policies that restrict reads and writes to the authenticated matter owner. The 26 December 2026 hardening migration also forces RLS on both tables and requires event updates to retain the authenticated creator identity as well as the matter-owner check.
 - The public CaseChronicle demo is static synthetic data and does not read private matter records.
 - The current public demo has filtering and CSV export. It is not an ingestion or automated evidence-extraction service.
 
@@ -88,6 +88,7 @@ Brevo integration code is committed. The connected Brevo account has an active P
 
 ### Optional AI builder / Studio AI
 - The user enters their own provider API key and model ID.
+- Before generation, the Builder and Studio require an explicit acknowledgement that the prompt and selected project-file context will be sent to the chosen external AI provider. Changing the provider, model, prompt or project files resets this acknowledgement; the API route also rejects requests without the consent flag.
 - The browser sends the key, prompt and selected project-file context to the Precedent Next.js API route. The route forwards the key in the provider-specific authentication header and sends the prompt/files to the chosen provider.
 - The inspected route does not write the key to the Precedent database or local storage. The key is held in the request flow and is not deliberately persisted by the application.
 - Hosting/provider infrastructure logs, request tracing and third-party provider retention are **not verified**. Do not promise that no infrastructure or provider logs exist.
