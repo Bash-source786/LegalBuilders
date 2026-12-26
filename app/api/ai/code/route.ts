@@ -90,6 +90,8 @@ export async function POST(request: Request) {
       return json("The request body is not valid.", 400);
     }
 
+    if (body.externalDataConsent !== true) return json("Confirm that you understand your prompt and project files will be sent to the selected external AI provider.", 400);
+
     const provider = body.provider;
     const apiKey = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
     const model = typeof body.model === "string" ? body.model.trim() : "";
