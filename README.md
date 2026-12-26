@@ -21,11 +21,11 @@ It is designed for legal practitioners, students and researchers, legal technolo
 - Existing members can sign in using passwordless email links through Supabase Auth; public problems, projects and guides remain browseable without an account.
 - Browsing public problems and projects does not require an account.
 - An account is required to publish, contribute and save private Studio projects.
-- Public projects and community posts are public. Private CaseChronicle matters and saved Studio projects are protected by owner-scoped database policies.
+- Public projects and community posts are public. Private CaseChronicle matters and saved Studio projects are protected by owner-scoped database policies. CaseChronicle's matter and event tables also enforce RLS, and the latest migration forces RLS and binds event updates to the authenticated creator and matter owner.
 
 ## Legal-domain scope and safeguards
 
-Precedent is deliberately focused on law and the legal world: legal practice, legal technology, legal research, legal education, legal operations, legal design and access to justice. The AI generation instructions are scoped to this area; generated output still requires human review.
+Precedent is deliberately focused on law and the legal world: legal practice, legal technology, legal research, legal education, legal operations, legal design and access to justice. The AI generation instructions are scoped to this area; generated output still requires human review. The AI builder and Studio require an explicit acknowledgement before sending prompts or selected project files to the user's chosen external AI provider; changing the submitted context resets that acknowledgement.
 
 Use synthetic data by default. Never submit privileged, confidential, client-identifiable or other sensitive case material to public pages or the AI builder. Generated content and prototypes are educational starting points, not legal advice. Verify every legal authority, calculation, source and output with a qualified human before relying on it.
 
@@ -67,7 +67,7 @@ Never expose a Supabase service-role or secret key in browser code.
 
 ## Database changes
 
-Database migrations are tracked in `supabase/migrations`. The directory preserves the exact 36 timestamped migrations applied to the production Supabase project. Local and production migration histories are aligned, with no pending migrations.
+Database migrations are tracked in `supabase/migrations`. The directory preserves the exact 37 timestamped migrations applied to the production Supabase project. Local and production migration histories are aligned, with no pending migrations.
 
 ## Review and release documents
 
