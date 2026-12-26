@@ -15,14 +15,14 @@ export default function Safeguarding(){
     <SiteNav/>
     <p className="public-kicker">SAFETY AND ACCOUNTABILITY</p>
     <h1>Safeguarding and moderation.</h1>
-    <p className="public-lede">Precedent is a limited public preview. This page describes what is in place now and what must be confirmed before wider recruitment, events or new account registration.</p>
+    <p className="public-lede">Precedent is a limited public preview. Account registration is open to adults aged 18 and over. Wider recruitment, events and public applications remain on hold until the operating, data-protection and safeguarding arrangements are confirmed.</p>
 
     <section className="public-warning">
-      <b>Current status: limited preview.</b> New account registration is paused. No Sprint dates, public events or open applications are confirmed. A named adult safeguarding lead and the legal operating arrangements have not yet been confirmed publicly. Precedent will not present those arrangements as complete until they have been agreed and reviewed.
+      <b>Current status: limited preview.</b> Account registration is open to adults aged 18 and over only. No Sprint dates, public events or open applications are confirmed. A named adult safeguarding lead and the legal operating arrangements have not yet been confirmed publicly. Precedent will not present those arrangements as complete until they have been agreed and reviewed.
     </section>
 
     <h2>Who the platform is intended for</h2>
-    <p>Precedent is intended for adults aged 18 and over. New account registration remains closed while the legal operator, data controller, adult safeguarding lead and final legal notices are confirmed. Public problems, guides and synthetic worked examples can be browsed without an account.</p>
+    <p>Precedent is intended for adults aged 18 and over, and account creation requires an 18+ declaration. Under-18s cannot create accounts. Wider recruitment, events and public applications remain paused while the legal operator, data controller, adult safeguarding lead and final legal notices are confirmed. Public problems, guides and synthetic worked examples can be browsed without an account.</p>
 
     <h2>What must never be shared</h2>
     <ul>
@@ -45,8 +45,8 @@ export default function Safeguarding(){
       <li>For immediate danger, contact the appropriate emergency service or safeguarding authority directly.</li>
     </ul>
 
-    <h2>Before the preview expands</h2>
-    <p>Before new registration, recruitment or events open, Precedent must confirm and publish a responsible adult operator and data controller, a named adult safeguarding lead, a monitored contact email, an under-18 handling process, moderation response expectations and final reviewed Terms and Privacy notices. These details will be added only after they are genuinely agreed.</p>
+    <h2>Before wider recruitment and events</h2>
+    <p>Before wider recruitment, events or public applications begin, Precedent must confirm and publish a responsible adult operator and data controller, a named adult safeguarding lead, a monitored contact email, an under-18 handling process, moderation response expectations and the approved Terms and Privacy wording. These details will be added only after they are genuinely agreed.</p>
 
     <div className="public-actions">
       <Link className="public-button" href="/code-of-conduct">Read the Code of Conduct</Link>
