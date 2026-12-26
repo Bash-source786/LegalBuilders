@@ -10,6 +10,7 @@ const registrationEnabled=process.env.NEXT_PUBLIC_REGISTRATION_ENABLED==="true";
 export default function BuildPage(){
  const [provider,setProvider]=useState<Provider>("openai"),[key,setKey]=useState(""),[model,setModel]=useState(defaults.openai),[idea,setIdea]=useState(""),[kind,setKind]=useState("Legal workflow"),[jurisdiction,setJurisdiction]=useState("United Kingdom"),[code,setCode]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false),[externalDataConsent,setExternalDataConsent]=useState(false);
  useEffect(()=>{const problem=new URLSearchParams(window.location.search).get("problem");if(problem)setIdea(problem)},[]);
+ useEffect(()=>{setExternalDataConsent(false)},[provider,model,idea,kind,jurisdiction,code]);
  async function submit(e:React.FormEvent){e.preventDefault();if(busy)return;if(!externalDataConsent){setError("Confirm that you understand your prompt and selected project context will be sent to the external AI provider.");return}if(!key.trim()||!model.trim()||idea.trim().length<20){setError("Add a provider key, model ID and a project brief of at least 20 characters.");return}setBusy(true);setError("");try{
   const context:ProjectFile[]=[{path:"README.md",content:"# Project\n\nCreated with Precedent.\n"}];
   if(code)context.push({path:"existing-context.txt",content:code});
