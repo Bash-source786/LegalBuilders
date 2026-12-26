@@ -21,7 +21,7 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 - [ ] \`npm run lint\`
 - [ ] \`npm run build\`
 - [x] All repository CI scripts pass, including request-security, public-table privilege, Studio validation, Sprint notification security, and mobile navigation tests.
-- [x] All 36 local migration files are applied in production; no pending migrations remain.
+- [x] All 37 local migration files are applied in production; no pending migrations remain.
 - [ ] Complete authenticated production regression journeys for the new Sprint notification, least-privilege and Studio limit controls.
 - [ ] Review the generated sitemap and robots output on the deployed host.
 - [ ] Confirm no secrets or user content are present in build logs.
@@ -38,6 +38,9 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 - [ ] Test mobile Safari and Android keyboard, viewport resizing, focus and scrolling.
 
 ### Builder workflow
+- [ ] External AI requests require an explicit acknowledgement that prompts and selected project files are sent to the chosen provider.
+- [ ] Changing the provider, prompt, model or project files resets the acknowledgement.
+- [ ] Confirm each provider's retention, training, region and contractual settings before permitting confidential legal material.
 - [ ] Missing key, model ID and short brief produce clear validation.
 - [ ] Oversized context files are rejected without losing the brief.
 - [ ] Provider timeout, rate limit, invalid key, malformed response and quota failure are understandable.
