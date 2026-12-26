@@ -49,5 +49,12 @@ assert.ok(readFileSync("app/api/studio/projects/route.ts", "utf8").includes("isJ
 assert.ok(readFileSync("app/api/studio/projects/[id]/route.ts", "utf8").includes("isJsonRequest"));
 assert.ok(readFileSync("app/api/studio/projects/[id]/versions/route.ts", "utf8").includes("isJsonRequest"));
 assert.ok(readFileSync("app/api/ai/code/route.ts", "utf8").includes("isJsonRequest"));
+const aiRoute = readFileSync("app/api/ai/code/route.ts", "utf8");
+const builder = readFileSync("app/build/page.tsx", "utf8");
+const studio = readFileSync("app/studio/page.tsx", "utf8");
+assert.ok(aiRoute.includes("body.externalDataConsent !== true"), "AI API must reject requests without explicit external-provider data-sharing consent.");
+assert.ok(builder.includes("externalDataConsent") && builder.includes("I understand that my prompt and selected project context are sent"), "Builder must explain external data transfer and require consent.");
+assert.ok(studio.includes("externalDataConsent") && studio.includes("I understand that my prompt and project files are sent"), "Studio must explain external data transfer and require consent.");
+assert.ok(builder.includes("setExternalDataConsent(false)") && studio.includes("setExternalDataConsent(false)"), "Changing AI inputs must invalidate prior consent.");
 
 process.stdout.write("Precedent authenticated API request-security tests passed.\n");
