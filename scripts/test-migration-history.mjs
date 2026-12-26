@@ -40,6 +40,7 @@ const appliedRemote = [
   "20261225122632_close_registration_by_default.sql",
   "20261225122734_new_profiles_private_by_default.sql",
   "20261225123112_grant_registration_gate_to_auth_admin.sql",
+  "20261226002733_harden_casechronicle_rls.sql",
 ].sort();
 const pending = [];
 
