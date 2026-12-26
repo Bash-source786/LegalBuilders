@@ -191,7 +191,7 @@ try {
       if (route === "/build") await page.getByRole("link", { name: /No API key\? Prepare a problem brief instead/ }).waitFor({ state: "visible" });
       if (route === "/templates") await page.getByRole("link", { name: "Prepare a problem brief" }).waitFor({ state: "visible" });
       if (route === "/community") await page.getByText("only existing 18+ members can register interest.", { exact: false }).waitFor({ state: "visible" });
-      if (route === "/safeguarding") await page.getByText("Current status: limited preview", { exact: false }).waitFor({ state: "visible" });
+      if (route === "/safeguarding") await page.getByText("Current status: public preview, registration paused.", { exact: false }).waitFor({ state: "visible" });
       if (route === "/about") await page.getByText("Why it exists", { exact: false }).waitFor({ state: "visible" });
       const audit = await page.evaluate(() => ({
         h1Count: document.querySelectorAll("main h1").length,
