@@ -30,7 +30,7 @@ export default function About(){
 
     <h2>Founder</h2>
     <p>I'm Bashir, the founder of Precedent. I hope to become a lawyer, and I'm interested in the systems people have to navigate, especially legal processes that can be difficult to understand at stressful moments. Precedent is my way of exploring how careful, human-reviewed technology and collaboration can make those systems clearer and more useful.</p>
-    <p>I also build BasePay, a separate financial-literacy project that helps young people understand how money works through private, game-like learning. The projects work in different areas, but share a design principle: explain complicated things in plain English, protect the people using them and be honest about limitations.</p>
+    <p>I also build BasePay, a gamified financial-literacy tool for ages 13–20. It uses simulated money and private progress only, with no public leaderboard. Precedent is the law side; BasePay is the money side. Both are about helping people navigate systems that should be clearer and fairer.</p>
     <p>Precedent's public starting library includes twelve founding legal problem briefs and five worked examples built with synthetic data. These are starting points for the community, not commissioned projects or proof of validated demand. Practitioners and problem-owners are invited to challenge, improve and adopt them.</p>
 
     <section className="public-warning">

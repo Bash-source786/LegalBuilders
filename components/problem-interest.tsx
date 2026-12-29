@@ -45,10 +45,10 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
  return <section className="public-panel" aria-label="Register interest in this problem">
   <h2>Help move this problem forward.</h2>
   <p>Register whether you have experienced this problem or would like to build a solution. Sign in with an email link to record your interest. {registrationEnabled?"New members can create an account.":"New account registration is paused; existing members can still register interest."}</p>
-  <div className="public-actions">
+  {registrationEnabled?<div className="public-actions">
    <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts&&counts.have_problem>0?" · "+counts.have_problem+" have this problem":""}</button>
    <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts&&counts.will_build>0?" · "+counts.will_build+" want to build":""}</button>
-  </div>
+  </div>:<p className="public-status" role="status">Interest registration is paused during the public preview. Browse this brief freely; no account or application is needed to read it.</p>}
   {counts&&counts.have_problem===0&&<p className="public-meta">Be the first to register as someone with this problem.</p>}{counts&&counts.will_build===0&&<p className="public-meta">Be the first to register as a builder.</p>}
   {notice&&<p className="public-status" role="status" aria-live="polite">{notice}</p>}
  </section>;
