@@ -5,6 +5,7 @@ import {useRouter} from "next/navigation";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 import SiteNav from "@/components/site-nav";
 type FormValues={title:string;who:string;reviewer:string;frequency:string;workaround:string;exampleInput:string;exampleOutput:string;sample:string;good:string;acceptanceTests:string;definition:string;never:string};
+const registrationEnabled=process.env.NEXT_PUBLIC_REGISTRATION_ENABLED==="true";
 const initial:FormValues={title:"",who:"",reviewer:"",frequency:"",workaround:"",exampleInput:"",exampleOutput:"",sample:"",good:"",acceptanceTests:"",definition:"",never:""};
 export default function NewProblem(){
  const router=useRouter();
@@ -38,6 +39,7 @@ export default function NewProblem(){
  return <main className="public-page"><SiteNav/><Link className="public-back" href="/problems">← Back to problems</Link>
   <p className="public-kicker">POST A PROBLEM</p><h1>Start with the problem.</h1>
   <p className="public-lede">You do not need a technical idea or a finished solution. Explain the task that is difficult, who it affects and what a better outcome would look like.</p>
+  {!registrationEnabled&&<section className="public-warning" role="status"><b>New account registration is paused.</b> Only existing members can publish a problem. If you already have an account, <Link className="public-link" href="/login?next=/problems/new">sign in before continuing</Link>. New visitors can prepare a brief here, but cannot submit it until registration reopens.</section>}
   <section className="public-panel"><b>Allow 10–15 minutes.</b><p>Useful submissions explain the people affected, current workaround, frequency, a made-up example, measurable acceptance tests and safety limits. Required fields are marked by the browser; optional fields are labelled.</p></section>
   <section className="public-warning"><b>Public means public.</b> Posts publish immediately and can be read by anyone, including search engines. Never include client names, case references, contact details, privileged advice, confidential documents, personal data or identifying facts. Use invented examples only. Precedent does not promise anonymity. Removal requests can be sent through the <Link className="public-link" href="/contact">Contact page</Link>, but do not rely on removal as a substitute for not sharing sensitive information.</section>
   <form className="public-form" onSubmit={submit} noValidate={false}>
@@ -54,7 +56,7 @@ export default function NewProblem(){
    {field("definition","How will you know the first version is done?","List a testable definition of done.",{area:true,min:10})}
    {field("never","What must the tool never do?","List unsafe outcomes, prohibited data or decisions that must stay with a human.",{area:true,min:10})}
    <label className="public-checkbox"><input type="checkbox" checked={safe} onChange={e=>setSafe(e.target.checked)} required/><span>I confirm I am authorised to share this information, have removed all client-identifiable, confidential and privileged information, and that every example or sample dataset is synthetic.</span></label>
-   <p className="public-meta">Posting requires a free account. Submissions are public immediately. No API key or technical knowledge is needed. See the <Link className="public-link" href="/privacy">Privacy Notice</Link> and <Link className="public-link" href="/terms">Terms</Link>; both still require final review.</p>
+   <p className="public-meta">Posting requires a free account. Submissions are public immediately. No API key or technical knowledge is needed. Read the <Link className="public-link" href="/privacy">Privacy Notice</Link> and <Link className="public-link" href="/terms">Terms</Link> before publishing.</p>
    <button className="public-button" disabled={busy||!safe}>{busy?"Publishing…":"Publish public problem"}</button>
    {notice&&<p className="public-status" role="status" aria-live="polite">{notice} {notice.startsWith("Sign in")&&<Link href="/login?next=/problems/new">Sign in with an email link</Link>}{notice.startsWith("We could not publish")&&<Link className="public-link" href="/contact">Contact Precedent</Link>}</p>}
   </form>

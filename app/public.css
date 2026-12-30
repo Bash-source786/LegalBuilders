@@ -95,3 +95,6 @@
 .public-form button:disabled{opacity:.55;cursor:not-allowed}
 .public-form [aria-invalid="true"]{border-color:#b34b40}
 @media(max-width:640px){.problem-filters{display:grid;grid-template-columns:1fr}.problem-filters a{width:100%}}
+
+/* First-time visitor journey: compact workflow summary and clear contribution actions. */
+.precedent-quick-steps{margin-top:22px;padding:15px 16px;border:1px solid var(--border);background:var(--paper);max-width:680px}.precedent-quick-steps>.precedent-overline{display:block;margin-bottom:10px}.precedent-quick-steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}.precedent-quick-steps li{display:flex;flex-direction:column;gap:5px;min-width:0}.precedent-quick-steps li b{font-size:12px;color:var(--text)}.precedent-quick-steps li span{font-size:11px;line-height:1.5;color:var(--muted)}.public-panel .public-actions{margin-bottom:0}.public-card>a+a{margin-top:2px}@media(max-width:600px){.precedent-quick-steps{margin-top:16px;padding:13px}.precedent-quick-steps ol{grid-template-columns:1fr;gap:10px}.precedent-quick-steps li{display:grid;grid-template-columns:1fr;gap:2px}.precedent-quick-steps li span{font-size:12px}}
