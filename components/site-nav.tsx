@@ -36,7 +36,7 @@ export default function SiteNav(){
   <ThemeToggle/>
   {signedIn&&<Link className="site-nav-profile" href="/profile" onClick={close}>Profile</Link>}
   <Link className="site-nav-cta" href={canPost?"/problems/new":"/guides/write-a-problem-brief"} onClick={close}>{canPost?"Post a problem":"How to write a brief"}</Link>
-  <Link className="site-nav-account" href={signedIn?"/studio":"/login"} onClick={close}>{signedIn?"Your workspace":"Sign in"}</Link>
+  <Link className="site-nav-account" href={signedIn?"/studio":"/login"} onClick={close}>{signedIn?"Your workspace":registrationEnabled?"Sign in":"Sign in — existing users"}</Link>
   <button type="button" className="site-nav-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Close navigation":"Open navigation"} aria-expanded={menuOpen} aria-controls="precedent-site-nav-links">{menuOpen?<X size={18}/>:<Menu size={18}/>}</button>
  </header>;
 }
