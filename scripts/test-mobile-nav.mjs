@@ -129,6 +129,7 @@ try {
   assert.equal(await page.getByRole("button", { name: "Open navigation" }).getAttribute("aria-expanded"), "false");
 
   await page.goto(origin + "/problems/new", { waitUntil: "domcontentloaded" });
+  await page.getByText("New account registration is paused.", { exact: false }).waitFor({ state: "visible" });
   const problemForm = page.locator("form.public-form");
   await problemForm.waitFor({ state: "visible" });
   const problemTitle = page.getByLabel("Problem title");
