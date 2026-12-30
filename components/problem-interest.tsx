@@ -42,13 +42,14 @@ export default function ProblemInterest({problemKey}:{problemKey:string}){
    void registerInterest(pending);
   }
  },[loadCounts,registerInterest]);
- return <section className="public-panel" aria-label="Register interest in this problem">
-  <h2>Help move this problem forward.</h2>
-  <p>Register whether you have experienced this problem or would like to build a solution. Sign in with an email link to record your interest. {registrationEnabled?"New members can create an account.":"New account registration is paused; existing members can still register interest."}</p>
-  {registrationEnabled?<div className="public-actions">
+ return <section id="problem-help" className="public-panel" aria-label="Ways to help with this problem">
+  <h2>How can I help?</h2>
+  <p>You can contribute in several ways: explain how the workflow works in practice, validate whether the problem is real, offer legal or operational expertise, test a prototype, give design or coding help, or mentor a team. You do not need to do all of these.</p>
+  <p>Choose the closest match below to register your interest. {registrationEnabled?"New members can create an account.":"New account registration is paused; existing members can still sign in and register interest."}</p>
+  <div className="public-actions">
    <button type="button" className="public-button" disabled={busy!==null} onClick={()=>registerInterest("have_problem")}>{busy==="have_problem"?"Saving…":"I have this problem"}{counts&&counts.have_problem>0?" · "+counts.have_problem+" have this problem":""}</button>
    <button type="button" className="public-button secondary" disabled={busy!==null} onClick={()=>registerInterest("will_build")}>{busy==="will_build"?"Saving…":"I'll build this"}{counts&&counts.will_build>0?" · "+counts.will_build+" want to build":""}</button>
-  </div>:<p className="public-status" role="status">Interest registration is paused during the public preview. Browse this brief freely; no account or application is needed to read it.</p>}
+  </div>
   {counts&&counts.have_problem===0&&<p className="public-meta">Be the first to register as someone with this problem.</p>}{counts&&counts.will_build===0&&<p className="public-meta">Be the first to register as a builder.</p>}
   {notice&&<p className="public-status" role="status" aria-live="polite">{notice}</p>}
  </section>;
