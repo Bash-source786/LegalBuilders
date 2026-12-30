@@ -187,7 +187,7 @@ try {
       await page.goto(origin + route, { waitUntil: "domcontentloaded" });
       await page.locator("main h1").first().waitFor({ state: "visible" });
       if (route === "/societies") await page.getByRole("link", { name: "Download the one-page proposal" }).waitFor({ state: "visible" });
-      if (route === "/problems/clinic-intake-triage") await page.getByText("New account registration is paused; existing members can still register interest.", { exact: false }).waitFor({ state: "visible" });
+      if (route === "/problems/clinic-intake-triage") await page.getByText("New account registration is paused; existing members can still sign in and register interest.", { exact: false }).waitFor({ state: "visible" });
       if (route === "/build") await page.getByRole("link", { name: /No API key\? Prepare a problem brief instead/ }).waitFor({ state: "visible" });
       if (route === "/templates") await page.getByRole("link", { name: "Prepare a problem brief" }).waitFor({ state: "visible" });
       if (route === "/community") await page.getByText("only existing 18+ members can register interest.", { exact: false }).waitFor({ state: "visible" });
