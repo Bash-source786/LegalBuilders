@@ -48,7 +48,7 @@ export default function LoginPage(){
      data:mode==="signup"?{
       age_confirmed:true,
       age_confirmed_at:new Date().toISOString(),
-      terms_version:"2026-12-31-v1.0",
+      terms_version:"2026-12-20",
       terms_acknowledged_at:new Date().toISOString()
      }:undefined
     }
