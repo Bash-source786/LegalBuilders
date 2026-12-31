@@ -537,3 +537,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .gh-top .gh-search input{min-width:0!important}
   .gh-top .theme-toggle{flex:0 0 36px!important;min-width:36px!important;width:36px!important}
 }
+
+
+/* Keep the expanded homepage drawer scrollable at tablet heights. */
+@media(max-width:1100px){
+  .gh-layout>.gh-sidebar{overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
