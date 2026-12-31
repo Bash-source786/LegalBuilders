@@ -83,6 +83,11 @@ try {
     "Sprint plan",
     "Practical guides",
     "About Precedent",
+    "Glossary",
+    "Templates",
+    "Societies",
+    "Mentors",
+    "Studio",
     "Founding cohort",
     "Builder (optional)",
     "My matters"
