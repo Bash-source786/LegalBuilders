@@ -36,7 +36,7 @@ jobs:
           assert(nav.includes("Learn") && nav.includes("Build") && nav.includes("Community") && nav.includes("/societies") && nav.includes("/mentors") && nav.includes("/about"), "Interior navigation must use the unified primary destinations.");
           const nextConfig = read("next.config.ts");
           for (const header of ["Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy"]) assert(nextConfig.includes(header), `Missing security response header: ${header}`);
-          assert(nav.includes('href="/guides"'), "Guides must be available in the responsive navigation.");
+          assert(nav.includes('["Guides","/guides"]'), "Guides must be available in the responsive navigation.");
           assert(read("app/not-found.tsx").includes('action="/search"') && read("app/not-found.tsx").includes('href="/sprint"') && read("app/layout.tsx").includes("<SiteFooter />"), "404 and login routes must retain search, Sprint and the global footer.");
           assert(publicCss.includes('.law-login-card input[type="checkbox"]') && read("app/globals.css").includes("prefers-reduced-motion"), "Signup checkbox sizing and reduced-motion support must remain in place.");
           const searchPage = read("app/search/page.tsx");
