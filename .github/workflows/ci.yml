@@ -64,7 +64,7 @@ jobs:
           assert(read("lib/brevo.ts").includes("BREVO_API_KEY") && !read("app/api/newsletter/subscribe/route.ts").includes("NEXT_PUBLIC_BREVO"), "Brevo credentials must remain server-side.");
 
           assert(problemDetail.includes("/opengraph-image") && read("app/projects/[slug]/page.tsx").includes("/opengraph-image"), "Problem and project metadata must not reference missing social image assets.");
-          assert(home.includes("I have a problem") && home.includes("Find ways to help") && home.includes("Show me how it works") && home.includes("precedent-quick-steps") && home.includes("Join or propose a project"), "Homepage first-visit paths and the compact walkthrough are missing.");
+          assert(home.includes("Explore problems") && home.includes("Find ways to help") && home.includes("Show me how it works") && home.includes("precedent-quick-steps") && home.includes("Where could you contribute?") && home.includes("Problem owner"), "Homepage first-visit paths and the compact walkthrough are missing.");
           assert(community.includes("SprintInterestForm") && community.includes("Founding cohort"), "Community founding-cohort interest route is missing.");
           const sprintForm = read("components/sprint-interest-form.tsx");
           const dataMap = read("PRECEDENT-DATA-MAP.md");
