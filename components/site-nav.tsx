@@ -4,8 +4,16 @@ import {useEffect,useState} from "react";
 import {Menu,X} from "lucide-react";
 import {createSupabaseBrowserClient} from "@/lib/supabase";
 import ThemeToggle from "@/components/theme-toggle";
+
 const FOUNDER_ID="f8417f12-db07-4ede-b028-e28c35c0c446";
 const registrationEnabled=process.env.NEXT_PUBLIC_REGISTRATION_ENABLED==="true";
+
+const navigationGroups=[
+ {label:"Learn",links:[["Guides","/guides"],["Glossary","/glossary"],["Templates","/templates"]]},
+ {label:"Build",links:[["Problems","/problems"],["Projects","/projects"],["Builder","/build"],["Studio","/studio"],["CaseChronicle","/casechronicle"]]},
+ {label:"Community",links:[["Societies","/societies"],["Mentors","/mentors"],["Sprint","/sprint"],["About","/about"]]},
+] as const;
+
 export default function SiteNav(){
  const [userId,setUserId]=useState<string|null>(null);
  const [menuOpen,setMenuOpen]=useState(false);
@@ -27,12 +35,14 @@ export default function SiteNav(){
  const close=()=>setMenuOpen(false);
  return <header className="site-nav">
   <Link className="site-nav-brand" href="/" onClick={close}><img src="/precedent-logo.svg" alt="Precedent" width="150" height="42"/></Link>
-  <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation" onClick={close}>
-   <div className="site-nav-group"><span>Explore</span><Link href="/problems">Problems</Link><Link href="/projects">Projects</Link><Link href="/guides">Guides</Link><Link href="/societies">Societies</Link></div>
-   <div className="site-nav-group"><span>Participate</span><Link href="/mentors">Mentors</Link><Link href="/sprint">Sprint</Link><Link href="/about">About</Link></div>
-   {userId===FOUNDER_ID&&<Link href="/moderation">Moderation</Link>}
+  <nav id="precedent-site-nav-links" className={menuOpen?"is-open":""} aria-label="Main navigation">
+   {navigationGroups.map(group=><div className="site-nav-group" key={group.label}>
+    <span>{group.label}</span>
+    {group.links.map(([label,href])=><Link href={href} key={href} onClick={close}>{label}</Link>)}
+   </div>)}
+   <Link href="/search" onClick={close}>Search</Link>
+   {userId===FOUNDER_ID&&<Link href="/moderation" onClick={close}>Moderation</Link>}
   </nav>
-  <Link className="site-nav-search" href="/search" onClick={close}>Search</Link>
   <ThemeToggle/>
   {signedIn&&<Link className="site-nav-profile" href="/profile" onClick={close}>Profile</Link>}
   <Link className="site-nav-cta" href={canPost?"/problems/new":"/guides/write-a-problem-brief"} onClick={close}>{canPost?"Post a problem":"How to write a brief"}</Link>
