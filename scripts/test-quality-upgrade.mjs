@@ -45,4 +45,7 @@ assert(privacy.includes("does not automatically anonymise")&&privacy.includes("b
 for(const [name,page] of [["privacy",privacy],["terms",terms],["about",about],["problems",problems],["projects",projects]])assert(page.includes("openGraph:")&&page.includes("twitter:"),`${name} route must override the generic root social metadata.`);
 assert(privacy.includes("robots:{index:false,follow:true}")&&terms.includes("robots:{index:false,follow:true}"),"Unapproved draft legal notices must not be indexed as final policies.");
 assert(read("PRECEDENT-QUALITY-VERIFICATION.md").includes("Verify database uniqueness/idempotency"),"Launch checklist must distinguish client guards from server idempotency.");
+const newsletterRoute=read("app/api/newsletter/subscribe/route.ts");
+assert(newsletterRoute.includes("readJsonBody(request,4096)")&&newsletterRoute.includes("RequestBodyTooLargeError")&&!newsletterRoute.includes("request.text()"),"Newsletter requests must be byte-bounded before parsing.");
+assert(client.includes("workspaceSubmitting.current")&&client.includes("workspaceBusy")&&client.includes('aria-live="polite"'),"Workspace actions must prevent duplicate submissions and announce status updates.");
 console.log("Precedent homepage, navigation, problem workflow, builder, structured data and privacy regression checks passed.");
