@@ -4,8 +4,8 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 
 ## Implemented in this upgrade
 
-- The homepage now has a server-rendered introduction and crawlable links before the interactive workspace loads.
-- Primary navigation is grouped into Learn, Explore and Build, while the primary submission action remains visible.
+- The homepage presents a compact four-step workflow and plain-English contribution routes inside the interactive landing page. The route entry is a server component, but the main homepage content is client-rendered; there is no separate server-rendered introduction.
+- Homepage and interior navigation now use Learn, Build and Community group labels and expose the same core destinations. They remain separate header implementations, so parity is covered by regression checks rather than a single shared component.
 - The problem directory explains who should submit, what makes a useful brief, an estimated 10–15 minute completion time, public visibility, what happens after publication and how to request review/removal.
 - Founding seed briefs are labelled **Seeking validation**. Community submissions are labelled **Not independently verified**. These labels deliberately do not imply that a problem has been verified, is in progress, or is complete.
 - Problem listings can be filtered between all problems, seed briefs and community submissions.
@@ -16,12 +16,15 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 
 ## Verification required before launch
 
+### Repository and deployment state
+- [ ] Confirm Railway has deployed the current `main` commit. The latest deployment record still points to an older commit; a green GitHub run alone does not prove the live service has updated.
+
 ### Build and automated checks
 - [ ] \`npm ci\`
 - [ ] \`npm run lint\`
 - [ ] \`npm run build\`
-- [x] All repository CI scripts pass, including request-security, public-table privilege, Studio validation, Sprint notification security, and mobile navigation tests.
-- [x] All 37 local migration files are applied in production; no pending migrations remain.
+- [ ] All repository CI scripts pass, including request-security, public-table privilege, Studio validation, Sprint notification security, and mobile navigation tests.
+- [x] The 37 local migration files match the recorded production migration ledger; no pending migrations are listed. This is a repository-level parity check, not a live query of Supabase.
 - [ ] Complete authenticated production regression journeys for the new Sprint notification, least-privilege and Studio limit controls.
 - [ ] Review the generated sitemap and robots output on the deployed host.
 - [ ] Confirm no secrets or user content are present in build logs.
@@ -57,7 +60,7 @@ This checklist accompanies the quality/accessibility upgrade. It distinguishes i
 - [ ] Test at 320px, 390px, 768px, 1024px and desktop widths.
 
 ### Privacy, moderation and legal review
-- [ ] Keep the Privacy Notice and Terms visibly marked as drafts until the actual controller/operator, lawful bases, providers/subprocessors, transfer safeguards, retention schedule, rights/contact route and governing terms are confirmed and reviewed by a qualified UK privacy/legal professional.
+- [ ] **Release blocker:** the current repository still contains draft banners and wording in `/terms` and `/privacy`, including statements that the operator/controller, legal contact, retention and other details are unconfirmed. This conflicts with the user’s later instruction that the approved Terms and Privacy should be presented as final. The exact approved final wording is not present in this repository or the available Library files; do not invent or rewrite it. Restore the exact approved text, then align metadata, signup links, version/date and sitemap/robots settings.
 - [ ] Confirm public-post retention, deletion, moderation and backup behaviour against the live database and provider configuration.
 - [ ] Confirm whether public posts are indexed by search engines and explain that removal from Precedent does not guarantee immediate removal from third-party caches.
 - [ ] Confirm the report/removal process is monitored and has an operational response owner.
