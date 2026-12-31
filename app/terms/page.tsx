@@ -4,6 +4,7 @@ export const metadata = {
   title: "Terms of Use | Precedent",
   description: "The terms governing access to and use of Precedent.",
   alternates: { canonical: "/terms" },
+  robots: { index: false, follow: true },
   openGraph: { type: "website", title: "Terms of Use | Precedent", description: "The terms governing access to and use of Precedent.", images: [{ url: "/opengraph-image" }] },
   twitter: { card: "summary_large_image", title: "Terms of Use | Precedent", description: "The terms governing access to and use of Precedent.", images: ["/opengraph-image"] },
 };
