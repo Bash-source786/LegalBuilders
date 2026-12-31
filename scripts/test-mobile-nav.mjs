@@ -54,7 +54,7 @@ try {
   await drawer.getByText("My matters", { exact: true }).click();
   const authDialog = page.getByRole("dialog");
   await authDialog.waitFor({ state: "visible" });
-  await authDialog.getByText("New account registration is paused. Public pages remain open to browse.", { exact: true }).waitFor({ state: "visible" });
+  await authDialog.getByText("New account registration is paused. Existing accounts can still sign in. Public pages remain open to browse.", { exact: true }).waitFor({ state: "visible" });
   assert.equal(await authDialog.getByRole("button", { name: "Create an account" }).count(), 0, "The homepage private-workspace dialog must not expose a registration bypass.");
   await page.getByRole("button", { name: "Close sign-in dialog" }).click();
   await authDialog.waitFor({ state: "hidden" });
