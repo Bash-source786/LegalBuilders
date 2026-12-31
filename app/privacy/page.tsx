@@ -4,6 +4,7 @@ export const metadata = {
   title: "Privacy Notice | Precedent",
   description: "How Precedent collects, uses and protects personal information.",
   alternates: { canonical: "/privacy" },
+  robots: { index: false, follow: true },
   openGraph: { type: "website", title: "Privacy Notice | Precedent", description: "How Precedent collects, uses and protects personal information.", images: [{ url: "/opengraph-image" }] },
   twitter: { card: "summary_large_image", title: "Privacy Notice | Precedent", description: "How Precedent collects, uses and protects personal information.", images: ["/opengraph-image"] },
 };
