@@ -4,7 +4,7 @@ import {readJsonBody,RequestBodyTooLargeError} from "@/lib/studio-files";
 export const runtime="nodejs";
 
 const genericSuccess={ok:true,message:"If the address can be subscribed, a confirmation email will arrive shortly."};
-const validEmail=(value:string)=>value.length<=254&&/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+const validEmail=(value:string)=>value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 function isAllowedOrigin(request:Request){
  const origin=request.headers.get("origin");
