@@ -157,8 +157,9 @@ try {
   await page.getByRole("checkbox").check();
   assert.equal(await problemForm.evaluate(el => el.checkValidity()), true, "A complete synthetic problem brief should pass browser validation.");
   await page.getByRole("button", { name: "Publish public problem" }).click();
-  await page.getByRole("status").waitFor({ state: "visible" });
-  const submissionNotice = await page.getByRole("status").innerText();
+  const submissionStatus = page.locator(".public-status[role=\"status\"]");
+  await submissionStatus.waitFor({ state: "visible" });
+  const submissionNotice = await submissionStatus.innerText();
   assert(/temporarily unavailable|Sign in to publish|could not reach the publishing service/i.test(submissionNotice), "Unauthenticated or unavailable submission must show a friendly error without publishing data.");
 
   await page.goto(origin + "/build", { waitUntil: "domcontentloaded" });
