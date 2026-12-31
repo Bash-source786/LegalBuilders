@@ -110,3 +110,13 @@
  .site-nav-menu{order:6}
  .site-nav nav{order:7;flex:0 0 100%;width:100%}
 }
+
+/* Problem brief progress and persistent public-sharing reminder. */
+.problem-form-progress{position:relative;padding:14px 16px;margin:0 0 18px;border:1px solid var(--border);background:var(--paper)}
+.problem-form-progress>b{display:block;font:600 15px Georgia,serif;color:var(--text)}
+.problem-form-progress>span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+.problem-form-progress>div{height:5px;margin:10px 0 8px;background:var(--border);overflow:hidden}
+.problem-form-progress>div>i{display:block;height:100%;background:var(--green);transition:width .18s ease}
+.problem-form-progress>small{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.public-page>.public-warning:nth-of-type(4){position:sticky;top:8px;z-index:5;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+@media(max-width:640px){.problem-form-progress{padding:12px}.public-page>.public-warning:nth-of-type(4){top:4px}}
