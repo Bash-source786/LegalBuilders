@@ -44,7 +44,7 @@ const appliedRemote = [
 ].sort();
 const pending = [];
 
-assert.deepEqual(actual, [...appliedRemote, ...pending].sort(), "Local migrations must match all 36 applied production versions, with no pending or legacy duplicate migrations.");
+assert.deepEqual(actual, [...appliedRemote, ...pending].sort(), `Local migrations must match all ${appliedRemote.length} recorded production versions, with no pending or legacy duplicate migrations.`);
 for (const file of actual) {
   const sql = readFileSync(`${directory}/${file}`, "utf8");
   assert.ok(sql.trim().length > 0, `${file} must not be empty.`);
