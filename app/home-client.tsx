@@ -16,7 +16,7 @@ const areas=["All","Legal technology","Legal operations","Legal research","Legal
 const fmt=(d:string)=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
 const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 const cell=(s:string)=>'"'+s.replaceAll('"','""')+'"';
-export default function Home({children}:{children:ReactNode}){
+export default function Home({children}: {children?: ReactNode}){
  const db=useMemo(()=>createSupabaseBrowserClient(),[]);
  const [user,setUser]=useState<User|null>(null),[auth,setAuth]=useState(false),[mode,setMode]=useState<"signup"|"signin">("signin"),[email,setEmail]=useState(""),[adult,setAdult]=useState(false);
  const [repos,setRepos]=useState<Repo[]>([]),[query,setQuery]=useState(""),[area,setArea]=useState("All"),[view,setView]=useState<"explore"|"case">("explore");
