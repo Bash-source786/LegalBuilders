@@ -41,9 +41,9 @@ assert(builder.includes("maxLength={5000}")&&builder.includes("aria-live=\"asser
 assert(builder.includes("Array.isArray(d.files)")&&!builder.includes("d.output")&&!builder.includes("JSON.parse(raw)"),"Builder must consume the validated files array returned by the AI API.");
 assert(guides.includes("CollectionPage")&&projects.includes("CollectionPage"),"Guide and project directories must expose structured data.");
 assert(read("app/build/layout.tsx").includes("Legal Project Builder")&&read("app/studio/layout.tsx").includes("robots:{index:false"),"Builder metadata must be descriptive and private Studio routes must not be indexed.");
-assert(privacy.includes("does not automatically anonymise")&&privacy.includes("backup expiry"),"Privacy draft must disclose retention and removal limitations.");
+assert(privacy.includes("There is not currently a published fixed deletion timetable")&&privacy.includes("Provider logs and backups may persist")&&privacy.includes("A hide or moderation action does not necessarily erase")&&!privacy.includes("DRAFT — NOT LEGALLY REVIEWED"),"Privacy notice must transparently explain retention limits without draft-template wording.");
 for(const [name,page] of [["privacy",privacy],["terms",terms],["about",about],["problems",problems],["projects",projects]])assert(page.includes("openGraph:")&&page.includes("twitter:"),`${name} route must override the generic root social metadata.`);
-assert(privacy.includes("robots:{index:false,follow:true}")&&terms.includes("robots:{index:false,follow:true}"),"Unapproved draft legal notices must not be indexed as final policies.");
+assert(privacy.includes("robots: { index: false, follow: true }")&&terms.includes("robots: { index: false, follow: true }"),"Legal notices must remain out of search indexing until operator/legal review is complete.");
 assert(read("PRECEDENT-QUALITY-VERIFICATION.md").includes("Verify database uniqueness/idempotency"),"Launch checklist must distinguish client guards from server idempotency.");
 const newsletterRoute=read("app/api/newsletter/subscribe/route.ts");
 assert(newsletterRoute.includes("readJsonBody(request,4096)")&&newsletterRoute.includes("RequestBodyTooLargeError")&&!newsletterRoute.includes("request.text()"),"Newsletter requests must be byte-bounded before parsing.");
