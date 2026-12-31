@@ -16,7 +16,7 @@ It is designed for legal practitioners, students and researchers, legal technolo
 
 ## Account and access
 
-- New-account registration is closed by default in both Railway (`NEXT_PUBLIC_REGISTRATION_ENABLED=false`) and Supabase (`public.platform_settings.registration_enabled=false`). A database trigger blocks direct Supabase Auth sign-up calls as well as the UI. Keep both gates closed until the legal operator, safeguarding arrangements and final Terms/Privacy notices have been confirmed and reviewed.
+- New-account registration is closed by default in both Railway (`NEXT_PUBLIC_REGISTRATION_ENABLED=false`) and Supabase (`public.platform_settings.registration_enabled=false`). A database trigger blocks direct Supabase Auth sign-up calls as well as the UI. Keep both gates closed until safeguarding arrangements and all operational launch checks have been confirmed. The Terms of Use and Privacy Notice are published at /terms and /privacy; registration remains closed independently of publication.
 - If registration is later approved, accounts remain restricted to adults aged 18 or over; Supabase enforces age/terms metadata and the database registration gate. New profiles default to private, and members can opt in to public visibility. The age check is a self-attestation, not identity verification.
 - Existing members can sign in using passwordless email links through Supabase Auth; public problems, projects and guides remain browseable without an account.
 - Browsing public problems and projects does not require an account.
@@ -38,7 +38,7 @@ Use synthetic data by default. Never submit privileged, confidential, client-ide
 - The Sprint has no confirmed dates or open applications. The authenticated Sprint interest list is live; new entries can trigger a founder email alert when the Brevo sender and notification variables are configured.
 - The Community and Sprint pages include a separate, explicit newsletter opt-in. Newsletter enrollment uses Brevo double opt-in; the connected account has an active sender and an existing but inactive confirmation template, while the dedicated list and Railway API variables remain to be configured and verified. The public form stays disabled until the end-to-end confirmation, unsubscribe and export checks pass. This is not a formal Sprint application or confirmed place.
 - Public profiles now have a member-controlled visibility switch; profile visibility defaults to public and can be changed at /profile.
-- Email integration setup and verification steps are documented in `docs/integrations/brevo.md`. The Terms of Use and Privacy Notice remain pre-launch drafts and require completion and qualified review before unrestricted public registration.
+- Email integration setup and verification steps are documented in `docs/integrations/brevo.md`. The Terms of Use and Privacy Notice are published as version 1.0, effective 31 December 2026. Registration remains closed pending safeguarding and operational launch checks; publication of legal notices does not itself enable registration.
 - The service has not undergone independent penetration testing, a formal accessibility audit or a complete real-device/browser certification. Automated CI checks dependency installation, audit, TypeScript and production build.
 
 ## Technology
